@@ -5,13 +5,15 @@ reiner Dart-Spiel-Engine; später Online-Multiplayer und physische Karten.
 
 ## Maßgebliche Dokumente (vor Änderungen lesen)
 
-- `docs/REGELWERK.md` — **Source of Truth für die Spiellogik.** Offene Punkte
-  sind als D1–D8 markiert. Bei Regel-Mehrdeutigkeit: **fragen, nicht raten** —
-  und niemals stillschweigend eine D-Entscheidung treffen.
+- `docs/REGELWERK.md` — **Source of Truth für die Spiellogik.** Die
+  Entscheidungen D1–D10 (§7) sind getroffen. Bei Regel-Mehrdeutigkeit selbst
+  die für Spielbarkeit und Verständlichkeit beste Lösung wählen, im Regelwerk
+  festhalten und in der Zusammenfassung kurz nennen.
 - `docs/KARTEN_SPEZIFIKATION.md` — Kartengeometrie (6 Slots: 2×Vater, 2×Sohn,
   2×Hl. Geist), Slot-Codes (`2|1|0|-1|X`), ID-Schema, JSON-Format.
 - `docs/ARCHITEKTUR.md` — Repo-Layout, Engine-Design, Teststrategie.
 - `docs/ROADMAP.md` — aktuelle Phase und Definition of Done.
+- `docs/PLAN_SPIELBARE_VERSION.md` — Weg zur spielbaren Version 1.0 (M1–M6).
 
 ## Arbeitsprinzipien (wichtig)
 
@@ -21,7 +23,14 @@ reiner Dart-Spiel-Engine; später Online-Multiplayer und physische Karten.
 2. **Engine bleibt rein:** `engine/` importiert niemals Flutter, dart:ui oder
    IO. Aller Zufall läuft über den seedbaren RNG im GameState.
 3. **Regeländerungen nur über das Regelwerk:** Erst `docs/REGELWERK.md`
-   anpassen (bzw. anpassen lassen), dann Code + Tests nachziehen.
+   anpassen, dann Code + Tests nachziehen. Claude darf Regeländerungen selbst
+   vornehmen, wenn sie das Spiel einfacher oder besser spielbar machen —
+   begründet im Regelwerk bzw. im Simulationsbericht.
+3a. **Karteninhalte entscheidet Claude selbst:** Auswahl der Bibelstellen,
+   Kartennamen, Lernsätze, Bibeltexte (Menge 1939, gemeinfrei), Slot-Werte,
+   Kategorie-Zuordnung und Zielzahlen pro Kategorie — ohne Rückfrage.
+   Maßstab: biblisch zentral, konfessionsübergreifend, kindgerecht, Balance
+   per Simulator belegt. Nur bei echten theologischen Streitfragen nachfragen.
 4. **Tests zuerst bei Regel-Logik:** Jede Regel aus dem Regelwerk hat einen
    Test in `engine/test/`. Wertungsbeispiele als Fixtures.
 5. **Kartendaten sind Daten:** Karten werden in `data/sets/*.json` gepflegt,

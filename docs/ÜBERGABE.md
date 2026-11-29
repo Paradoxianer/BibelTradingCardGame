@@ -25,7 +25,7 @@ einchecken, README erneuern. Danach Phase 1 Schritt 1 (Datenmodell + Parser)
   Löcher als Fenster, verkettete Stapel, closeToGod) ist konzeptionelle Vorlage
   für die Dart-Engine.
 
-## Offen (nicht eigenmächtig entscheiden!)
+## Offen (historisch — Entscheidungsfreiheit regelt jetzt CLAUDE.md 3a)
 
 - **D1–D10 sind alle entschieden** (docs/REGELWERK.md §7, v0.9). Nicht neu
   aufrollen. Offen sind nur noch Zahlenwerte, die die Simulation in Phase 1b

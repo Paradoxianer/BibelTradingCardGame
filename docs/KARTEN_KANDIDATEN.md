@@ -7,7 +7,8 @@
 > hier bewusst nicht ausformuliert: die Übersetzung ist Redaktionsarbeit
 > (siehe Hinweis zum Urheberrecht unten).
 >
-> **Keine theologische Setzung** — eine Vorschlagsliste für die Endauswahl.
+> **Arbeitsliste** — Claude übernimmt sie in `base.json` und passt sie bei
+> Bedarf selbst an (CLAUDE.md 3a).
 > Die Stellen sind so gewählt, dass sie konfessionsübergreifend (Ev.
 > Landeskirche, Freikirchen, Pfingstgemeinden, katholisch) als zentral gelten;
 > wo Konfessionen unterschiedlich lehren (Taufe, Abendmahl), ist der Lernsatz
@@ -193,7 +194,8 @@ zweimal 1. Timotheus 2,1).
 
 ## Weiteres Vorgehen
 
-1. Du wählst aus (oder ergänzt eigene). Übersetzung: Menge 1939 (s. o.).
+1. Claude trifft die Auswahl selbst (CLAUDE.md 3a); eigene Wünsche können
+   jederzeit ergänzt werden. Übersetzung: Menge 1939 (s. o.).
 2. Ich trage die Karten in Batches in `data/sets/base.json` ein — Slot-Werte
    nach Person-Schwerpunkt und Personen-Bilanz.
 3. Nach jedem Batch Simulator-Check (`kategorieAnteile`, `personAnteile`)
