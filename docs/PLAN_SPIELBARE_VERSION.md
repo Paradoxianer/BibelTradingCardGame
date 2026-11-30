@@ -50,9 +50,9 @@ Claude entscheidet die Inhalte selbst (CLAUDE.md 3a).
 6. 2–3 weitere lochfreie Karten gezielt mitgestalten (EStart-Zudecken,
    REGELWERK §7 D7).
 
-**Stand 2026-11-30:** Schritt 1 erledigt (`tools/bibeltext`), Schritt 3
-erledigt (`lernsatz`), Batch `lehre` (25 Karten) eingetragen und gemessen
-(SIMULATION_PHASE1B.md, Abschnitt M1). Als Nächstes: `tun`.
+**Stand 2026-11-30: erledigt.** 187 Karten, alle mit Menge-Text und
+Lernsatz, 3 neue lochfreie Karten, Simulator-Ergebnis in
+SIMULATION_PHASE1B.md (Abschnitt M1).
 
 **Fertig, wenn:** ~165 Karten, alle mit Menge-Text und Lernsatz, Simulator
 grün, Ergebnis in `SIMULATION_PHASE1B.md` nachgetragen.

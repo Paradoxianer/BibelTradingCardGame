@@ -290,3 +290,32 @@ Schwerpunkt-Person aus KARTEN_KANDIDATEN. Seltenheit 8 häufig / 8 selten /
 etwa so stark wie `gebet` (59,5 % Karten → 48,6 %). Die Karten sind also
 nicht übermächtig. Ziel < 35 % je Kategorie/Person ist noch nicht erreicht;
 die `tun`-Karten (überwiegend Sohn) folgen als nächster Batch.
+
+### Batch 2–4: `tun`, `glauben`, `gottesdienst` + Umstellung des Bestands
+
+- 56 weitere Karten (TU2001–TU2025, RG1114–RG1126, GD1207–GD1224), drei
+  davon bewusst lochfrei (TU2021, RG1116, GD1215 — EStart zudecken, D7).
+- Alle 187 Karten: Text Menge 1939 (`tools/bibeltext`), Lernsatz.
+- Bestand bereinigt: fehlerhafte Stellen (`2. Matthäus`, `Offbenbarung`,
+  Abkürzungen), Tippfehler in Namen, dreifach Jakobus 1,27 → zwei neue
+  Stellen (5. Mose 10,18; Psalm 24,3–4), Parallele 2. Sam 22,7 / Ps 18,7 →
+  Ps 50,15, Hesekiel 5,13 (Zorngericht) → 1. Kor 14,3, 1. Kor 11,13
+  (Kopfbedeckung, konfessionell strittig) → Vaterunser Mt 6,9–10,
+  E1215 doppelt Mk 11,25 → Mt 6,15.
+- Personen-Ausgleich: bei 16 `gebet`-Karten wurden die Slot-Paare Vater↔Sohn
+  bzw. Vater↔Geist getauscht (Löcher wandern mit, Kartenstärke bleibt).
+  Wertsumme danach V 163 / S 168 / G 163.
+
+| Messung (Seed 1, 300 Partien) | Greedy/Greedy | Defensiv/Greedy | Anführer/Defensiv |
+|---|---:|---:|---:|
+| Partiedauer Median | 33 | 25 | 25 |
+| Startspieler-Winrate | 51,7 % | 50,7 % | 51,7 % |
+| größte Kategorie (`gebet`) | 32,4 % | 35,2 % | 33,5 % |
+| größte Person | Sohn 33,7 % | Vater 36,7 % | Vater 35,3 % |
+| genutzte Kartenvielfalt | 99 % | 99,5 % | 99,5 % |
+
+Kategorie-/Personenziel (< 35 %) ist in der Hauptpaarung erreicht, in den
+defensiven Paarungen bis auf 1–2 Prozentpunkte. Offen bleibt die
+**Partiedauer** bei Greedy/Greedy (33 statt 15–25 Züge) — das ist kein
+Karteneffekt (vorher 31), sondern eine Eigenschaft der Regel/Bots und wird
+in M5 mit echten Playtests bewertet.

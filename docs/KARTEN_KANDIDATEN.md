@@ -15,6 +15,9 @@
 > bewusst so formuliert, dass er für alle stimmt.
 >
 > Stand 2026-10-14. Ersetzt die thematische Kandidatenliste vom 2026-08-12.
+> **Umgesetzt 2026-11-30** (M1) — maßgeblich ist jetzt `data/sets/base.json`;
+> einzelne Stellen und Personen-Schwerpunkte wurden beim Eintragen angepasst
+> (SIMULATION_PHASE1B.md, Abschnitt M1).
 
 ## Bestand und Ziel
 

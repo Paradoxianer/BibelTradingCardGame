@@ -199,8 +199,9 @@ Map<int, Map<int, String>> parseBuch(String inhalt) {
   var inZitat = 0;
   var nachLeerzeile = false;
 
-  for (final roh in inhalt.split('\n')) {
-    final zeile = roh.trim();
+  final zeilen = inhalt.split('\n');
+  for (var z = 0; z < zeilen.length; z++) {
+    final zeile = zeilen[z].trim();
     if (zeile == '<blockquote>') {
       inZitat++;
       continue;
@@ -227,7 +228,13 @@ Map<int, Map<int, String>> parseBuch(String inhalt) {
     if (nr != null && nr > (vers ?? 0) && nr <= (vers ?? 0) + 3) {
       vers = nr;
       kapitel[nr] = neu![2]!;
-    } else if (vers != null && (inZitat > 0 || !nachLeerzeile)) {
+    } else if (vers != null &&
+        (inZitat > 0 ||
+            !nachLeerzeile ||
+            !_istUeberschrift(
+              zeile,
+              z + 1 < zeilen.length ? zeilen[z + 1] : '',
+            ))) {
       kapitel[vers] = '${kapitel[vers]} $zeile';
     }
     // sonst: Zwischenüberschrift
@@ -240,10 +247,18 @@ Map<int, Map<int, String>> parseBuch(String inhalt) {
   return buch;
 }
 
+/// Zwischenüberschriften stehen allein zwischen Leerzeilen und beginnen mit
+/// Großbuchstabe oder Gliederungszeichen — eine Leerzeile vor einem
+/// abgesetzten Zitat (»Unser Vater …«) macht noch keine Überschrift.
+bool _istUeberschrift(String zeile, String naechste) =>
+    naechste.trim().isEmpty &&
+    (RegExp(r'^[a-z]{1,3}\) ').hasMatch(zeile) ||
+        !RegExp(r'^[»›«‹(„a-zäöüß]').hasMatch(zeile));
+
 String _saeubern(String t) =>
     t
         .replaceAll(RegExp(r'\s*\{[^}]*\}'), '')
-    .replaceAll(RegExp(r'<span[^>]*class="fussnote"[^>]*>[^<]*</span>'), '')
+        .replaceAll(RegExp(r'<span[^>]*class="fussnote"[^>]*>[^<]*</span>'), '')
         .replaceAll(RegExp(r'<[^>]+>'), '')
         .replaceAll(RegExp(r'\s+'), ' ')
         .replaceAllMapped(RegExp(r'\s+([,.;:!?«])'), (m) => m[1]!)

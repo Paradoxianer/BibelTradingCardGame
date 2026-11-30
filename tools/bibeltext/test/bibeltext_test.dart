@@ -23,6 +23,10 @@ b) Zwischenüberschrift mit 3 Wörtern
 3 Der gleicht einem Baum {oder: Gewächs} , gepflanzt an Wasserbächen.
 Kapitel 2
 1 Warum toben die Heiden?
+2 Darum sollt ihr so beten:
+
+›Unser Vater, der du bist im Himmel!
+3 Dein Reich komme!
 ''';
 
 void main() {
@@ -77,6 +81,12 @@ void main() {
     test('Zwischenüberschriften gehören nicht zum Vers', () {
       expect(buch[1]![2], 'vielmehr Gefallen hat am Gesetz des HERRN!');
       expect(buch[1]![3], 'Der gleicht einem Baum, gepflanzt an Wasserbächen.');
+    });
+    test('abgesetztes Zitat nach Leerzeile gehört zum Vers', () {
+      expect(
+        buch[2]![2],
+        'Darum sollt ihr so beten: ›Unser Vater, der du bist im Himmel!',
+      );
     });
     test('Kapitel werden getrennt', () {
       expect(buch[2]![1], 'Warum toben die Heiden?');
