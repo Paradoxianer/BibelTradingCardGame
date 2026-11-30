@@ -39,7 +39,6 @@ Future<List<Color>> _farbenAnSlots(
       locale: const Locale('de'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      
       home: RepaintBoundary(
         key: schluessel,
         child: ColoredBox(

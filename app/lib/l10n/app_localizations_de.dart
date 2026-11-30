@@ -95,11 +95,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String uebergabeFeld(int nummer, Object punkte) {
-    return 'Feld $nummer: $punkte';
-  }
-
-  @override
   String uebergabeGlobal(Object punkte) {
     return 'Globale Effekte: $punkte';
   }
@@ -124,17 +119,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get phaseReaktion => 'Reaktion auf Evil';
 
   @override
-  String get hinweisBauen => 'Karte auf ein eigenes Feld ziehen oder antippen.';
-
-  @override
-  String get hinweisEvil =>
-      'Evil-Karte auf ein Feld eines Mitspielers ziehen (optional).';
-
-  @override
   String get bauenUeberspringen => 'Bauen überspringen';
-
-  @override
-  String get evilUeberspringen => 'Evil überspringen';
 
   @override
   String get bauenUeberspringenFrage => 'Bauen überspringen?';
@@ -147,9 +132,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String reaktionTitel(Object name) {
     return 'Evil-Angriff auf $name! Reaktion mit Sofort-Karte möglich.';
   }
-
-  @override
-  String get passen => 'Passen';
 
   @override
   String get regelSonstiges => 'Dieser Zug ist nicht erlaubt.';
@@ -459,4 +441,148 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get onbBereitFuss =>
       'Diese Erklärung findest du jederzeit wieder über den\nHilfe-Button auf dem Startbildschirm.';
+
+  @override
+  String get verstanden => 'Verstanden';
+
+  @override
+  String get zugBeenden => 'Zug beenden';
+
+  @override
+  String get rueckgaengig => 'Zurücknehmen';
+
+  @override
+  String get jetztBauen =>
+      'Wähle eine Karte aus deiner Hand und lege sie auf eines deiner Felder.';
+
+  @override
+  String jetztFeldWaehlen(Object name) {
+    return 'Tippe auf eines deiner Felder, um „$name\" dorthin zu legen.';
+  }
+
+  @override
+  String get jetztEvil =>
+      'Du darfst eine Evil-Karte auf ein Feld deines Gegners legen — oder den Zug beenden.';
+
+  @override
+  String jetztEvilZiel(Object name) {
+    return 'Tippe auf ein Feld deines Gegners, um „$name\" dorthin zu legen.';
+  }
+
+  @override
+  String get jetztBeenden =>
+      'Fertig? Dann beende den Zug. Bis dahin kannst du die Karte zurücknehmen.';
+
+  @override
+  String jetztReaktion(Object name) {
+    return '$name wird angegriffen. Mit einer Sofort-Karte kannst du dich wehren.';
+  }
+
+  @override
+  String reagierenMit(Object name) {
+    return 'Reagieren mit „$name\"';
+  }
+
+  @override
+  String get nichtReagieren => 'Nicht reagieren';
+
+  @override
+  String gegnerZugTitel(Object name) {
+    return '$name war dran:';
+  }
+
+  @override
+  String gegnerLegte(Object karte, int feld) {
+    return 'legte „$karte\" auf Feld $feld';
+  }
+
+  @override
+  String gegnerEvil(Object karte, int feld) {
+    return 'legte Evil „$karte\" auf dein Feld $feld';
+  }
+
+  @override
+  String gegnerWertung(Object punkte) {
+    return 'Wertung $punkte';
+  }
+
+  @override
+  String deineWertung(Object punkte) {
+    return 'Deine letzte Wertung: $punkte';
+  }
+
+  @override
+  String feldKurz(int nummer) {
+    return 'Feld $nummer';
+  }
+
+  @override
+  String get personKurzVater => 'V';
+
+  @override
+  String get personKurzSohn => 'S';
+
+  @override
+  String get personKurzGeist => 'G';
+
+  @override
+  String get keinePunkte => 'nichts sichtbar';
+
+  @override
+  String get spickzettel => 'Regeln auf einen Blick';
+
+  @override
+  String get spickZiel => 'Ziel: 100 Heiligkeit. Du startest mit 30.';
+
+  @override
+  String get spickZug =>
+      'Dein Zug: 1. Eine Karte auf ein eigenes Feld legen. 2. Wenn du willst: eine Evil-Karte beim Gegner ablegen (ab Runde 2). 3. Zug beenden — deine Felder werden gewertet, du ziehst auf 5 Karten nach.';
+
+  @override
+  String get spickBunt => 'Bunt zählt nur, wenn du es durch ein Loch siehst.';
+
+  @override
+  String get spickSchwarz => 'Schwarz zählt immer, solange es sichtbar ist.';
+
+  @override
+  String get spickLoch => 'Ein Loch lässt die Karte darunter durchscheinen.';
+
+  @override
+  String get spickEvil =>
+      'Gegen Evil hilft: eine Karte darüberlegen, die an dieser Stelle kein Loch hat.';
+
+  @override
+  String get hinweisErsterZug =>
+      'Lege eine Karte aus deiner Hand auf eines deiner Felder — ziehen oder antippen. Auf Feld 1 liegt „Alle sind Sünder\": Sie kostet dich jeden Zug Heiligkeit, bis du sie zudeckst.';
+
+  @override
+  String get hinweisZugBeenden =>
+      'Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Passt alles, beende den Zug — sonst nimm die Karte zurück.';
+
+  @override
+  String get hinweisWertung =>
+      'Nach jedem Zug werden deine Felder gewertet. Oben steht, woher die Punkte kamen: Grün ist Plus, Rot ist Minus.';
+
+  @override
+  String get hinweisLoch =>
+      'Durch ein Loch zählt jetzt ein bunter Wert der Karte darunter. So sammelst du Heiligkeit: Löcher über bunte Werte legen!';
+
+  @override
+  String get hinweisEvilMoeglich =>
+      'Du hast eine Evil-Karte. Leg sie auf ein Feld deines Gegners — sie kostet ihn Punkte, solange sie sichtbar ist. Oder beende einfach den Zug.';
+
+  @override
+  String get hinweisEvilErhalten =>
+      'Auf einem deiner Felder liegt jetzt Evil. Leg eine Karte darüber, die an diesen Stellen kein Loch hat — dann ist das Böse zugedeckt.';
+
+  @override
+  String get hinweisSofort =>
+      'Du wirst angegriffen! Eine Sofort-Karte kann den Angriff abwehren — du darfst sie jetzt spielen.';
+
+  @override
+  String get startErstePartie => 'Erste Partie mit Tipps';
+
+  @override
+  String get startErstePartieText =>
+      'Gegen einen leichten Computer — Tipps erscheinen genau dann, wenn du sie brauchst.';
 }

@@ -136,7 +136,10 @@ class KartenWidget extends StatelessWidget {
         if (slots[i].symbol is Loch && !slots[i].verdeckt) i,
     ];
 
-    return SizedBox(
+    // Screenreader: verdeckte Karten verraten ihren Namen nicht.
+    return Semantics(
+      label: rueckseite ? null : '${k.name}, ${k.vers.stelle}',
+      child: SizedBox(
       width: breite,
       height: hoehe,
       // Erst ausstanzen, dann zeichnen: an den Lochstellen ist die Karte
@@ -184,6 +187,7 @@ class KartenWidget extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

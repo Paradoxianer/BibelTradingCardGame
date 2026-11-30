@@ -103,6 +103,16 @@ Der wichtigste Meilenstein für „intuitiv".
 7. Barrierefreiheit: Mindest-Tippflächen, Kontraste, Slot-Symbole nicht nur
    über Farbe unterscheidbar.
 
+**Stand 2026-11-30: umgesetzt** (Prüfung mit Erstspielern folgt in M5).
+„Erste Partie mit Tipps“ (leichter Computer, fester Seed) und Tipps, die
+beim ersten Greifen einer Regel einmal erscheinen (`app/lib/ui/hinweise.dart`);
+Zeile „Was jetzt?“ oben; Zug des Gegners und eigene Wertung je Spalte
+(grün/rot); Sofort-Reaktion mit „Reagieren mit …“/„Nicht reagieren“;
+„Zurücknehmen“ bis „Zug beenden“; „?“ öffnet den Regel-Spickzettel;
+Einführung nur beim ersten Start; Screenreader-Beschriftung der Karten.
+Slot-Symbole sind ohne Farbe unterscheidbar (Ziffer, Minus mit Dreiecken,
+feste Spalte je Person) — dafür war nichts zu ändern.
+
 **Fertig, wenn:** ein Erstspieler die geführte Partie ohne Hilfe beendet und
 danach eine freie Partie gegen den Bot gewinnen *kann*.
 

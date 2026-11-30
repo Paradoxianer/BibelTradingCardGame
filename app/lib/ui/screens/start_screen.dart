@@ -11,6 +11,7 @@ import '../../bloc/spiel_persistenz.dart';
 import '../../data/deck_repository.dart';
 import '../../data/kartenset_loader.dart';
 import '../../l10n/sprache.dart';
+import '../hinweise.dart';
 import 'deckbau_screen.dart';
 import 'onboarding_screen.dart';
 import 'spiel_screen.dart';
@@ -69,11 +70,12 @@ class _StartScreenState extends State<StartScreen> {
     BuildContext context,
     Kartenset kartenset, {
     required Map<String, Bot> botSpieler,
+    int? festerSeed,
   }) async {
     final l10n = context.l10n;
     await GameBloc.loescheGespeichertesSpiel();
     final random = Random();
-    final seed = random.nextInt(1 << 31);
+    final seed = festerSeed ?? random.nextInt(1 << 31);
     final aufbauListe = [
       _spieler1Aufbau(kartenset, seed, l10n.spielerName(1)),
       baueZufaelligesDeck(
@@ -195,6 +197,20 @@ class _StartScreenState extends State<StartScreen> {
                   ),
                   const SizedBox(height: 12),
                 ],
+                _ErstePartieKnopf(
+                  hervorgehoben: !fortsetzenMoeglich && geseheneHinweise().isEmpty,
+                  onPressed: () async {
+                    await hinweiseZuruecksetzen();
+                    if (!context.mounted) return;
+                    await _neuesSpielStarten(
+                      context,
+                      kartenset,
+                      botSpieler: const {'p2': ZufallsBot()},
+                      festerSeed: kSeedErstePartie,
+                    );
+                  },
+                ),
+                const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: () => _neuesSpielStarten(
                     context,
@@ -260,4 +276,47 @@ class _SprachMenu extends StatelessWidget {
         ),
     ],
   );
+}
+
+/// Fester Startwert der geführten ersten Partie: gleiche Hände für alle,
+/// damit die Tipps in einer erprobten Reihenfolge kommen (PLAN M3.1).
+const int kSeedErstePartie = 20261130;
+
+class _ErstePartieKnopf extends StatelessWidget {
+  final bool hervorgehoben;
+  final VoidCallback onPressed;
+
+  const _ErstePartieKnopf({required this.hervorgehoben, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final knopf = hervorgehoben
+        ? FilledButton.icon(
+            key: const ValueKey('erste-partie'),
+            onPressed: onPressed,
+            icon: const Icon(Icons.school),
+            label: Text(l.startErstePartie),
+          )
+        : OutlinedButton.icon(
+            key: const ValueKey('erste-partie'),
+            onPressed: onPressed,
+            icon: const Icon(Icons.school),
+            label: Text(l.startErstePartie),
+          );
+    return Column(
+      children: [
+        knopf,
+        const SizedBox(height: 4),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 320),
+          child: Text(
+            l.startErstePartieText,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+      ],
+    );
+  }
 }

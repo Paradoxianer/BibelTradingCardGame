@@ -76,15 +76,6 @@
       "punkte": {}
     }
   },
-  "uebergabeFeld": "Feld {nummer}: {punkte}",
-  "@uebergabeFeld": {
-    "placeholders": {
-      "nummer": {
-        "type": "int"
-      },
-      "punkte": {}
-    }
-  },
   "uebergabeGlobal": "Globale Effekte: {punkte}",
   "@uebergabeGlobal": {
     "placeholders": {
@@ -106,10 +97,7 @@
   "phaseBauen": "Bauen",
   "phaseEvil": "Evil spielen (optional)",
   "phaseReaktion": "Reaktion auf Evil",
-  "hinweisBauen": "Karte auf ein eigenes Feld ziehen oder antippen.",
-  "hinweisEvil": "Evil-Karte auf ein Feld eines Mitspielers ziehen (optional).",
   "bauenUeberspringen": "Bauen überspringen",
-  "evilUeberspringen": "Evil überspringen",
   "bauenUeberspringenFrage": "Bauen überspringen?",
   "bauenUeberspringenText": "Du legst diese Runde keine Karte an. Die Auslage bleibt, wie sie ist — und bringt entsprechend weniger Heiligkeit.",
   "reaktionTitel": "Evil-Angriff auf {name}! Reaktion mit Sofort-Karte möglich.",
@@ -118,7 +106,6 @@
       "name": {}
     }
   },
-  "passen": "Passen",
   "regelSonstiges": "Dieser Zug ist nicht erlaubt.",
   "regelFalschePhase": "Das geht in diesem Schritt nicht.",
   "regelEvilErsteRunde": "In der ersten Runde darf noch niemand Evil spielen.",
@@ -290,5 +277,100 @@
   "onbSchrittNachziehenText": "Du füllst deine Hand automatisch auf 5 Karten auf.",
   "onbBereitTitel": "Bereit?",
   "onbBereitText": "Am Anfang liegt bei jedem die Karte „Alle sind Sünder\" unbedeckt auf Feld 1 — sie kostet 6 Heiligkeit pro Zug, bis sie überbaut wird.",
-  "onbBereitFuss": "Diese Erklärung findest du jederzeit wieder über den\nHilfe-Button auf dem Startbildschirm."
+  "onbBereitFuss": "Diese Erklärung findest du jederzeit wieder über den\nHilfe-Button auf dem Startbildschirm.",
+  "verstanden": "Verstanden",
+  "zugBeenden": "Zug beenden",
+  "rueckgaengig": "Zurücknehmen",
+  "jetztBauen": "Wähle eine Karte aus deiner Hand und lege sie auf eines deiner Felder.",
+  "jetztFeldWaehlen": "Tippe auf eines deiner Felder, um „{name}\" dorthin zu legen.",
+  "@jetztFeldWaehlen": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "jetztEvil": "Du darfst eine Evil-Karte auf ein Feld deines Gegners legen — oder den Zug beenden.",
+  "jetztEvilZiel": "Tippe auf ein Feld deines Gegners, um „{name}\" dorthin zu legen.",
+  "@jetztEvilZiel": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "jetztBeenden": "Fertig? Dann beende den Zug. Bis dahin kannst du die Karte zurücknehmen.",
+  "jetztReaktion": "{name} wird angegriffen. Mit einer Sofort-Karte kannst du dich wehren.",
+  "@jetztReaktion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "reagierenMit": "Reagieren mit „{name}\"",
+  "@reagierenMit": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "nichtReagieren": "Nicht reagieren",
+  "gegnerZugTitel": "{name} war dran:",
+  "@gegnerZugTitel": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "gegnerLegte": "legte „{karte}\" auf Feld {feld}",
+  "@gegnerLegte": {
+    "placeholders": {
+      "karte": {},
+      "feld": {
+        "type": "int"
+      }
+    }
+  },
+  "gegnerEvil": "legte Evil „{karte}\" auf dein Feld {feld}",
+  "@gegnerEvil": {
+    "placeholders": {
+      "karte": {},
+      "feld": {
+        "type": "int"
+      }
+    }
+  },
+  "gegnerWertung": "Wertung {punkte}",
+  "@gegnerWertung": {
+    "placeholders": {
+      "punkte": {}
+    }
+  },
+  "deineWertung": "Deine letzte Wertung: {punkte}",
+  "@deineWertung": {
+    "placeholders": {
+      "punkte": {}
+    }
+  },
+  "feldKurz": "Feld {nummer}",
+  "@feldKurz": {
+    "placeholders": {
+      "nummer": {
+        "type": "int"
+      }
+    }
+  },
+  "personKurzVater": "V",
+  "personKurzSohn": "S",
+  "personKurzGeist": "G",
+  "keinePunkte": "nichts sichtbar",
+  "spickzettel": "Regeln auf einen Blick",
+  "spickZiel": "Ziel: 100 Heiligkeit. Du startest mit 30.",
+  "spickZug": "Dein Zug: 1. Eine Karte auf ein eigenes Feld legen. 2. Wenn du willst: eine Evil-Karte beim Gegner ablegen (ab Runde 2). 3. Zug beenden — deine Felder werden gewertet, du ziehst auf 5 Karten nach.",
+  "spickBunt": "Bunt zählt nur, wenn du es durch ein Loch siehst.",
+  "spickSchwarz": "Schwarz zählt immer, solange es sichtbar ist.",
+  "spickLoch": "Ein Loch lässt die Karte darunter durchscheinen.",
+  "spickEvil": "Gegen Evil hilft: eine Karte darüberlegen, die an dieser Stelle kein Loch hat.",
+  "hinweisErsterZug": "Lege eine Karte aus deiner Hand auf eines deiner Felder — ziehen oder antippen. Auf Feld 1 liegt „Alle sind Sünder\": Sie kostet dich jeden Zug Heiligkeit, bis du sie zudeckst.",
+  "hinweisZugBeenden": "Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Passt alles, beende den Zug — sonst nimm die Karte zurück.",
+  "hinweisWertung": "Nach jedem Zug werden deine Felder gewertet. Oben steht, woher die Punkte kamen: Grün ist Plus, Rot ist Minus.",
+  "hinweisLoch": "Durch ein Loch zählt jetzt ein bunter Wert der Karte darunter. So sammelst du Heiligkeit: Löcher über bunte Werte legen!",
+  "hinweisEvilMoeglich": "Du hast eine Evil-Karte. Leg sie auf ein Feld deines Gegners — sie kostet ihn Punkte, solange sie sichtbar ist. Oder beende einfach den Zug.",
+  "hinweisEvilErhalten": "Auf einem deiner Felder liegt jetzt Evil. Leg eine Karte darüber, die an diesen Stellen kein Loch hat — dann ist das Böse zugedeckt.",
+  "hinweisSofort": "Du wirst angegriffen! Eine Sofort-Karte kann den Angriff abwehren — du darfst sie jetzt spielen.",
+  "startErstePartie": "Erste Partie mit Tipps",
+  "startErstePartieText": "Gegen einen leichten Computer — Tipps erscheinen genau dann, wenn du sie brauchst."
 }

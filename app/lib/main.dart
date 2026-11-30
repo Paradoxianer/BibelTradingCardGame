@@ -37,18 +37,31 @@ class BtcgApp extends StatelessWidget {
             theme: ThemeData(
               colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
             ),
-            home: Builder(
-              builder:
-                  (context) => OnboardingScreen(
-                    onFertig:
-                        () => Navigator.of(context).pushReplacement(
+            // Die Einführung nur beim allerersten Start — danach über „?"
+            // auf dem Startbildschirm.
+            home: einfuehrungGesehen()
+                ? const StartScreen()
+                : Builder(
+                    builder: (context) => OnboardingScreen(
+                      onFertig: () {
+                        merkeEinfuehrungGesehen();
+                        Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
                             builder: (_) => const StartScreen(),
                           ),
-                        ),
+                        );
+                      },
+                    ),
                   ),
-            ),
           ),
     );
   }
 }
+
+const String _einfuehrungSchluessel = 'EinfuehrungGesehen';
+
+bool einfuehrungGesehen() =>
+    HydratedBloc.storage.read(_einfuehrungSchluessel) == true;
+
+Future<void> merkeEinfuehrungGesehen() =>
+    HydratedBloc.storage.write(_einfuehrungSchluessel, true);

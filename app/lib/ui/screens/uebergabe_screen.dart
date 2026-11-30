@@ -2,6 +2,7 @@ import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/sprache.dart';
+import '../widgets/spiel_hilfen.dart';
 
 /// Zwischen zwei Zügen: zeigt dem gerade aktiven Spieler seine Wertungs-
 /// Aufschlüsselung (ARCHITEKTUR §2), dann verdeckt die Handkarten des
@@ -33,12 +34,10 @@ class UebergabeScreen extends StatelessWidget {
                 style: const TextStyle(color: Colors.white, fontSize: 18),
               ),
               const SizedBox(height: 8),
-              for (final f in wertung.felder)
-                if (f.punkte != 0)
-                  Text(
-                    context.l10n.uebergabeFeld(f.feldIndex + 1, mitVorzeichen(f.punkte)),
-                    style: const TextStyle(color: Colors.white70, fontSize: 13),
-                  ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: WertungsAufschluesselung(wertung: wertung),
+              ),
               if (wertung.globalerZuschlag != 0)
                 Text(
                   context.l10n.uebergabeGlobal(mitVorzeichen(wertung.globalerZuschlag)),

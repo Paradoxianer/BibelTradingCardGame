@@ -94,11 +94,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String uebergabeFeld(int nummer, Object punkte) {
-    return 'Field $nummer: $punkte';
-  }
-
-  @override
   String uebergabeGlobal(Object punkte) {
     return 'Global effects: $punkte';
   }
@@ -123,17 +118,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phaseReaktion => 'React to evil';
 
   @override
-  String get hinweisBauen => 'Drag a card onto one of your fields, or tap it.';
-
-  @override
-  String get hinweisEvil =>
-      'Drag an evil card onto an opponent’s field (optional).';
-
-  @override
   String get bauenUeberspringen => 'Skip building';
-
-  @override
-  String get evilUeberspringen => 'Skip evil';
 
   @override
   String get bauenUeberspringenFrage => 'Skip building?';
@@ -146,9 +131,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String reaktionTitel(Object name) {
     return 'Evil attack on $name! You may react with an instant card.';
   }
-
-  @override
-  String get passen => 'Pass';
 
   @override
   String get regelSonstiges => 'This move is not allowed.';
@@ -454,4 +436,148 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onbBereitFuss =>
       'You can find this explanation again at any time\nvia the help button on the start screen.';
+
+  @override
+  String get verstanden => 'Got it';
+
+  @override
+  String get zugBeenden => 'End turn';
+
+  @override
+  String get rueckgaengig => 'Undo';
+
+  @override
+  String get jetztBauen =>
+      'Pick a card from your hand and place it on one of your fields.';
+
+  @override
+  String jetztFeldWaehlen(Object name) {
+    return 'Tap one of your fields to place “$name” there.';
+  }
+
+  @override
+  String get jetztEvil =>
+      'You may place an evil card on an opponent’s field — or end your turn.';
+
+  @override
+  String jetztEvilZiel(Object name) {
+    return 'Tap an opponent’s field to place “$name” there.';
+  }
+
+  @override
+  String get jetztBeenden =>
+      'Done? Then end your turn. Until then you can take the card back.';
+
+  @override
+  String jetztReaktion(Object name) {
+    return '$name is under attack. You can defend with an instant card.';
+  }
+
+  @override
+  String reagierenMit(Object name) {
+    return 'React with “$name”';
+  }
+
+  @override
+  String get nichtReagieren => 'Don’t react';
+
+  @override
+  String gegnerZugTitel(Object name) {
+    return '$name’s turn:';
+  }
+
+  @override
+  String gegnerLegte(Object karte, int feld) {
+    return 'placed “$karte” on field $feld';
+  }
+
+  @override
+  String gegnerEvil(Object karte, int feld) {
+    return 'placed evil “$karte” on your field $feld';
+  }
+
+  @override
+  String gegnerWertung(Object punkte) {
+    return 'score $punkte';
+  }
+
+  @override
+  String deineWertung(Object punkte) {
+    return 'Your last score: $punkte';
+  }
+
+  @override
+  String feldKurz(int nummer) {
+    return 'Field $nummer';
+  }
+
+  @override
+  String get personKurzVater => 'F';
+
+  @override
+  String get personKurzSohn => 'S';
+
+  @override
+  String get personKurzGeist => 'HS';
+
+  @override
+  String get keinePunkte => 'nothing visible';
+
+  @override
+  String get spickzettel => 'Rules at a glance';
+
+  @override
+  String get spickZiel => 'Goal: 100 holiness. You start with 30.';
+
+  @override
+  String get spickZug =>
+      'Your turn: 1. Place a card on one of your fields. 2. If you like: place an evil card on an opponent (from round 2). 3. End your turn — your fields are scored and you draw up to 5 cards.';
+
+  @override
+  String get spickBunt => 'Coloured only counts when seen through a hole.';
+
+  @override
+  String get spickSchwarz => 'Black always counts while it is visible.';
+
+  @override
+  String get spickLoch => 'A hole lets the card below show through.';
+
+  @override
+  String get spickEvil =>
+      'Against evil: place a card on top that has no hole in that spot.';
+
+  @override
+  String get hinweisErsterZug =>
+      'Place a card from your hand on one of your fields — drag it or tap it. Field 1 holds “Everyone Has Sinned”: it costs you holiness every turn until you cover it.';
+
+  @override
+  String get hinweisZugBeenden =>
+      'Well placed! Below each field you see what it is worth right now. If you are happy, end your turn — otherwise take the card back.';
+
+  @override
+  String get hinweisWertung =>
+      'After every turn your fields are scored. At the top you see where the points came from: green is plus, red is minus.';
+
+  @override
+  String get hinweisLoch =>
+      'A coloured value of the card below now counts through a hole. That is how you gain holiness: put holes over coloured values!';
+
+  @override
+  String get hinweisEvilMoeglich =>
+      'You have an evil card. Put it on an opponent’s field — it costs them points while it is visible. Or simply end your turn.';
+
+  @override
+  String get hinweisEvilErhalten =>
+      'There is evil on one of your fields now. Put a card on top that has no holes in those spots — then the evil is covered.';
+
+  @override
+  String get hinweisSofort =>
+      'You are under attack! An instant card can fend it off — you may play it now.';
+
+  @override
+  String get startErstePartie => 'First game with tips';
+
+  @override
+  String get startErstePartieText =>
+      'Against an easy computer — tips appear exactly when you need them.';
 }

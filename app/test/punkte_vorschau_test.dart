@@ -92,7 +92,6 @@ void main() {
       locale: const Locale('de'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      
           home: BlocProvider.value(
             value: bloc,
             child: SpielScreen(onNeuesSpiel: () {}),

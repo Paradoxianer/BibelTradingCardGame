@@ -236,12 +236,6 @@ abstract class AppLocalizations {
   /// **'Wertung: {punkte} Heiligkeit'**
   String uebergabeWertung(Object punkte);
 
-  /// No description provided for @uebergabeFeld.
-  ///
-  /// In de, this message translates to:
-  /// **'Feld {nummer}: {punkte}'**
-  String uebergabeFeld(int nummer, Object punkte);
-
   /// No description provided for @uebergabeGlobal.
   ///
   /// In de, this message translates to:
@@ -278,29 +272,11 @@ abstract class AppLocalizations {
   /// **'Reaktion auf Evil'**
   String get phaseReaktion;
 
-  /// No description provided for @hinweisBauen.
-  ///
-  /// In de, this message translates to:
-  /// **'Karte auf ein eigenes Feld ziehen oder antippen.'**
-  String get hinweisBauen;
-
-  /// No description provided for @hinweisEvil.
-  ///
-  /// In de, this message translates to:
-  /// **'Evil-Karte auf ein Feld eines Mitspielers ziehen (optional).'**
-  String get hinweisEvil;
-
   /// No description provided for @bauenUeberspringen.
   ///
   /// In de, this message translates to:
   /// **'Bauen überspringen'**
   String get bauenUeberspringen;
-
-  /// No description provided for @evilUeberspringen.
-  ///
-  /// In de, this message translates to:
-  /// **'Evil überspringen'**
-  String get evilUeberspringen;
 
   /// No description provided for @bauenUeberspringenFrage.
   ///
@@ -319,12 +295,6 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Evil-Angriff auf {name}! Reaktion mit Sofort-Karte möglich.'**
   String reaktionTitel(Object name);
-
-  /// No description provided for @passen.
-  ///
-  /// In de, this message translates to:
-  /// **'Passen'**
-  String get passen;
 
   /// No description provided for @regelSonstiges.
   ///
@@ -871,6 +841,228 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Diese Erklärung findest du jederzeit wieder über den\nHilfe-Button auf dem Startbildschirm.'**
   String get onbBereitFuss;
+
+  /// No description provided for @verstanden.
+  ///
+  /// In de, this message translates to:
+  /// **'Verstanden'**
+  String get verstanden;
+
+  /// No description provided for @zugBeenden.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug beenden'**
+  String get zugBeenden;
+
+  /// No description provided for @rueckgaengig.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurücknehmen'**
+  String get rueckgaengig;
+
+  /// No description provided for @jetztBauen.
+  ///
+  /// In de, this message translates to:
+  /// **'Wähle eine Karte aus deiner Hand und lege sie auf eines deiner Felder.'**
+  String get jetztBauen;
+
+  /// No description provided for @jetztFeldWaehlen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf eines deiner Felder, um „{name}\" dorthin zu legen.'**
+  String jetztFeldWaehlen(Object name);
+
+  /// No description provided for @jetztEvil.
+  ///
+  /// In de, this message translates to:
+  /// **'Du darfst eine Evil-Karte auf ein Feld deines Gegners legen — oder den Zug beenden.'**
+  String get jetztEvil;
+
+  /// No description provided for @jetztEvilZiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe auf ein Feld deines Gegners, um „{name}\" dorthin zu legen.'**
+  String jetztEvilZiel(Object name);
+
+  /// No description provided for @jetztBeenden.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig? Dann beende den Zug. Bis dahin kannst du die Karte zurücknehmen.'**
+  String get jetztBeenden;
+
+  /// No description provided for @jetztReaktion.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} wird angegriffen. Mit einer Sofort-Karte kannst du dich wehren.'**
+  String jetztReaktion(Object name);
+
+  /// No description provided for @reagierenMit.
+  ///
+  /// In de, this message translates to:
+  /// **'Reagieren mit „{name}\"'**
+  String reagierenMit(Object name);
+
+  /// No description provided for @nichtReagieren.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht reagieren'**
+  String get nichtReagieren;
+
+  /// No description provided for @gegnerZugTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} war dran:'**
+  String gegnerZugTitel(Object name);
+
+  /// No description provided for @gegnerLegte.
+  ///
+  /// In de, this message translates to:
+  /// **'legte „{karte}\" auf Feld {feld}'**
+  String gegnerLegte(Object karte, int feld);
+
+  /// No description provided for @gegnerEvil.
+  ///
+  /// In de, this message translates to:
+  /// **'legte Evil „{karte}\" auf dein Feld {feld}'**
+  String gegnerEvil(Object karte, int feld);
+
+  /// No description provided for @gegnerWertung.
+  ///
+  /// In de, this message translates to:
+  /// **'Wertung {punkte}'**
+  String gegnerWertung(Object punkte);
+
+  /// No description provided for @deineWertung.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine letzte Wertung: {punkte}'**
+  String deineWertung(Object punkte);
+
+  /// No description provided for @feldKurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Feld {nummer}'**
+  String feldKurz(int nummer);
+
+  /// No description provided for @personKurzVater.
+  ///
+  /// In de, this message translates to:
+  /// **'V'**
+  String get personKurzVater;
+
+  /// No description provided for @personKurzSohn.
+  ///
+  /// In de, this message translates to:
+  /// **'S'**
+  String get personKurzSohn;
+
+  /// No description provided for @personKurzGeist.
+  ///
+  /// In de, this message translates to:
+  /// **'G'**
+  String get personKurzGeist;
+
+  /// No description provided for @keinePunkte.
+  ///
+  /// In de, this message translates to:
+  /// **'nichts sichtbar'**
+  String get keinePunkte;
+
+  /// No description provided for @spickzettel.
+  ///
+  /// In de, this message translates to:
+  /// **'Regeln auf einen Blick'**
+  String get spickzettel;
+
+  /// No description provided for @spickZiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziel: 100 Heiligkeit. Du startest mit 30.'**
+  String get spickZiel;
+
+  /// No description provided for @spickZug.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Zug: 1. Eine Karte auf ein eigenes Feld legen. 2. Wenn du willst: eine Evil-Karte beim Gegner ablegen (ab Runde 2). 3. Zug beenden — deine Felder werden gewertet, du ziehst auf 5 Karten nach.'**
+  String get spickZug;
+
+  /// No description provided for @spickBunt.
+  ///
+  /// In de, this message translates to:
+  /// **'Bunt zählt nur, wenn du es durch ein Loch siehst.'**
+  String get spickBunt;
+
+  /// No description provided for @spickSchwarz.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwarz zählt immer, solange es sichtbar ist.'**
+  String get spickSchwarz;
+
+  /// No description provided for @spickLoch.
+  ///
+  /// In de, this message translates to:
+  /// **'Ein Loch lässt die Karte darunter durchscheinen.'**
+  String get spickLoch;
+
+  /// No description provided for @spickEvil.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen Evil hilft: eine Karte darüberlegen, die an dieser Stelle kein Loch hat.'**
+  String get spickEvil;
+
+  /// No description provided for @hinweisErsterZug.
+  ///
+  /// In de, this message translates to:
+  /// **'Lege eine Karte aus deiner Hand auf eines deiner Felder — ziehen oder antippen. Auf Feld 1 liegt „Alle sind Sünder\": Sie kostet dich jeden Zug Heiligkeit, bis du sie zudeckst.'**
+  String get hinweisErsterZug;
+
+  /// No description provided for @hinweisZugBeenden.
+  ///
+  /// In de, this message translates to:
+  /// **'Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Passt alles, beende den Zug — sonst nimm die Karte zurück.'**
+  String get hinweisZugBeenden;
+
+  /// No description provided for @hinweisWertung.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach jedem Zug werden deine Felder gewertet. Oben steht, woher die Punkte kamen: Grün ist Plus, Rot ist Minus.'**
+  String get hinweisWertung;
+
+  /// No description provided for @hinweisLoch.
+  ///
+  /// In de, this message translates to:
+  /// **'Durch ein Loch zählt jetzt ein bunter Wert der Karte darunter. So sammelst du Heiligkeit: Löcher über bunte Werte legen!'**
+  String get hinweisLoch;
+
+  /// No description provided for @hinweisEvilMoeglich.
+  ///
+  /// In de, this message translates to:
+  /// **'Du hast eine Evil-Karte. Leg sie auf ein Feld deines Gegners — sie kostet ihn Punkte, solange sie sichtbar ist. Oder beende einfach den Zug.'**
+  String get hinweisEvilMoeglich;
+
+  /// No description provided for @hinweisEvilErhalten.
+  ///
+  /// In de, this message translates to:
+  /// **'Auf einem deiner Felder liegt jetzt Evil. Leg eine Karte darüber, die an diesen Stellen kein Loch hat — dann ist das Böse zugedeckt.'**
+  String get hinweisEvilErhalten;
+
+  /// No description provided for @hinweisSofort.
+  ///
+  /// In de, this message translates to:
+  /// **'Du wirst angegriffen! Eine Sofort-Karte kann den Angriff abwehren — du darfst sie jetzt spielen.'**
+  String get hinweisSofort;
+
+  /// No description provided for @startErstePartie.
+  ///
+  /// In de, this message translates to:
+  /// **'Erste Partie mit Tipps'**
+  String get startErstePartie;
+
+  /// No description provided for @startErstePartieText.
+  ///
+  /// In de, this message translates to:
+  /// **'Gegen einen leichten Computer — Tipps erscheinen genau dann, wenn du sie brauchst.'**
+  String get startErstePartieText;
 }
 
 class _AppLocalizationsDelegate

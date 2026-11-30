@@ -153,7 +153,6 @@ void main() {
       locale: const Locale('de'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      
           home: Center(
             child: SizedBox(
               width: boxBreite,
