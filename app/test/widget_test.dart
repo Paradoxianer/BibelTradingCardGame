@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
+import 'package:btcg_app/l10n/sprache.dart';
+import 'package:btcg_app/data/kartenset_loader.dart';
 import 'package:btcg_app/main.dart';
+import 'package:btcg_app/ui/screens/start_screen.dart';
 
 import 'test_storage.dart';
 
@@ -13,13 +16,18 @@ import 'test_storage.dart';
 /// blockieren würde — deshalb hier gezielt außerhalb davon abwarten und mit
 /// pump() statt pumpAndSettle() weitermachen.
 Future<void> _kartendatenAbwarten(WidgetTester tester) async {
-  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
-  await tester.pump();
+  for (var i = 0; i < 20; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pump();
+    if (find.byType(CircularProgressIndicator).evaluate().isEmpty) return;
+  }
 }
 
 void main() {
   setUp(() {
     HydratedBloc.storage = SpeicherImArbeitsspeicher();
+    // Die Testumgebung meldet Englisch als Gerätesprache.
+    gewaehlteSprache.value = const Locale('de');
   });
 
   testWidgets('Onboarding zeigt die erste Seite, dann Startscreen nach Überspringen', (
@@ -70,5 +78,28 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Willkommen bei BibelTradingCardGame'), findsOneWidget);
+  });
+
+  testWidgets('auf Englisch sind Startbildschirm und Karten englisch', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: StartScreen(),
+      ),
+    );
+    await _kartendatenAbwarten(tester);
+
+    expect(find.text('Play against the computer'), findsOneWidget);
+    expect(find.textContaining('cards loaded'), findsOneWidget);
+
+    final karten = await tester.runAsync(() => ladeKartenset(sprache: 'en'));
+    final johannes = karten!.alleKarten.firstWhere((k) => k.cardId == 'LE2013');
+    expect(johannes.name, 'So Loved');
+    expect(johannes.vers.stelle, 'John 3:16');
+    expect(johannes.vers.text, startsWith('For God so loved the world'));
   });
 }

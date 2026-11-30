@@ -9,7 +9,8 @@ class GameUiState {
   final bool zeigtUebergabe;
   final Wertung? letzteWertung;
   final List<GameEvent> letzteEvents;
-  final String? fehler;
+  /// Warum der letzte Zug abgelehnt wurde; die UI übersetzt den Grund.
+  final RegelVerstossGrund? fehler;
 
   const GameUiState({
     required this.spiel,
@@ -37,7 +38,7 @@ class GameUiState {
     zeigtUebergabe: zeigtUebergabe ?? this.zeigtUebergabe,
     letzteWertung: letzteWertung ?? this.letzteWertung,
     letzteEvents: letzteEvents ?? this.letzteEvents,
-    fehler: fehler == _unset ? this.fehler : fehler as String?,
+    fehler: fehler == _unset ? this.fehler : fehler as RegelVerstossGrund?,
   );
 }
 

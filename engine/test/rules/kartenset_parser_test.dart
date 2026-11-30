@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:btcg_engine/engine.dart';
@@ -32,6 +33,44 @@ void main() {
 
   test('lernsatz ist optional', () {
     expect(parseKarte('BASE', _karte()).lernsatz, isNull);
+  });
+
+  test('Übersetzung aus i18n, Deutsch als Rückfall', () {
+    final json = _karte(lernsatz: 'Alles beginnt bei Gott.')
+      ..['i18n'] = {
+        'en': {
+          'name': 'God Creates Everything',
+          'lernsatz': 'It starts with God.',
+        },
+      };
+    final en = parseKarte('BASE', json, sprache: 'en');
+    expect(en.name, 'God Creates Everything');
+    expect(en.lernsatz, 'It starts with God.');
+    expect(en.vers.stelle, '1. Mose 1,1', reason: 'fehlt in en → Deutsch');
+    expect(parseKarte('BASE', json).name, 'Gott schafft alles');
+  });
+
+  test('jede Karte ist in jeder Sprache vollständig', () {
+    final text = File('../data/sets/base.json').readAsStringSync();
+    for (final sprache in kSprachen) {
+      final json = jsonDecode(text) as Map<String, dynamic>;
+      for (final tab in (json['tabs'] as Map<String, dynamic>).values) {
+        for (final k in (tab as List).cast<Map<String, dynamic>>()) {
+          final t =
+              sprache == 'de'
+                  ? k
+                  : (k['i18n'] as Map<String, dynamic>?)?[sprache]
+                      as Map<String, dynamic>?;
+          for (final feld in ['name', 'bible_vers', 'bible_text', 'lernsatz']) {
+            expect(
+              (t?[feld] as String?)?.trim(),
+              isNotEmpty,
+              reason: '${k['card_id']} $sprache.$feld',
+            );
+          }
+        }
+      }
+    }
   });
 
   group('data/sets/base.json', () {

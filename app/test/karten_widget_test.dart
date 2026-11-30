@@ -3,6 +3,7 @@ import 'package:btcg_app/ui/widgets/slot_symbole.dart';
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:btcg_app/l10n/app_localizations.dart';
 
 Karte _karte(
   String id,
@@ -29,7 +30,11 @@ List<SlotAnzeige> _gezeichnet(WidgetTester tester) =>
     tester.widget<SlotSymbole>(find.byType(SlotSymbole)).zellen;
 
 Future<void> _zeige(WidgetTester tester, Widget w) async {
-  await tester.pumpWidget(MaterialApp(home: Scaffold(body: Center(child: w))));
+  await tester.pumpWidget(MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: Center(child: w))));
 }
 
 void main() {
@@ -145,6 +150,10 @@ void main() {
     Future<Size> groesseBei(double boxBreite, double boxHoehe) async {
       await tester.pumpWidget(
         MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      
           home: Center(
             child: SizedBox(
               width: boxBreite,

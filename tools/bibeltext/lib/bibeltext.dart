@@ -109,16 +109,63 @@ const Map<String, String> _alias = {
   'Offbenbarung': 'Offenbarung',
 };
 
+const List<String> _buecher = [..._altesTestament, ..._neuesTestament];
+
+/// Englische Buchnamen (World English Bible), gleiche Reihenfolge wie
+/// [_buecher].
+const List<String> englischeBuecher = [
+  'Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy', 'Joshua',
+  'Judges', 'Ruth', '1 Samuel', '2 Samuel', '1 Kings', '2 Kings',
+  '1 Chronicles', '2 Chronicles', 'Ezra', 'Nehemiah', 'Esther', 'Job',
+  'Psalm', 'Proverbs', 'Ecclesiastes', 'Song of Songs', 'Isaiah', 'Jeremiah',
+  'Lamentations', 'Ezekiel', 'Daniel', 'Hosea', 'Joel', 'Amos', 'Obadiah',
+  'Jonah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai', 'Zechariah',
+  'Malachi',
+  'Matthew', 'Mark', 'Luke', 'John', 'Acts', 'Romans', '1 Corinthians',
+  '2 Corinthians', 'Galatians', 'Ephesians', 'Philippians', 'Colossians',
+  '1 Thessalonians', '2 Thessalonians', '1 Timothy', '2 Timothy', 'Titus',
+  'Philemon', 'Hebrews', 'James', '1 Peter', '2 Peter', '1 John', '2 John',
+  '3 John', 'Jude', 'Revelation',
+];
+
+String _schluessel(String name) =>
+    name.toLowerCase().replaceAll(RegExp(r'[.\s]'), '');
+
+final Map<String, int> _buchIndex = {
+  for (var i = 0; i < _buecher.length; i++) _schluessel(_buecher[i]): i,
+  for (var i = 0; i < englischeBuecher.length; i++)
+    _schluessel(englischeBuecher[i]): i,
+  for (final e in _alias.entries)
+    _schluessel(e.key): _buecher.indexOf(e.value),
+  _schluessel('Psalms'): 18,
+};
+
+/// 0-basierte Nummer des Buches (1. Mose = 0 … Offenbarung = 65), für
+/// deutsche wie englische Namen.
+int buchNummer(String buch) =>
+    _buchIndex[_schluessel(buch)] ??
+    (throw FormatException('Unbekanntes Buch: "$buch"'));
+
 /// Relativer Pfad der Buchdatei in der Quelle, z. B.
 /// `Neues Testament/04 - Johannes.txt`.
 String buchDatei(String buch) {
-  final norm = _normBuch(buch);
-  final name = _alias[norm] ?? norm;
-  var i = _altesTestament.indexOf(name);
-  if (i >= 0) return 'Altes Testament/${_nr(i)} - $name.txt';
-  i = _neuesTestament.indexOf(name);
-  if (i >= 0) return 'Neues Testament/${_nr(i)} - $name.txt';
-  throw FormatException('Unbekanntes Buch: "$buch"');
+  final i = buchNummer(buch);
+  final name = _buecher[i];
+  return i < _altesTestament.length
+      ? 'Altes Testament/${_nr(i)} - $name.txt'
+      : 'Neues Testament/${_nr(i - _altesTestament.length)} - $name.txt';
+}
+
+/// Die deutsche Angabe mit englischem Buchnamen und `:` — gleiche
+/// Nummerierung. Wo die englische Zählung abweicht (z. B. Psalm-
+/// Überschriften), wird die Stelle auf der Karte von Hand gesetzt.
+String englischeStelle(String deutsch) {
+  final s = parseStelle(deutsch);
+  final rest = RegExp(r'\s+(\d+.*)$').firstMatch(deutsch.trim())![1]!;
+  final nummern = s.kapitel == 1 && !rest.contains(RegExp('[,:]'))
+      ? rest
+      : rest.replaceFirst(RegExp(r'\s*,\s*'), ':');
+  return '${englischeBuecher[buchNummer(s.buch)]} $nummern';
 }
 
 String _nr(int i) => (i + 1).toString().padLeft(2, '0');
@@ -166,11 +213,11 @@ class Bibelstelle {
 /// `Psalm 150, 1-6`, `Römer 5, 12b`, `Judas 20`, `1Petrus 5,8b`.
 Bibelstelle parseStelle(String text) {
   final m = RegExp(
-    r'^\s*(.+?)\s+(\d+)(?:\s*,\s*(\d+)([ab]?)(?:\s*[-–]\s*(\d+)([ab]?))?)?\s*$',
+    r'^\s*(.+?)\s+(\d+)(?:\s*[,:]\s*(\d+)([ab]?)(?:\s*[-–]\s*(\d+)([ab]?))?)?\s*$',
   ).firstMatch(text);
   if (m == null) throw FormatException('Unlesbare Bibelstelle: "$text"');
   final buch = _normBuch(m[1]!);
-  final name = _alias[buch] ?? buch;
+  final name = _buecher[buchNummer(buch)];
   final teil = (m[4] ?? '').isNotEmpty || (m[6] ?? '').isNotEmpty;
   if (m[3] == null) {
     if (!_einKapitel.contains(name)) {

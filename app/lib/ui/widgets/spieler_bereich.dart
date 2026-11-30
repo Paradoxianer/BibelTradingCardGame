@@ -1,6 +1,7 @@
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/sprache.dart';
 import 'karten_widget.dart';
 
 /// Ein Spielerbereich — **für jeden Spieler gleich aufgebaut**: Name und
@@ -143,7 +144,7 @@ class _Kopfzeile extends StatelessWidget {
       ),
       const SizedBox(width: 10),
       Text(
-        'Hand ${spieler.hand.length}',
+        context.l10n.handAnzahl(spieler.hand.length),
         style: const TextStyle(fontSize: 11, color: Colors.white70),
       ),
     ],
@@ -191,8 +192,8 @@ class _Ziehstapel extends StatelessWidget {
             border: Border.all(color: Colors.black26),
             borderRadius: BorderRadius.circular(breite / 14),
           ),
-          child: const Text(
-            'leer',
+          child: Text(
+            context.l10n.stapelLeer,
             style: TextStyle(fontSize: 10, color: Colors.white54),
           ),
         )
@@ -200,7 +201,7 @@ class _Ziehstapel extends StatelessWidget {
         KartenWidget.verdeckt(deck.first, breite: breite),
       const SizedBox(height: 2),
       Text(
-        deck.isEmpty ? 'Deck leer' : '${deck.length} im Deck',
+        deck.isEmpty ? context.l10n.deckLeer : context.l10n.imDeck(deck.length),
         style: const TextStyle(fontSize: 10, color: Colors.white70),
       ),
     ],
@@ -225,9 +226,9 @@ class _Hand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (spieler.hand.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          'keine Handkarten',
+          context.l10n.keineHandkarten,
           style: TextStyle(fontSize: 11, color: Colors.white54),
         ),
       );

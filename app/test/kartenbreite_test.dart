@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'test_storage.dart';
+import 'package:btcg_app/l10n/app_localizations.dart';
 
 Karte _karte(String id, List<String> slots, {Kategorie kategorie = Kategorie.gebet, int max = 3}) => Karte(
   id: id,
@@ -101,7 +102,11 @@ void main() {
       final bloc = _bloc(_kartenset());
       addTearDown(bloc.close);
       await tester.pumpWidget(
-        MaterialApp(home: BlocProvider.value(value: bloc, child: SpielScreen(onNeuesSpiel: () {}))),
+        MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: BlocProvider.value(value: bloc, child: SpielScreen(onNeuesSpiel: () {}))),
       );
       await tester.pump();
 

@@ -2,6 +2,7 @@ import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/deck_repository.dart';
+import '../../l10n/sprache.dart';
 import '../widgets/cover_flow.dart';
 import '../widgets/karten_widget.dart';
 
@@ -104,7 +105,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
             title: Text(titel),
             content: TextField(controller: controller, autofocus: true),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: const Text('Abbrechen')),
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.abbrechen)),
               FilledButton(onPressed: () => Navigator.pop(context, controller.text.trim()), child: Text(knopf)),
             ],
           ),
@@ -112,7 +113,11 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
   }
 
   Future<void> _neuesDeckAnlegen() async {
-    final name = await _namensDialog(titel: 'Neues Deck', startwert: 'Deck ${_alleDecks.length + 1}', knopf: 'Anlegen');
+    final name = await _namensDialog(
+      titel: context.l10n.neuesDeck,
+      startwert: context.l10n.deckNameVorschlag(_alleDecks.length + 1),
+      knopf: context.l10n.anlegen,
+    );
     if (name == null || name.isEmpty) return;
     await DeckRepository.speichereKarten(_aktiveDeckId, _deck);
     final id = await DeckRepository.anlegen(name);
@@ -127,9 +132,9 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
 
   Future<void> _deckUmbenennen() async {
     final neuerName = await _namensDialog(
-      titel: 'Deck umbenennen',
+      titel: context.l10n.deckUmbenennen,
       startwert: _aktuellerEintrag.name,
-      knopf: 'Umbenennen',
+      knopf: context.l10n.umbenennen,
     );
     if (neuerName == null || neuerName.isEmpty) return;
     await DeckRepository.umbenennen(_aktiveDeckId, neuerName);
@@ -142,11 +147,11 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
       context: context,
       builder:
           (context) => AlertDialog(
-            title: const Text('Deck löschen?'),
-            content: Text('„${_aktuellerEintrag.name}" wird endgültig gelöscht.'),
+            title: Text(context.l10n.deckLoeschenFrage),
+            content: Text(context.l10n.deckLoeschenText(_aktuellerEintrag.name)),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Abbrechen')),
-              FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Löschen')),
+              TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.abbrechen)),
+              FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(context.l10n.loeschen)),
             ],
           ),
     );
@@ -255,7 +260,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
   Future<void> _speichern() async {
     await DeckRepository.speichereKarten(_aktiveDeckId, _deck);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Deck gespeichert.')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.deckGespeichert)));
   }
 
   Widget _karteVoll(Karte karte) => KartenWidget.handkarte(karte, breite: null, ansicht: KartenAnsicht.voll);
@@ -306,7 +311,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
                     if (deckIndex != null) _entfernenBei(deckIndex);
                   },
                   icon: const Icon(Icons.remove_circle_outline),
-                  label: const Text('Aus dem Deck nehmen'),
+                  label: Text(context.l10n.ausDemDeckNehmen),
                 )
               else
                 FilledButton.icon(
@@ -318,7 +323,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
                           }
                           : null,
                   icon: const Icon(Icons.add_circle_outline),
-                  label: Text(_kannHinzufuegen(karte) ? 'Ins Deck legen' : 'Maximum erreicht'),
+                  label: Text(_kannHinzufuegen(karte) ? context.l10n.insDeckLegen : context.l10n.maximumErreicht),
                 ),
             ],
           ),
@@ -327,7 +332,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final fehler = pruefeDeck(_deck);
+    final fehler = [for (final f in pruefeDeckDetail(_deck)) deckFehlerText(context.l10n, f)];
     final evilAnzahl = _deck.where((k) => k.kategorie == Kategorie.evil).length;
     final deckAnzeige = _deckAnzeige;
     final pool = _poolGefiltert;
@@ -338,15 +343,15 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
       appBar: AppBar(
         title: Text(_aktuellerEintrag.name),
         actions: [
-          IconButton(onPressed: _deckUmbenennen, icon: const Icon(Icons.edit_outlined), tooltip: 'Deck umbenennen'),
+          IconButton(onPressed: _deckUmbenennen, icon: const Icon(Icons.edit_outlined), tooltip: context.l10n.deckUmbenennen),
           IconButton(
             onPressed: _alleDecks.length > 1 ? _deckLoeschen : null,
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Deck löschen',
+            tooltip: context.l10n.deckLoeschen,
           ),
           PopupMenuButton<String>(
             key: const ValueKey('deck-wechsel-menu'),
-            tooltip: 'Deck wechseln',
+            tooltip: context.l10n.deckWechseln,
             icon: const Icon(Icons.folder_open_outlined),
             onSelected: (id) => id == _neuesDeckSentinel ? _neuesDeckAnlegen() : _deckWechseln(id),
             itemBuilder:
@@ -354,9 +359,11 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
                   for (final d in _alleDecks)
                     CheckedPopupMenuItem(value: d.id, checked: d.id == _aktiveDeckId, child: Text(d.name)),
                   const PopupMenuDivider(),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: _neuesDeckSentinel,
-                    child: Row(children: [Icon(Icons.add), SizedBox(width: 8), Text('Neues Deck…')]),
+                    child: Row(
+                      children: [const Icon(Icons.add), const SizedBox(width: 8), Text(context.l10n.neuesDeckMenu)],
+                    ),
                   ),
                 ],
           ),
@@ -368,7 +375,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
           KeyedSubtree(
             key: const ValueKey('deck-filterrow'),
             child: _Kopfzeile(
-              titel: 'Dein Deck',
+              titel: context.l10n.deinDeck,
               filter: _KategorieFilter(aktuell: _deckFilter, onGewaehlt: _deckFilterSetzen),
               sortierung: _SortierMenu(key: const ValueKey('deck-sortmenu'), onGewaehlt: _deckSortieren),
             ),
@@ -389,9 +396,9 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
                     hervorgehoben: kandidaten.isNotEmpty,
                     child:
                         deckAnzeige.isEmpty && _deckLuecke == null
-                            ? const _LeerHinweis(
-                              'Noch keine Karten im Deck.',
-                              'Zieh Karten von unten nach oben hierher.',
+                            ? _LeerHinweis(
+                              context.l10n.deckLeerTitel,
+                              context.l10n.deckLeerHinweis,
                             )
                             : CoverFlow(
                               key: _deckFlow,
@@ -417,7 +424,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
                     ? null
                     : IconButton.filledTonal(
                       key: const ValueKey('deck-entfernen'),
-                      tooltip: 'Aus dem Deck entfernen',
+                      tooltip: context.l10n.ausDeckEntfernen,
                       onPressed: () => _entfernenBei(deckAnzeige[deckMitte]),
                       icon: const Icon(Icons.remove),
                     ),
@@ -426,7 +433,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
           KeyedSubtree(
             key: const ValueKey('pool-filterrow'),
             child: _Kopfzeile(
-              titel: 'Alle Karten',
+              titel: context.l10n.alleKarten,
               filter: _KategorieFilter(aktuell: _filter, onGewaehlt: _filterSetzen),
               sortierung: _SortierMenu(
                 key: const ValueKey('pool-sortmenu'),
@@ -444,10 +451,10 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
               builder:
                   (context, kandidaten, _) => _Buehne(
                     hervorgehoben: kandidaten.isNotEmpty,
-                    hinweis: kandidaten.isNotEmpty ? 'Loslassen, um die Karte aus dem Deck zu nehmen' : null,
+                    hinweis: kandidaten.isNotEmpty ? context.l10n.loslassenEntfernen : null,
                     child:
                         pool.isEmpty
-                            ? const _LeerHinweis('Keine Karten in dieser Kategorie.', '')
+                            ? _LeerHinweis(context.l10n.keineKartenKategorie, '')
                             : CoverFlow(
                               key: ValueKey(('pool', _filter, _sortierung)),
                               anzahl: pool.length,
@@ -470,7 +477,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
                     ? null
                     : IconButton.filled(
                       key: const ValueKey('pool-hinzufuegen'),
-                      tooltip: 'Zum Deck hinzufügen',
+                      tooltip: context.l10n.zumDeckHinzufuegen,
                       onPressed: _kannHinzufuegen(pool[poolMitte]) ? () => _hinzufuegen(pool[poolMitte]) : null,
                       icon: const Icon(Icons.add),
                     ),
@@ -482,10 +489,10 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: Row(
             children: [
-              TextButton(onPressed: _leeren, child: const Text('Leeren')),
-              TextButton(onPressed: _zufaelligFuellen, child: const Text('Zufällig füllen')),
+              TextButton(onPressed: _leeren, child: Text(context.l10n.leeren)),
+              TextButton(onPressed: _zufaelligFuellen, child: Text(context.l10n.zufaelligFuellen)),
               const Spacer(),
-              FilledButton(onPressed: fehler.isEmpty ? _speichern : null, child: const Text('Speichern')),
+              FilledButton(onPressed: fehler.isEmpty ? _speichern : null, child: Text(context.l10n.speichern)),
             ],
           ),
         ),
@@ -653,11 +660,11 @@ class _StatusLeiste extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '$gesamt/$kDeckGroesse Karten · $evil/$kEvilAnzahlImDeck Evil',
+          context.l10n.deckStatus(gesamt, kDeckGroesse, evil, kEvilAnzahlImDeck),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         if (fehler.isEmpty)
-          const Text('Deck ist gültig.', style: TextStyle(color: Colors.green))
+          Text(context.l10n.deckGueltig, style: const TextStyle(color: Colors.green))
         else
           for (final f in fehler) Text(f, style: const TextStyle(color: Colors.deepOrange)),
       ],
@@ -677,9 +684,9 @@ class _KategorieFilter extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     child: Row(
       children: [
-        _chip(context, null, 'Alle'),
+        _chip(context, null, context.l10n.filterAlle),
         for (final k in Kategorie.values)
-          if (k != Kategorie.start) _chip(context, k, k.name[0].toUpperCase() + k.name.substring(1)),
+          if (k != Kategorie.start) _chip(context, k, kategorieName(context.l10n, k)),
       ],
     ),
   );
@@ -720,17 +727,25 @@ class _Zaehler extends StatelessWidget {
 /// Seltenheit dagegen steht schon auf jeder Karte (auch schon farblich am
 /// Rahmen zu erkennen, [seltenheitsFarbe]) und kostet hier nur eine Zeile.
 enum _Sortierung {
-  kategorie('Kategorie'),
-  seltenheit('Nach Seltenheit'),
-  v1('Nach V1'),
-  v2('Nach V2'),
-  s1('Nach S1'),
-  s2('Nach S2'),
-  hg1('Nach HG1'),
-  hg2('Nach HG2');
+  kategorie,
+  seltenheit,
+  v1,
+  v2,
+  s1,
+  s2,
+  hg1,
+  hg2;
 
-  final String label;
-  const _Sortierung(this.label);
+  String label(AppLocalizations l) => switch (this) {
+    _Sortierung.kategorie => l.sortKategorie,
+    _Sortierung.seltenheit => l.sortSeltenheit,
+    _Sortierung.v1 => l.sortSlot(l.personVater, 1),
+    _Sortierung.v2 => l.sortSlot(l.personVater, 2),
+    _Sortierung.s1 => l.sortSlot(l.personSohn, 1),
+    _Sortierung.s2 => l.sortSlot(l.personSohn, 2),
+    _Sortierung.hg1 => l.sortSlot(l.personGeist, 1),
+    _Sortierung.hg2 => l.sortSlot(l.personGeist, 2),
+  };
 
   int? wertFuer(Karte karte) => switch (this) {
     _Sortierung.kategorie => null,
@@ -775,11 +790,11 @@ class _SortierMenu extends StatelessWidget {
   Widget build(BuildContext context) => PopupMenuButton<_Sortierung>(
     onSelected: onGewaehlt,
     icon: const Icon(Icons.sort),
-    tooltip: 'Sortieren',
+    tooltip: context.l10n.sortieren,
     itemBuilder:
         (context) => [
           for (final s in _Sortierung.values)
-            CheckedPopupMenuItem(value: s, checked: aktuell != null && s == aktuell, child: Text(s.label)),
+            CheckedPopupMenuItem(value: s, checked: aktuell != null && s == aktuell, child: Text(s.label(context.l10n))),
         ],
   );
 }

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'test_storage.dart';
+import 'package:btcg_app/l10n/app_localizations.dart';
 
 Karte _karte(String id, {Kategorie kategorie = Kategorie.gebet, int max = 3}) => Karte(
   id: id,
@@ -131,7 +132,11 @@ void main() {
     tester.view.physicalSize = const Size(900, 1000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(home: DeckbauScreen(kartenset: kartenset)));
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: DeckbauScreen(kartenset: kartenset)));
     await tester.pump();
   }
 
@@ -292,7 +297,7 @@ void main() {
 
     expect(_mitteIst('pool', 'aaa_schwach'), findsOneWidget, reason: 'Standardsortierung ist Kategorie/Name');
 
-    await sortiere(tester, 'pool', 'Nach V1');
+    await sortiere(tester, 'pool', 'Nach Vater 1');
 
     expect(
       _mitteIst('pool', 'ddd_loch'),
@@ -348,7 +353,7 @@ void main() {
 
     expect(_deckKartenReihenfolge(tester), ['aaa_schwach', 'bbb_null', 'ccc_stark', 'ddd_loch']);
 
-    await sortiere(tester, 'deck', 'Nach V1');
+    await sortiere(tester, 'deck', 'Nach Vater 1');
 
     expect(_deckKartenReihenfolge(tester), ['ddd_loch', 'ccc_stark', 'bbb_null', 'aaa_schwach']);
     expect(_mitteIst('deck', 'ddd_loch'), findsOneWidget);

@@ -140,6 +140,30 @@ das Spiel braucht.
 | `anzahlImDeckMax` | Deckbau-Limit; Evil immer `1` |
 | `lernsatz` | Optional. Die Kernaussage der Karte in einem Satz, den auch ein Kind versteht. Steht in der Großansicht über dem Bibeltext. Pflicht für `lehre` und `tun` (Test in `engine/test/rules/kartenset_parser_test.dart`). |
 
+### Übersetzungen (`i18n`)
+
+Übersetzbare Felder stehen je Sprache unter `i18n.<code>`; Slot-Werte,
+Kategorie usw. sind sprachunabhängig und stehen nur einmal da. Deutsch ist
+der Grundtext und zugleich der Rückfall für fehlende Felder.
+
+```json
+"i18n": {
+  "en": {
+    "name": "So Loved",
+    "bible_vers": "John 3:16",
+    "bible_text": "For God so loved the world, …",
+    "lernsatz": "God loves the world so much that he gave his Son; …"
+  }
+}
+```
+
+Pflichtsprachen stehen in `kSprachen` (Engine); ein Test prüft, dass jede
+Karte in jeder davon vollständig ist. Englischer Bibeltext: **World English
+Bible** (gemeinfrei), erzeugt mit `tools/bibeltext … --sprache en`. Die
+englische Stelle wird aus der deutschen abgeleitet; wo die Verszählung
+abweicht (Psalm-Überschriften, Daniel 6, Prediger 5), steht sie von Hand in
+`i18n.en.bible_vers`.
+
 ### Bibeltext
 
 `bible_text` stammt aus der **Menge-Bibel 1939** (gemeinfrei). Er wird nicht

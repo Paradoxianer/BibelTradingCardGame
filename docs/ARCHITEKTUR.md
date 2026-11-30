@@ -141,6 +141,12 @@ der Engine als geparste Objekte übergeben; Laden/Parsen macht die App bzw. das 
   wie die Wert-Tiles zentriert; Dreiecke oben und unten, Spitze zum Ring hin.
 - Persistenz lokaler Spielstände: `HydratedBloc` (bekanntes Muster), kein
   Backend in Phase 1.
+- Mehrsprachigkeit: alle UI-Texte in `app/lib/l10n/app_<sprache>.arb`
+  (Vorlage Deutsch, `flutter gen-l10n`), Zugriff über `context.l10n`. Die
+  Engine liefert keine Anzeigetexte, sondern Codes (`RegelVerstossGrund`,
+  `DeckFehler`), die `l10n/sprache.dart` übersetzt. Kartentexte kommen
+  sprachabhängig aus dem Kartenset (`i18n`, KARTEN_SPEZIFIKATION §5).
+  Neue Sprache: ARB-Datei + `i18n.<code>` je Karte + Code in `kSprachen`.
 
 ## 4. Simulator (Balancing)
 

@@ -10,6 +10,7 @@ import '../../bloc/game_bloc.dart';
 import '../../bloc/spiel_persistenz.dart';
 import '../../data/deck_repository.dart';
 import '../../data/kartenset_loader.dart';
+import '../../l10n/sprache.dart';
 import 'deckbau_screen.dart';
 import 'onboarding_screen.dart';
 import 'spiel_screen.dart';
@@ -22,7 +23,19 @@ class StartScreen extends StatefulWidget {
 }
 
 class _StartScreenState extends State<StartScreen> {
-  late final Future<Kartenset> _kartenset = ladeKartenset();
+  late Future<Kartenset> _kartenset;
+  String? _kartenSprache;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Kartentexte in der App-Sprache — bei Sprachwechsel neu laden.
+    final sprache = context.kartenSprache;
+    if (sprache != _kartenSprache) {
+      _kartenSprache = sprache;
+      _kartenset = ladeKartenset(sprache: sprache);
+    }
+  }
 
   void _oeffneSpiel(
     BuildContext context, {
@@ -57,14 +70,17 @@ class _StartScreenState extends State<StartScreen> {
     Kartenset kartenset, {
     required Map<String, Bot> botSpieler,
   }) async {
+    final l10n = context.l10n;
     await GameBloc.loescheGespeichertesSpiel();
     final random = Random();
     final seed = random.nextInt(1 << 31);
     final aufbauListe = [
-      _spieler1Aufbau(kartenset, seed),
+      _spieler1Aufbau(kartenset, seed, l10n.spielerName(1)),
       baueZufaelligesDeck(
         id: 'p2',
-        name: botSpieler.containsKey('p2') ? 'Computer' : 'Spieler 2',
+        name: botSpieler.containsKey('p2')
+            ? l10n.computerName
+            : l10n.spielerName(2),
         alleKarten: kartenset.alleKarten,
         seed: seed + 1,
       ),
@@ -103,15 +119,15 @@ class _StartScreenState extends State<StartScreen> {
 
   /// Nutzt das gespeicherte eigene Deck (Issue #17), wenn eines vorhanden und
   /// gültig ist — sonst wie bisher ein zufälliges Deck als Fallback.
-  SpielerAufbau _spieler1Aufbau(Kartenset kartenset, int seed) {
+  SpielerAufbau _spieler1Aufbau(Kartenset kartenset, int seed, String name) {
     final eigenesDeck = DeckRepository.ladeKarten(DeckRepository.aktiv(), kartenset.alleKarten);
     if (eigenesDeck.isNotEmpty && pruefeDeck(eigenesDeck).isEmpty) {
       final eStart = kartenset.alleKarten.firstWhere((k) => k.kategorie == Kategorie.start);
-      return SpielerAufbau(id: 'p1', name: 'Spieler 1', deck: eigenesDeck, eStart: eStart);
+      return SpielerAufbau(id: 'p1', name: name, deck: eigenesDeck, eStart: eStart);
     }
     return baueZufaelligesDeck(
       id: 'p1',
-      name: 'Spieler 1',
+      name: name,
       alleKarten: kartenset.alleKarten,
       seed: seed,
     );
@@ -142,15 +158,16 @@ class _StartScreenState extends State<StartScreen> {
         leading: IconButton(
           onPressed: () => _regelnZeigen(context),
           icon: const Icon(Icons.help_outline),
-          tooltip: 'Wie spielt man?',
+          tooltip: context.l10n.startHilfe,
         ),
+        actions: const [_SprachMenu()],
       ),
       body: Center(
         child: FutureBuilder<Kartenset>(
           future: _kartenset,
           builder: (context, snapshot) {
             if (snapshot.hasError) {
-              return Text('Fehler beim Laden der Kartendaten: ${snapshot.error}');
+              return Text(context.l10n.startLadefehler('${snapshot.error}'));
             }
             if (!snapshot.hasData) {
               return const CircularProgressIndicator();
@@ -164,17 +181,17 @@ class _StartScreenState extends State<StartScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'BibelTradingCardGame',
+                  context.l10n.appTitel,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 8),
-                Text('${kartenset.alleKarten.length} Karten geladen (Set ${kartenset.set})'),
+                Text(context.l10n.startKartenGeladen(kartenset.alleKarten.length, kartenset.set)),
                 const SizedBox(height: 32),
                 if (fortsetzenMoeglich) ...[
                   FilledButton.icon(
                     onPressed: () => _spielFortsetzen(context, kartenset),
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Spiel fortsetzen'),
+                    label: Text(context.l10n.startFortsetzen),
                   ),
                   const SizedBox(height: 12),
                 ],
@@ -184,7 +201,7 @@ class _StartScreenState extends State<StartScreen> {
                     kartenset,
                     botSpieler: const {},
                   ),
-                  child: const Text('Neues Hotseat-Spiel (2 Spieler)'),
+                  child: Text(context.l10n.startHotseat),
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
@@ -193,18 +210,18 @@ class _StartScreenState extends State<StartScreen> {
                     kartenset,
                     botSpieler: const {'p2': GreedyBot()},
                   ),
-                  child: const Text('Gegen den Computer spielen'),
+                  child: Text(context.l10n.startGegenComputer),
                 ),
                 const SizedBox(height: 24),
                 TextButton.icon(
                   onPressed: () => _deckBearbeiten(context, kartenset),
                   icon: const Icon(Icons.style_outlined),
-                  label: const Text('Eigenes Deck bearbeiten'),
+                  label: Text(context.l10n.startDeckBearbeiten),
                 ),
                 Text(
                   eigenesDeckAktiv
-                      ? 'Deck "${aktivesDeck.name}" aktiv (${eigenesDeck.length} Karten) — Spieler 1 spielt damit.'
-                      : 'Kein eigenes Deck gespeichert — Spieler 1 bekommt ein zufälliges.',
+                      ? context.l10n.startDeckAktiv(aktivesDeck.name, eigenesDeck.length)
+                      : context.l10n.startKeinDeck,
                   style: Theme.of(context).textTheme.bodySmall,
                   textAlign: TextAlign.center,
                 ),
@@ -215,4 +232,32 @@ class _StartScreenState extends State<StartScreen> {
       ),
     );
   }
+}
+
+/// Sprachwahl: Gerätesprache oder fest Deutsch/Englisch.
+class _SprachMenu extends StatelessWidget {
+  const _SprachMenu();
+
+  static const _namen = {'de': 'Deutsch', 'en': 'English'};
+
+  @override
+  Widget build(BuildContext context) => PopupMenuButton<String>(
+    key: const ValueKey('sprach-menu'),
+    icon: const Icon(Icons.translate),
+    tooltip: context.l10n.sprache,
+    onSelected: (code) => setzeSprache(code.isEmpty ? null : Locale(code)),
+    itemBuilder: (context) => [
+      CheckedPopupMenuItem(
+        value: '',
+        checked: gewaehlteSprache.value == null,
+        child: Text(context.l10n.spracheSystem),
+      ),
+      for (final e in _namen.entries)
+        CheckedPopupMenuItem(
+          value: e.key,
+          checked: gewaehlteSprache.value?.languageCode == e.key,
+          child: Text(e.value),
+        ),
+    ],
+  );
 }

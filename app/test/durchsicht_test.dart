@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'test_storage.dart';
+import 'package:btcg_app/l10n/app_localizations.dart';
 
 /// Prüft am **echten Spielbrett**, dass ein Loch tatsächlich durchsichtig ist.
 ///
@@ -114,6 +115,10 @@ void main() {
     final schluessel = GlobalKey();
     await tester.pumpWidget(
       MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      
         home: RepaintBoundary(
           key: schluessel,
           child: BlocProvider.value(

@@ -1,0 +1,294 @@
+{
+  "@@locale": "de",
+  "appTitel": "BibelTradingCardGame",
+  "sprache": "Sprache",
+  "spracheSystem": "Wie das Gerät",
+  "spielerName": "Spieler {nummer}",
+  "@spielerName": {
+    "placeholders": {
+      "nummer": {
+        "type": "int"
+      }
+    }
+  },
+  "computerName": "Computer",
+  "abbrechen": "Abbrechen",
+  "zurueck": "Zurück",
+  "weiter": "Weiter",
+  "ueberspringen": "Überspringen",
+  "neuesSpiel": "Neues Spiel",
+  "startHilfe": "Wie spielt man?",
+  "startLadefehler": "Fehler beim Laden der Kartendaten: {fehler}",
+  "@startLadefehler": {
+    "placeholders": {
+      "fehler": {}
+    }
+  },
+  "startKartenGeladen": "{anzahl} Karten geladen (Set {set})",
+  "@startKartenGeladen": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      },
+      "set": {}
+    }
+  },
+  "startFortsetzen": "Spiel fortsetzen",
+  "startHotseat": "Neues Hotseat-Spiel (2 Spieler)",
+  "startGegenComputer": "Gegen den Computer spielen",
+  "startDeckBearbeiten": "Eigenes Deck bearbeiten",
+  "startDeckAktiv": "Deck „{name}\" aktiv ({anzahl} Karten) — Spieler 1 spielt damit.",
+  "@startDeckAktiv": {
+    "placeholders": {
+      "name": {},
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "startKeinDeck": "Kein eigenes Deck gespeichert — Spieler 1 bekommt ein zufälliges.",
+  "siegGewinnt": "{name} gewinnt!",
+  "@siegGewinnt": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "siegHeiligkeit": "Heiligkeit: {wert}",
+  "@siegHeiligkeit": {
+    "placeholders": {
+      "wert": {
+        "type": "int"
+      }
+    }
+  },
+  "siegZeile": "{name}: {wert} Heiligkeit",
+  "@siegZeile": {
+    "placeholders": {
+      "name": {},
+      "wert": {
+        "type": "int"
+      }
+    }
+  },
+  "uebergabeWertung": "Wertung: {punkte} Heiligkeit",
+  "@uebergabeWertung": {
+    "placeholders": {
+      "punkte": {}
+    }
+  },
+  "uebergabeFeld": "Feld {nummer}: {punkte}",
+  "@uebergabeFeld": {
+    "placeholders": {
+      "nummer": {
+        "type": "int"
+      },
+      "punkte": {}
+    }
+  },
+  "uebergabeGlobal": "Globale Effekte: {punkte}",
+  "@uebergabeGlobal": {
+    "placeholders": {
+      "punkte": {}
+    }
+  },
+  "uebergabeGeraet": "Gerät an {name} geben",
+  "@uebergabeGeraet": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "uebergabeWeiter": "Weiter, ich bin {name}",
+  "@uebergabeWeiter": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "phaseBauen": "Bauen",
+  "phaseEvil": "Evil spielen (optional)",
+  "phaseReaktion": "Reaktion auf Evil",
+  "hinweisBauen": "Karte auf ein eigenes Feld ziehen oder antippen.",
+  "hinweisEvil": "Evil-Karte auf ein Feld eines Mitspielers ziehen (optional).",
+  "bauenUeberspringen": "Bauen überspringen",
+  "evilUeberspringen": "Evil überspringen",
+  "bauenUeberspringenFrage": "Bauen überspringen?",
+  "bauenUeberspringenText": "Du legst diese Runde keine Karte an. Die Auslage bleibt, wie sie ist — und bringt entsprechend weniger Heiligkeit.",
+  "reaktionTitel": "Evil-Angriff auf {name}! Reaktion mit Sofort-Karte möglich.",
+  "@reaktionTitel": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "passen": "Passen",
+  "regelSonstiges": "Dieser Zug ist nicht erlaubt.",
+  "regelFalschePhase": "Das geht in diesem Schritt nicht.",
+  "regelEvilErsteRunde": "In der ersten Runde darf noch niemand Evil spielen.",
+  "regelEvilAufSichSelbst": "Evil kannst du nicht auf dich selbst spielen.",
+  "regelEvilBereitsErhalten": "Dieser Spieler hat diese Runde schon eine Evil-Karte bekommen.",
+  "regelGebietserweiterung": "Jeder darf sein Gebiet nur einmal erweitern.",
+  "regelNurSofort": "Nur Sofort-Karten können als Reaktion gespielt werden.",
+  "handAnzahl": "Hand {anzahl}",
+  "@handAnzahl": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "stapelLeer": "leer",
+  "deckLeer": "Deck leer",
+  "imDeck": "{anzahl} im Deck",
+  "@imDeck": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "keineHandkarten": "keine Handkarten",
+  "neuesDeck": "Neues Deck",
+  "neuesDeckMenu": "Neues Deck…",
+  "deckNameVorschlag": "Deck {nummer}",
+  "@deckNameVorschlag": {
+    "placeholders": {
+      "nummer": {
+        "type": "int"
+      }
+    }
+  },
+  "anlegen": "Anlegen",
+  "deckUmbenennen": "Deck umbenennen",
+  "umbenennen": "Umbenennen",
+  "deckLoeschen": "Deck löschen",
+  "deckLoeschenFrage": "Deck löschen?",
+  "deckLoeschenText": "„{name}\" wird endgültig gelöscht.",
+  "@deckLoeschenText": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "loeschen": "Löschen",
+  "deckWechseln": "Deck wechseln",
+  "deckGespeichert": "Deck gespeichert.",
+  "ausDemDeckNehmen": "Aus dem Deck nehmen",
+  "insDeckLegen": "Ins Deck legen",
+  "maximumErreicht": "Maximum erreicht",
+  "deinDeck": "Dein Deck",
+  "deckLeerTitel": "Noch keine Karten im Deck.",
+  "deckLeerHinweis": "Zieh Karten von unten nach oben hierher.",
+  "ausDeckEntfernen": "Aus dem Deck entfernen",
+  "alleKarten": "Alle Karten",
+  "loslassenEntfernen": "Loslassen, um die Karte aus dem Deck zu nehmen",
+  "keineKartenKategorie": "Keine Karten in dieser Kategorie.",
+  "zumDeckHinzufuegen": "Zum Deck hinzufügen",
+  "leeren": "Leeren",
+  "zufaelligFuellen": "Zufällig füllen",
+  "speichern": "Speichern",
+  "deckStatus": "{gesamt}/{deckGroesse} Karten · {evil}/{evilAnzahl} Evil",
+  "@deckStatus": {
+    "placeholders": {
+      "gesamt": {
+        "type": "int"
+      },
+      "deckGroesse": {
+        "type": "int"
+      },
+      "evil": {
+        "type": "int"
+      },
+      "evilAnzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "deckGueltig": "Deck ist gültig.",
+  "filterAlle": "Alle",
+  "sortieren": "Sortieren",
+  "sortKategorie": "Kategorie",
+  "sortSeltenheit": "Nach Seltenheit",
+  "sortSlot": "Nach {person} {nummer}",
+  "@sortSlot": {
+    "placeholders": {
+      "person": {},
+      "nummer": {
+        "type": "int"
+      }
+    }
+  },
+  "personVater": "Vater",
+  "personSohn": "Sohn",
+  "personGeist": "Heiliger Geist",
+  "kategorieGebet": "Gebet",
+  "kategorieGlauben": "Glauben",
+  "kategorieTun": "Tun",
+  "kategorieLehre": "Lehre",
+  "kategorieGottesdienst": "Gottesdienst",
+  "kategorieEvil": "Evil",
+  "kategorieStart": "Start",
+  "deckFehlerStartkarte": "Die Startkarte gehört nicht ins Deck, sie liegt automatisch aus.",
+  "deckFehlerEvilAnzahl": "{ist} von genau {soll} Evil-Karten.",
+  "@deckFehlerEvilAnzahl": {
+    "placeholders": {
+      "ist": {
+        "type": "int"
+      },
+      "soll": {
+        "type": "int"
+      }
+    }
+  },
+  "deckFehlerEvilDoppelt": "Evil-Karten müssen alle unterschiedlich sein.",
+  "deckFehlerZuOft": "„{name}\" {anzahl}× im Deck, erlaubt sind höchstens {max}.",
+  "@deckFehlerZuOft": {
+    "placeholders": {
+      "name": {},
+      "anzahl": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "deckFehlerGroesse": "{ist} von genau {soll} Karten.",
+  "@deckFehlerGroesse": {
+    "placeholders": {
+      "ist": {
+        "type": "int"
+      },
+      "soll": {
+        "type": "int"
+      }
+    }
+  },
+  "losGehts": "Los geht's",
+  "onbWillkommenTitel": "Willkommen bei BibelTradingCardGame",
+  "onbZiel": "Ziel: Bringe deine Heiligkeit von 30 auf 100.\nSie kann nie unter 0 fallen.",
+  "onbMotto": "„Überwinde das Böse mit Gutem.\" (Röm 12,21)",
+  "onbKartenTitel": "Jede Karte zeigt 6 Symbole",
+  "onbKartenText": "Zwei Symbole je Person: Vater, Sohn, Heiliger Geist.",
+  "onbBunt": "Bunt (0-2)",
+  "onbBuntText": "Stärke —\nzählt nur\ndurch ein Loch",
+  "onbSchwarz": "Schwarz",
+  "onbSchwarzText": "Schwäche —\nzählt immer,\nsobald sichtbar",
+  "onbLoch": "Loch",
+  "onbLochText": "zeigt die\nKarte darunter",
+  "onbKernTitel": "Das Kernprinzip",
+  "onbKernText": "Schwarz zählt SOFORT. Bunte Werte zählen NICHT auf der\nobersten Karte — erst wenn später eine Karte mit Loch\nsie freilegt.",
+  "onbVorher": "Vorher",
+  "onbNachher": "Nachher",
+  "onbVorherPunkte": "−1 Punkt sichtbar",
+  "onbNachherPunkte": "+2 −1 = +1 Punkt sichtbar",
+  "onbKernFuss": "Die zweite Karte hat Löcher genau an den Stellen der ersten —\njetzt zählt der bunte Wert (+2), und der schwarze (−1) zählt\nimmer noch. Böses wird nicht zerstört, sondern überbaut.",
+  "onbZugTitel": "Ein Zug in 4 Schritten",
+  "onbSchrittBauen": "Bauen",
+  "onbSchrittBauenText": "Eine Handkarte offen auf eines deiner Felder legen (optional).",
+  "onbSchrittEvil": "Evil spielen",
+  "onbSchrittEvilText": "Optional eine Evil-Karte gegen einen Mitspieler — nicht in Runde 1, nicht gegen jemanden, der diese Runde schon Evil bekam.",
+  "onbSchrittWertung": "Wertung",
+  "onbSchrittWertungText": "Läuft automatisch: alle deine Felder werden gewertet.",
+  "onbSchrittNachziehen": "Nachziehen",
+  "onbSchrittNachziehenText": "Du füllst deine Hand automatisch auf 5 Karten auf.",
+  "onbBereitTitel": "Bereit?",
+  "onbBereitText": "Am Anfang liegt bei jedem die Karte „Alle sind Sünder\" unbedeckt auf Feld 1 — sie kostet 6 Heiligkeit pro Zug, bis sie überbaut wird.",
+  "onbBereitFuss": "Diese Erklärung findest du jederzeit wieder über den\nHilfe-Button auf dem Startbildschirm."
+}

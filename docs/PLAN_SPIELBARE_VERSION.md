@@ -71,6 +71,12 @@ Früh, weil jeder spätere UI-Text sonst doppelt angefasst wird.
 3. Englisch mit gemeinfreier Übersetzung (World English Bible oder KJV),
    Sprachwahl folgt der Systemsprache, umschaltbar in den Einstellungen.
 
+**Stand 2026-11-30: erledigt.** `gen-l10n` mit `app_de.arb`/`app_en.arb`,
+Sprachwahl im Startbildschirm (Gerätesprache, Deutsch, English; wird
+gespeichert), Engine-Meldungen als Codes (`RegelVerstossGrund`,
+`DeckFehler`), alle 187 Karten auf Englisch (WEB). Tests: ARB-Vollständigkeit,
+Karten-Vollständigkeit je Sprache, englischer Startbildschirm.
+
 **Fertig, wenn:** App komplett auf Englisch spielbar, kein hartkodierter
 UI-Text mehr, Test prüft, dass jede Karte in jeder Sprache vollständig ist.
 

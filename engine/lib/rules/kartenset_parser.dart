@@ -17,14 +17,17 @@ class Kartenset {
 /// Parst den Inhalt von `data/sets/*.json` (KARTEN_SPEZIFIKATION §5). Reines
 /// Dart, kein I/O — Laden der Datei ist Sache des Aufrufers (App: rootBundle,
 /// Simulator: dart:io File), damit die Engine frei von IO/Flutter bleibt.
-Kartenset parseKartenset(String jsonText) {
+///
+/// [sprache] wählt die Übersetzung aus `i18n.<sprache>` (name, bible_vers,
+/// bible_text, lernsatz); fehlt ein Feld dort, gilt der deutsche Grundtext.
+Kartenset parseKartenset(String jsonText, {String sprache = 'de'}) {
   final json = jsonDecode(jsonText) as Map<String, dynamic>;
   final set = json['set'] as String;
   final tabs = <String, List<Karte>>{
     for (final entry in (json['tabs'] as Map<String, dynamic>).entries)
       entry.key: [
         for (final k in entry.value as List)
-          parseKarte(set, k as Map<String, dynamic>),
+          parseKarte(set, k as Map<String, dynamic>, sprache: sprache),
       ],
   };
   return Kartenset(set: set, version: json['version'] as String, tabs: tabs);
@@ -41,16 +44,23 @@ const Map<SlotPosition, String> _feldName = {
 
 /// Baut eine [Karte] aus dem Zielformat (KARTEN_SPEZIFIKATION §5). Die
 /// Kartentyp-ID folgt §4: `<SET>-<card_id>`.
-Karte parseKarte(String set, Map<String, dynamic> json) {
+Karte parseKarte(
+  String set,
+  Map<String, dynamic> json, {
+  String sprache = 'de',
+}) {
   final cardId = json['card_id'] as String;
+  final uebersetzung =
+      ((json['i18n'] as Map<String, dynamic>?)?[sprache]
+          as Map<String, dynamic>?) ??
+      const {};
+  String? text(String feld) =>
+      (uebersetzung[feld] as String?) ?? json[feld] as String?;
   return Karte(
     id: '$set-$cardId',
     cardId: cardId,
-    name: json['name'] as String,
-    vers: Vers(
-      stelle: json['bible_vers'] as String,
-      text: json['bible_text'] as String,
-    ),
+    name: text('name')!,
+    vers: Vers(stelle: text('bible_vers')!, text: text('bible_text')!),
     slots: [
       for (final pos in kSlotOrder)
         SlotSymbol.parse(json[_feldName[pos]] as String),
@@ -61,7 +71,7 @@ Karte parseKarte(String set, Map<String, dynamic> json) {
     effekt: parseEffekt(json['effekt']),
     anzahlImDeckMax: json['anzahlImDeckMax'] as int,
     pictureLink: json['picture_link'] as String,
-    lernsatz: json['lernsatz'] as String?,
+    lernsatz: text('lernsatz'),
   );
 }
 
@@ -104,3 +114,7 @@ Effekt? parseEffekt(dynamic json) {
     _ => throw FormatException('Unbekannter Effekt-Typ: $typ'),
   };
 }
+
+/// Sprachen, in denen jedes Kartenset vollständig sein muss (Test in
+/// `kartenset_parser_test.dart`). Deutsch ist der Grundtext.
+const List<String> kSprachen = ['de', 'en'];

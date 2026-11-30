@@ -48,7 +48,10 @@ class GameEngine {
 
   (GameState, List<GameEvent>) _karteBauen(GameState state, KarteBauen cmd) {
     if (state.phase != ZugPhase.bauen) {
-      throw const RegelVerstoss('Bauen ist in dieser Phase nicht erlaubt.');
+      throw const RegelVerstoss(
+        'Bauen ist in dieser Phase nicht erlaubt.',
+        grund: RegelVerstossGrund.falschePhase,
+      );
     }
     var spieler = state.aktiverSpieler;
     final (karte, neueHand) = _ausHandNehmen(spieler.hand, cmd.karteId);
@@ -64,6 +67,7 @@ class GameEngine {
       if (spieler.spielfelder.length >= 4) {
         throw const RegelVerstoss(
           'Gebietserweiterung ist auf 1x pro Spieler begrenzt.',
+          grund: RegelVerstossGrund.gebietserweiterungBegrenzt,
         );
       }
       spieler = spieler.copyWith(
@@ -108,20 +112,26 @@ class GameEngine {
     if (state.phase != ZugPhase.evilSpielen) {
       throw const RegelVerstoss(
         'Evil spielen ist in dieser Phase nicht erlaubt.',
+        grund: RegelVerstossGrund.falschePhase,
       );
     }
     if (state.rundeNummer == 1) {
       throw const RegelVerstoss(
         'Evil ist in der ersten Runde der Partie verboten.',
+        grund: RegelVerstossGrund.evilErsteRunde,
       );
     }
     final angreifer = state.aktiverSpieler;
     if (cmd.zielSpielerId == angreifer.id) {
-      throw const RegelVerstoss('Evil kann nicht auf sich selbst gespielt werden.');
+      throw const RegelVerstoss(
+        'Evil kann nicht auf sich selbst gespielt werden.',
+        grund: RegelVerstossGrund.evilAufSichSelbst,
+      );
     }
     if (state.evilEmpfangenDieseRunde.contains(cmd.zielSpielerId)) {
       throw const RegelVerstoss(
         'Zielspieler hat diese Runde bereits Evil erhalten.',
+        grund: RegelVerstossGrund.evilBereitsErhalten,
       );
     }
     final zielIndex = state.spielerIndexVon(cmd.zielSpielerId);
@@ -188,7 +198,10 @@ class GameEngine {
     SofortReagieren cmd,
   ) {
     if (state.phase != ZugPhase.reaktion) {
-      throw const RegelVerstoss('Keine Reaktion in dieser Phase möglich.');
+      throw const RegelVerstoss(
+        'Keine Reaktion in dieser Phase möglich.',
+        grund: RegelVerstossGrund.falschePhase,
+      );
     }
     final opferId = state.pendingEvilOpferId!;
     final feldIndex = state.pendingEvilFeldIndex!;
@@ -201,6 +214,7 @@ class GameEngine {
     if (!reaktionsKarte.sofort) {
       throw const RegelVerstoss(
         'Nur Karten mit Sofort-Kennzeichnung sind als Reaktion erlaubt.',
+        grund: RegelVerstossGrund.nurSofortKarten,
       );
     }
     opfer = opfer.copyWith(hand: neueHandOpfer);

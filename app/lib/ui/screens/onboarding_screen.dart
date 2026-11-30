@@ -1,6 +1,7 @@
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/sprache.dart';
 import '../widgets/karten_widget.dart';
 
 Karte _demoKarte(String id, List<String> slots) => Karte(
@@ -74,7 +75,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   TextButton(
                     onPressed: widget.onFertig,
-                    child: const Text('Überspringen'),
+                    child: Text(context.l10n.ueberspringen),
                   ),
                   const Spacer(),
                   Row(
@@ -96,7 +97,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const Spacer(),
                   FilledButton(
                     onPressed: _weiter,
-                    child: Text(_seite == _anzahlSeiten - 1 ? 'Los geht\'s' : 'Weiter'),
+                    child: Text(_seite == _anzahlSeiten - 1 ? context.l10n.losGehts : context.l10n.weiter),
                   ),
                 ],
               ),
@@ -136,21 +137,20 @@ class _WillkommenSeite extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SeitenGeruest(
-      titel: 'Willkommen bei BibelTradingCardGame',
+      titel: context.l10n.onbWillkommenTitel,
       inhalt: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const Icon(Icons.auto_awesome, size: 64, color: Colors.amber),
           const SizedBox(height: 24),
-          const Text(
-            'Ziel: Bringe deine Heiligkeit von 30 auf 100.\n'
-            'Sie kann nie unter 0 fallen.',
+          Text(
+            context.l10n.onbZiel,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 16),
           ),
           const SizedBox(height: 16),
-          const Text(
-            '„Überwinde das Böse mit Gutem." (Röm 12,21)',
+          Text(
+            context.l10n.onbMotto,
             textAlign: TextAlign.center,
             style: TextStyle(fontStyle: FontStyle.italic, color: Colors.grey),
           ),
@@ -166,12 +166,12 @@ class _KartenaufbauSeite extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SeitenGeruest(
-      titel: 'Jede Karte zeigt 6 Symbole',
+      titel: context.l10n.onbKartenTitel,
       inhalt: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            'Zwei Symbole je Person: Vater, Sohn, Heiliger Geist.',
+          Text(
+            context.l10n.onbKartenText,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
@@ -180,20 +180,20 @@ class _KartenaufbauSeite extends StatelessWidget {
             children: [
               _SymbolErklaerung(
                 bild: 'assets/artwork/V_2.png',
-                titel: 'Bunt (0-2)',
-                beschreibung: 'Stärke —\nzählt nur\ndurch ein Loch',
+                titel: context.l10n.onbBunt,
+                beschreibung: context.l10n.onbBuntText,
               ),
               const SizedBox(width: 24),
               _SymbolErklaerung(
                 bild: 'assets/artwork/V_-1.png',
-                titel: 'Schwarz',
-                beschreibung: 'Schwäche —\nzählt immer,\nsobald sichtbar',
+                titel: context.l10n.onbSchwarz,
+                beschreibung: context.l10n.onbSchwarzText,
               ),
               const SizedBox(width: 24),
               _SymbolErklaerung(
                 bild: 'assets/artwork/Empty.png',
-                titel: 'Loch',
-                beschreibung: 'zeigt die\nKarte darunter',
+                titel: context.l10n.onbLoch,
+                beschreibung: context.l10n.onbLochText,
               ),
             ],
           ),
@@ -264,14 +264,12 @@ class _LochMechanikSeite extends StatelessWidget {
     final nachher = Spielfeld([Kartenlage(karteB), Kartenlage(karteA)]);
 
     return _SeitenGeruest(
-      titel: 'Das Kernprinzip',
+      titel: context.l10n.onbKernTitel,
       inhalt: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            'Schwarz zählt SOFORT. Bunte Werte zählen NICHT auf der\n'
-            'obersten Karte — erst wenn später eine Karte mit Loch\n'
-            'sie freilegt.',
+          Text(
+            context.l10n.onbKernText,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
@@ -281,11 +279,11 @@ class _LochMechanikSeite extends StatelessWidget {
             children: [
               Column(
                 children: [
-                  const Text('Vorher', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(context.l10n.onbVorher, style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   _AufBrett(child: StapelWidget(feld: vorher, breite: 110)),
                   const SizedBox(height: 8),
-                  const Text('−1 Punkt sichtbar', style: TextStyle(color: Colors.grey)),
+                  Text(context.l10n.onbVorherPunkte, style: const TextStyle(color: Colors.grey)),
                 ],
               ),
               const Padding(
@@ -294,25 +292,23 @@ class _LochMechanikSeite extends StatelessWidget {
               ),
               Column(
                 children: [
-                  const Text('Nachher', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(context.l10n.onbNachher, style: const TextStyle(fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   _AufBrett(child: StapelWidget(feld: nachher, breite: 110)),
                   const SizedBox(height: 8),
-                  const Text(
-                    '+2 −1 = +1 Punkt sichtbar',
-                    style: TextStyle(color: Colors.green),
+                  Text(
+                    context.l10n.onbNachherPunkte,
+                    style: const TextStyle(color: Colors.green),
                   ),
                 ],
               ),
             ],
           ),
           const SizedBox(height: 16),
-          const Text(
-            'Die zweite Karte hat Löcher genau an den Stellen der ersten —\n'
-            'jetzt zählt der bunte Wert (+2), und der schwarze (−1) zählt\n'
-            'immer noch. Böses wird nicht zerstört, sondern überbaut.',
+          Text(
+            context.l10n.onbKernFuss,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Colors.grey),
+            style: const TextStyle(fontSize: 12, color: Colors.grey),
           ),
         ],
       ),
@@ -326,32 +322,30 @@ class _RundenablaufSeite extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SeitenGeruest(
-      titel: 'Ein Zug in 4 Schritten',
-      inhalt: const Column(
+      titel: context.l10n.onbZugTitel,
+      inhalt: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SchrittZeile(
             nummer: 1,
-            titel: 'Bauen',
-            beschreibung: 'Eine Handkarte offen auf eines deiner Felder legen (optional).',
+            titel: context.l10n.onbSchrittBauen,
+            beschreibung: context.l10n.onbSchrittBauenText,
           ),
           _SchrittZeile(
             nummer: 2,
-            titel: 'Evil spielen',
-            beschreibung:
-                'Optional eine Evil-Karte gegen einen Mitspieler — nicht in Runde 1, '
-                'nicht gegen jemanden, der diese Runde schon Evil bekam.',
+            titel: context.l10n.onbSchrittEvil,
+            beschreibung: context.l10n.onbSchrittEvilText,
           ),
           _SchrittZeile(
             nummer: 3,
-            titel: 'Wertung',
-            beschreibung: 'Läuft automatisch: alle deine Felder werden gewertet.',
+            titel: context.l10n.onbSchrittWertung,
+            beschreibung: context.l10n.onbSchrittWertungText,
           ),
           _SchrittZeile(
             nummer: 4,
-            titel: 'Nachziehen',
-            beschreibung: 'Du füllst deine Hand automatisch auf 5 Karten auf.',
+            titel: context.l10n.onbSchrittNachziehen,
+            beschreibung: context.l10n.onbSchrittNachziehenText,
           ),
         ],
       ),
@@ -400,24 +394,21 @@ class _LosGehtsSeite extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SeitenGeruest(
-      titel: 'Bereit?',
-      inhalt: const Column(
+      titel: context.l10n.onbBereitTitel,
+      inhalt: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.check_circle, size: 64, color: Colors.green),
-          SizedBox(height: 24),
+          const Icon(Icons.check_circle, size: 64, color: Colors.green),
+          const SizedBox(height: 24),
           Text(
-            'Am Anfang liegt bei jedem die Karte "Alle sind Sünder" '
-            'unbedeckt auf Feld 1 — sie kostet 6 Heiligkeit pro Zug, '
-            'bis sie überbaut wird.',
+            context.l10n.onbBereitText,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Text(
-            'Diese Erklärung findest du jederzeit wieder über den\n'
-            'Hilfe-Button auf dem Startbildschirm.',
+            context.l10n.onbBereitFuss,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Colors.grey),
+            style: const TextStyle(fontSize: 12, color: Colors.grey),
           ),
         ],
       ),

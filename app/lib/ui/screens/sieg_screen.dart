@@ -1,6 +1,8 @@
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/sprache.dart';
+
 class SiegScreen extends StatelessWidget {
   final GameState spiel;
   final VoidCallback onNeuesSpiel;
@@ -18,21 +20,21 @@ class SiegScreen extends StatelessWidget {
             const Icon(Icons.emoji_events, color: Colors.amber, size: 72),
             const SizedBox(height: 16),
             Text(
-              '${gewinner.name} gewinnt!',
+              context.l10n.siegGewinnt(gewinner.name),
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 8),
-            Text('Heiligkeit: ${gewinner.heiligkeit}'),
+            Text(context.l10n.siegHeiligkeit(gewinner.heiligkeit)),
             const SizedBox(height: 32),
             for (final s in spiel.spieler)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Text('${s.name}: ${s.heiligkeit} Heiligkeit'),
+                child: Text(context.l10n.siegZeile(s.name, s.heiligkeit)),
               ),
             const SizedBox(height: 32),
             FilledButton(
               onPressed: onNeuesSpiel,
-              child: const Text('Neues Spiel'),
+              child: Text(context.l10n.neuesSpiel),
             ),
           ],
         ),

@@ -1,4 +1,5 @@
 import 'package:bibeltext/bibeltext.dart';
+import 'package:bibeltext/englisch.dart';
 import 'package:test/test.dart';
 
 const _auszug = '''
@@ -66,6 +67,28 @@ void main() {
     });
     test('unbekanntes Buch', () {
       expect(() => buchDatei('Hesekias'), throwsFormatException);
+    });
+  });
+
+  group('Englisch', () {
+    test('Stelle mit englischem Buchnamen', () {
+      expect(englischeStelle('1. Mose 1,27'), 'Genesis 1:27');
+      expect(englischeStelle('Klagelieder 3,22–23'), 'Lamentations 3:22–23');
+      expect(englischeStelle('Judas 20'), 'Jude 20');
+      expect(englischeStelle('1Petrus 5,8b'), '1 Peter 5:8b');
+    });
+    test('englische Stelle wird gelesen', () {
+      final s = parseStelle('1 John 4:16');
+      expect([buchNummer(s.buch), s.kapitel, s.vonVers], [61, 4, 16]);
+    });
+    test('WEB-Zeilen', () {
+      final bibel = parseWeb('JHN 3:16 For God so loved the world.\n');
+      expect(bibel, isEmpty, reason: 'Kürzel der Quelle ist JOH');
+      final b2 = parseWeb('JOH 3:16 For God so loved the world.\n');
+      expect(
+        englischerText(parseStelle('John 3:16'), b2),
+        'For God so loved the world.',
+      );
     });
   });
 

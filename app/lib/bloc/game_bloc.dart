@@ -156,7 +156,7 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
       );
       if (!neu.spielLaeuft) unawaited(clear());
     } on RegelVerstoss catch (e) {
-      emit(state.copyWith(fehler: e.nachricht));
+      emit(state.copyWith(fehler: e.grund));
     }
   }
 

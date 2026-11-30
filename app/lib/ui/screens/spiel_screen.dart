@@ -7,15 +7,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/game_bloc.dart';
 import '../../bloc/game_event.dart';
 import '../../bloc/game_ui_state.dart';
+import '../../l10n/sprache.dart';
 import '../widgets/karten_widget.dart';
 import '../widgets/spieler_bereich.dart';
 import 'sieg_screen.dart';
 import 'uebergabe_screen.dart';
 
-String _phaseName(ZugPhase phase) => switch (phase) {
-  ZugPhase.bauen => 'Bauen',
-  ZugPhase.evilSpielen => 'Evil spielen (optional)',
-  ZugPhase.reaktion => 'Reaktion auf Evil',
+String _phaseName(AppLocalizations l, ZugPhase phase) => switch (phase) {
+  ZugPhase.bauen => l.phaseBauen,
+  ZugPhase.evilSpielen => l.phaseEvil,
+  ZugPhase.reaktion => l.phaseReaktion,
 };
 
 /// Hintergrund des Spielbretts. Dunkel und ruhig, damit die Löcher in den
@@ -99,7 +100,7 @@ class _SpielBrett extends StatelessWidget {
     final aktiver = spiel.aktiverSpieler;
 
     return Scaffold(
-      appBar: AppBar(title: Text(_phaseName(spiel.phase))),
+      appBar: AppBar(title: Text(_phaseName(context.l10n, spiel.phase))),
       body: DecoratedBox(
         decoration: _bretthintergrund,
         child: Column(
@@ -110,7 +111,7 @@ class _SpielBrett extends StatelessWidget {
                 color: Colors.red.shade100,
                 padding: const EdgeInsets.all(8),
                 child: Text(
-                  state.fehler!,
+                  regelText(context.l10n, state.fehler!),
                   style: const TextStyle(color: Colors.red),
                 ),
               ),
@@ -440,9 +441,8 @@ class _AktionsZeile extends StatelessWidget {
   Widget build(BuildContext context) {
     final phase = state.spiel.phase;
     final hinweis = switch (phase) {
-      ZugPhase.bauen => 'Karte auf ein eigenes Feld ziehen oder antippen.',
-      ZugPhase.evilSpielen =>
-        'Evil-Karte auf ein Feld eines Mitspielers ziehen (optional).',
+      ZugPhase.bauen => context.l10n.hinweisBauen,
+      ZugPhase.evilSpielen => context.l10n.hinweisEvil,
       ZugPhase.reaktion => '',
     };
     return Container(
@@ -460,7 +460,9 @@ class _AktionsZeile extends StatelessWidget {
             style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
             onPressed: () => _passenBestaetigen(context, phase),
             child: Text(
-              phase == ZugPhase.bauen ? 'Bauen überspringen' : 'Evil überspringen',
+              phase == ZugPhase.bauen
+                  ? context.l10n.bauenUeberspringen
+                  : context.l10n.evilUeberspringen,
             ),
           ),
         ],
@@ -479,19 +481,16 @@ class _AktionsZeile extends StatelessWidget {
     final ja = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Bauen überspringen?'),
-        content: const Text(
-          'Du legst diese Runde keine Karte an. Die Auslage bleibt, wie sie '
-          'ist — und bringt entsprechend weniger Heiligkeit.',
-        ),
+        title: Text(context.l10n.bauenUeberspringenFrage),
+        content: Text(context.l10n.bauenUeberspringenText),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Zurück'),
+            child: Text(context.l10n.zurueck),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Überspringen'),
+            child: Text(context.l10n.ueberspringen),
           ),
         ],
       ),
@@ -516,7 +515,7 @@ class _ReaktionsLeiste extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Evil-Angriff auf ${verteidiger.name}! Reaktion mit Sofort-Karte möglich.',
+            context.l10n.reaktionTitel(verteidiger.name),
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 6),
@@ -530,7 +529,7 @@ class _ReaktionsLeiste extends StatelessWidget {
                       context.read<GameBloc>().add(ReaktionskarteAngetippt(karte)),
                 ),
               ActionChip(
-                label: const Text('Passen'),
+                label: Text(context.l10n.passen),
                 onPressed: () =>
                     context.read<GameBloc>().add(const PassenAngetippt()),
               ),
