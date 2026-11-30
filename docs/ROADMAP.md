@@ -97,7 +97,7 @@ neue, noch offene Aufgabe:
 
 ### Shop-Leitplanken (verbindlich, vor der Umsetzung festgelegt)
 
-1. Seltenheit bedeutet Vielfalt und Sammelreiz, Turnier-/Standarddecks müssen aus häufigen Karten baubar sein.
+1. Seltenere Karten sind stärker (KARTEN_SPEZIFIKATION §7, Entscheidung 2026-11-30); Sammeln lohnt sich spielerisch. Ein gut abgestimmtes Deck aus häufigen Karten muss trotzdem gewinnen können.
 2. Voraussetzung im Datenmodell: Feld `seltenheit`
    (KARTEN_SPEZIFIKATION §7) — muss vor dem ersten Set-Release gepflegt sein.
 

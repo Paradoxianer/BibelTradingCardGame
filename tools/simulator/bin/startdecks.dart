@@ -8,7 +8,7 @@ import 'package:btcg_engine/engine.dart';
 /// aus festen Kategorie-Anteilen, jeder spielt Greedy gegen Greedy auf
 /// beiden Plätzen gegen zufällige Decks. Genommen wird der Kandidat, dessen
 /// Siegquote am nächsten an 50 % liegt — Startdecks sollen sofort spielbar
-/// sein, aber nicht stärker als ein selbst gebautes Deck (kein Pay-to-win).
+/// sein, aber nicht stärker als ein durchschnittliches Zufallsdeck.
 ///
 ///   dart run bin/startdecks.dart [--kandidaten 12] [--partien 200]
 ///

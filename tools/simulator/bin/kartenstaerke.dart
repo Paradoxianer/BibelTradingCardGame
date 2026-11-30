@@ -71,11 +71,9 @@ void main(List<String> arguments) {
   );
   buffer.writeln();
   buffer.writeln(
-    '**ROADMAP-Leitplanke beachten (KARTEN_SPEZIFIKATION §7):** '
-    '"Seltenheit bedeutet Vielfalt, nicht Spielstärke — kein Pay-to-win." '
-    'Diese Zahlen sind also kein Vorschlag, starke Karten selten zu machen '
-    '(das wäre Pay-to-win) — eher ein Werkzeug, um zu prüfen, dass keine '
-    'Karte zu dominant ist, unabhängig von ihrer Seltenheit.',
+    '**Seltenheit = Stärke (KARTEN_SPEZIFIKATION §7):** Diese Zahlen '
+    'prüfen, dass seltenere Karten im Mittel stärker sind und keine Karte '
+    'innerhalb ihrer Stufe aus dem Rahmen fällt.',
   );
   buffer.writeln();
   buffer.writeln(
