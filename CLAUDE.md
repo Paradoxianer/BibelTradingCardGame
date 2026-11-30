@@ -14,6 +14,7 @@ reiner Dart-Spiel-Engine; später Online-Multiplayer und physische Karten.
 - `docs/ARCHITEKTUR.md` — Repo-Layout, Engine-Design, Teststrategie.
 - `docs/ROADMAP.md` — aktuelle Phase und Definition of Done.
 - `docs/PLAN_SPIELBARE_VERSION.md` — Weg zur spielbaren Version 1.0 (M1–M6).
+- `docs/SPIELDESIGN.md` — Spieldesign-Überprüfung (Wort-Kraft, Sofort-Karten, Tempo, Sammlung).
 
 ## Arbeitsprinzipien (wichtig)
 
