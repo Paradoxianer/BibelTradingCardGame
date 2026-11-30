@@ -10,10 +10,12 @@ import '../../bloc/game_bloc.dart';
 import '../../bloc/spiel_persistenz.dart';
 import '../../data/deck_repository.dart';
 import '../../data/kartenset_loader.dart';
+import '../../data/sammlung_repository.dart';
 import '../../l10n/sprache.dart';
 import '../hinweise.dart';
 import 'deckbau_screen.dart';
 import 'onboarding_screen.dart';
+import 'pack_screen.dart';
 import 'spiel_screen.dart';
 
 /// Fester Startwert der geführten ersten Partie: gleiche Hände für alle,
@@ -67,8 +69,11 @@ class _StartScreenState extends State<StartScreen> {
     final sprache = context.kartenSprache;
     if (sprache != _kartenSprache) {
       _kartenSprache = sprache;
+      final deckName = context.l10n.deckMeineKarten;
       _daten = () async {
         final set = await ladeKartenset(sprache: sprache);
+        // Beim ersten Start: zufällige Startsammlung + Deck daraus.
+        await SammlungRepository.sicherstellen(set.alleKarten, deckName: deckName);
         return _Daten(set, await ladeStartdecks(set, sprache: sprache));
       }();
     }
@@ -79,13 +84,19 @@ class _StartScreenState extends State<StartScreen> {
     orElse: () => BotStufe.mittel,
   );
 
-  /// Gültige eigene Decks — nur die kann man zum Spielen wählen.
-  List<(DeckEintrag, List<Karte>)> _eigeneDecks(Kartenset set) => [
-    for (final d in DeckRepository.alle())
-      if (DeckRepository.ladeKarten(d, set.alleKarten) case final karten
-          when karten.isNotEmpty && pruefeDeck(karten).isEmpty)
-        (d, karten),
-  ];
+  /// Gültige eigene Decks, die man mit seiner Sammlung auch besitzt — nur
+  /// die kann man zum Spielen wählen.
+  List<(DeckEintrag, List<Karte>)> _eigeneDecks(Kartenset set) {
+    final sammlung = SammlungRepository.laden() ?? const <String, int>{};
+    return [
+      for (final d in DeckRepository.alle())
+        if (DeckRepository.ladeKarten(d, set.alleKarten) case final karten
+            when karten.isNotEmpty &&
+                pruefeDeck(karten).isEmpty &&
+                fehlendeKarten(karten, sammlung).isEmpty)
+          (d, karten),
+    ];
+  }
 
   /// Gewähltes Deck; ohne Wahl das aktive eigene Deck, sonst das erste
   /// Startdeck — so kann man sofort loslegen.
@@ -141,6 +152,7 @@ class _StartScreenState extends State<StartScreen> {
     required Map<String, Bot> botSpieler,
     required int botSeed,
   }) {
+    final zaehlt = SammlungRepository.laufendePartieZaehlt();
     Navigator.of(context)
         .push(
           MaterialPageRoute(
@@ -153,7 +165,15 @@ class _StartScreenState extends State<StartScreen> {
                 botSpieler: botSpieler,
                 botSeed: botSeed,
               ),
-              child: SpielScreen(onNeuesSpiel: () => Navigator.of(context).pop()),
+              child: SpielScreen(
+                onNeuesSpiel: () => Navigator.of(context).pop(),
+                belohnung: zaehlt
+                    ? (menschGewinnt) => SammlungRepository.partieEndet(menschGewinnt: menschGewinnt)
+                    : null,
+                onPacksOeffnen: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => PackScreen(kartenset: kartenset)),
+                ),
+              ),
             ),
           ),
         )
@@ -171,15 +191,28 @@ class _StartScreenState extends State<StartScreen> {
     final wahl = deckWahl ?? _deckWahl(daten);
     await GameBloc.loescheGespeichertesSpiel();
     final seed = festerSeed ?? Random().nextInt(1 << 31);
+    final spieler1 = _aufbauFuer(wahl, daten, id: 'p1', name: l10n.spielerName(1), seed: seed);
+    // Gegen den Computer mit eigenem Deck zählt die Partie für die Sammlung;
+    // der Computer bekommt dann ein Deck mit derselben Seltenheits-Mischung.
+    final zaehlt = botSpieler.isNotEmpty && wahl.startsWith(_praefixEigen);
+    final gegnerName = botSpieler.containsKey('p2') ? l10n.computerName : l10n.spielerName(2);
     final aufbauListe = [
-      _aufbauFuer(wahl, daten, id: 'p1', name: l10n.spielerName(1), seed: seed),
-      baueZufaelligesDeck(
-        id: 'p2',
-        name: botSpieler.containsKey('p2') ? l10n.computerName : l10n.spielerName(2),
-        alleKarten: daten.kartenset.alleKarten,
-        seed: seed + 1,
-      ),
+      spieler1,
+      zaehlt
+          ? SpielerAufbau(
+              id: 'p2',
+              name: gegnerName,
+              deck: passendesGegnerDeck(spieler1.deck, daten.kartenset.alleKarten, SeedableRng.seeded(seed + 1)),
+              eStart: spieler1.eStart,
+            )
+          : baueZufaelligesDeck(
+              id: 'p2',
+              name: gegnerName,
+              alleKarten: daten.kartenset.alleKarten,
+              seed: seed + 1,
+            ),
     ];
+    await SammlungRepository.partieBeginnt(zaehlt: zaehlt);
     if (!context.mounted) return;
     _oeffneSpiel(
       context,
@@ -214,7 +247,11 @@ class _StartScreenState extends State<StartScreen> {
 
   void _deckBearbeiten(BuildContext context, Kartenset kartenset) {
     Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => DeckbauScreen(kartenset: kartenset)))
+        .push(
+          MaterialPageRoute(
+            builder: (_) => DeckbauScreen(kartenset: kartenset, sammlung: SammlungRepository.laden()),
+          ),
+        )
         .then((_) => setState(() {}));
   }
 
@@ -301,6 +338,13 @@ class _StartScreenState extends State<StartScreen> {
                       },
                     ),
                     const SizedBox(height: 24),
+                    _SammlungsZeile(
+                      kartenset: kartenset,
+                      onPacks: () => Navigator.of(context)
+                          .push(MaterialPageRoute(builder: (_) => PackScreen(kartenset: kartenset)))
+                          .then((_) => setState(() {})),
+                    ),
+                    const SizedBox(height: 12),
                     _DeckAuswahl(
                       wahl: wahl,
                       startdecks: daten.startdecks,
@@ -428,6 +472,14 @@ class _DeckAuswahl extends StatelessWidget {
           const SizedBox(height: 4),
           Text(beschreibung, style: Theme.of(context).textTheme.bodySmall),
         ],
+        Text(
+          wahl.startsWith(_praefixEigen) ? l.deckSammlungSpiel : l.deckFreiesSpiel,
+          key: const ValueKey('deck-zaehlt'),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: wahl.startsWith(_praefixEigen) ? Colors.green.shade700 : null,
+            fontStyle: FontStyle.italic,
+          ),
+        ),
       ],
     );
   }
@@ -496,4 +548,44 @@ class _SprachMenu extends StatelessWidget {
         ),
     ],
   );
+}
+
+/// Kurzüberblick über die eigene Sammlung, mit Knopf für ungeöffnete Packs.
+class _SammlungsZeile extends StatelessWidget {
+  final Kartenset kartenset;
+  final VoidCallback onPacks;
+
+  const _SammlungsZeile({required this.kartenset, required this.onPacks});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final sammlung = SammlungRepository.laden() ?? const <String, int>{};
+    final anzahl = sammlung.values.fold(0, (a, b) => a + b);
+    final arten = sammlung.values.where((n) => n > 0).length;
+    final packs = SammlungRepository.packs().length;
+    final bisSelten = 10 - SammlungRepository.siege() % 10;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            const Icon(Icons.collections_bookmark_outlined, size: 18),
+            const SizedBox(width: 6),
+            Expanded(child: Text(l.sammlungZeile(anzahl, arten), key: const ValueKey('sammlung-zeile'))),
+          ],
+        ),
+        Text(l.siegNaechstesSelten(bisSelten), style: Theme.of(context).textTheme.bodySmall),
+        if (packs > 0) ...[
+          const SizedBox(height: 6),
+          FilledButton.tonalIcon(
+            key: const ValueKey('packs-oeffnen'),
+            onPressed: onPacks,
+            icon: const Icon(Icons.card_giftcard),
+            label: Text(l.packsOeffnen(packs)),
+          ),
+        ],
+      ],
+    );
+  }
 }

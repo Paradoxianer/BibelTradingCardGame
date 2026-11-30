@@ -1219,6 +1219,120 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen.'**
   String get spaltenProfil;
+
+  /// No description provided for @sammlungZeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Sammlung: {anzahl} Karten, {arten} verschiedene'**
+  String sammlungZeile(int anzahl, int arten);
+
+  /// No description provided for @packsOeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Packs öffnen ({anzahl})'**
+  String packsOeffnen(int anzahl);
+
+  /// No description provided for @packNormal.
+  ///
+  /// In de, this message translates to:
+  /// **'Pack'**
+  String get packNormal;
+
+  /// No description provided for @packSelten.
+  ///
+  /// In de, this message translates to:
+  /// **'Seltenes Pack'**
+  String get packSelten;
+
+  /// No description provided for @packEpisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Episches Pack'**
+  String get packEpisch;
+
+  /// No description provided for @siegBelohnung.
+  ///
+  /// In de, this message translates to:
+  /// **'Belohnung'**
+  String get siegBelohnung;
+
+  /// No description provided for @packOeffnenTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'{pack} öffnen'**
+  String packOeffnenTitel(Object pack);
+
+  /// No description provided for @packTippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe, um die nächste Karte aufzudecken'**
+  String get packTippen;
+
+  /// No description provided for @packNaechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Pack'**
+  String get packNaechstes;
+
+  /// No description provided for @packFertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get packFertig;
+
+  /// No description provided for @karteNeu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu!'**
+  String get karteNeu;
+
+  /// No description provided for @seltenheitHaeufig.
+  ///
+  /// In de, this message translates to:
+  /// **'häufig'**
+  String get seltenheitHaeufig;
+
+  /// No description provided for @seltenheitSelten.
+  ///
+  /// In de, this message translates to:
+  /// **'selten'**
+  String get seltenheitSelten;
+
+  /// No description provided for @seltenheitEpisch.
+  ///
+  /// In de, this message translates to:
+  /// **'episch'**
+  String get seltenheitEpisch;
+
+  /// No description provided for @seltenheitEinzigartig.
+  ///
+  /// In de, this message translates to:
+  /// **'einzigartig'**
+  String get seltenheitEinzigartig;
+
+  /// No description provided for @deckMeineKarten.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Karten'**
+  String get deckMeineKarten;
+
+  /// No description provided for @deckFreiesSpiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Freies Spiel — zählt nicht für deine Sammlung.'**
+  String get deckFreiesSpiel;
+
+  /// No description provided for @deckSammlungSpiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Siege gegen den Computer bringen Packs.'**
+  String get deckSammlungSpiel;
+
+  /// No description provided for @siegNaechstesSelten.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch {anzahl} Siege bis zum seltenen Pack.'**
+  String siegNaechstesSelten(int anzahl);
 }
 
 class _AppLocalizationsDelegate

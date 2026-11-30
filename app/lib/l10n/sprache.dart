@@ -93,3 +93,16 @@ String faehigkeitText(AppLocalizations l, Effekt e) => switch (e) {
   GlobaleAura(:final wert) => l.faehigkeitAura(wert),
   _ => l.faehigkeitSonst,
 };
+
+String packName(AppLocalizations l, PackArt p) => switch (p) {
+  PackArt.normal => l.packNormal,
+  PackArt.selten => l.packSelten,
+  PackArt.episch => l.packEpisch,
+};
+
+String seltenheitName(AppLocalizations l, String s) => switch (s) {
+  'einzigartig' => l.seltenheitEinzigartig,
+  'episch' => l.seltenheitEpisch,
+  'selten' => l.seltenheitSelten,
+  _ => l.seltenheitHaeufig,
+};

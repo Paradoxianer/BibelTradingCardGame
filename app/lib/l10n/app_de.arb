@@ -458,5 +458,53 @@
   "faehigkeitSonst": "Besondere Fähigkeit.",
   "sofortHinweis": "Sofort-Reaktion: spielbar, wenn du angegriffen wirst.",
   "lernMomentAbgewehrt": "Angriff abgewehrt!",
-  "spaltenProfil": "Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen."
+  "spaltenProfil": "Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen.",
+  "sammlungZeile": "Deine Sammlung: {anzahl} Karten, {arten} verschiedene",
+  "@sammlungZeile": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      },
+      "arten": {
+        "type": "int"
+      }
+    }
+  },
+  "packsOeffnen": "Packs öffnen ({anzahl})",
+  "@packsOeffnen": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "packNormal": "Pack",
+  "packSelten": "Seltenes Pack",
+  "packEpisch": "Episches Pack",
+  "siegBelohnung": "Belohnung",
+  "packOeffnenTitel": "{pack} öffnen",
+  "@packOeffnenTitel": {
+    "placeholders": {
+      "pack": {}
+    }
+  },
+  "packTippen": "Tippe, um die nächste Karte aufzudecken",
+  "packNaechstes": "Nächstes Pack",
+  "packFertig": "Fertig",
+  "karteNeu": "Neu!",
+  "seltenheitHaeufig": "häufig",
+  "seltenheitSelten": "selten",
+  "seltenheitEpisch": "episch",
+  "seltenheitEinzigartig": "einzigartig",
+  "deckMeineKarten": "Meine Karten",
+  "deckFreiesSpiel": "Freies Spiel — zählt nicht für deine Sammlung.",
+  "deckSammlungSpiel": "Siege gegen den Computer bringen Packs.",
+  "siegNaechstesSelten": "Noch {anzahl} Siege bis zum seltenen Pack.",
+  "@siegNaechstesSelten": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  }
 }

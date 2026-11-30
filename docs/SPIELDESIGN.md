@@ -114,7 +114,7 @@ kleines **Spalten-Profil** des Decks (wie viele Löcher/Werte je Spalte) —
 Spieler entdecken die Strategie selbst. Im Simulator ein **Spalten-Bot**,
 der prüft, dass sie nicht alles andere schlägt.
 
-### V6 — Sammlung und Booster (wie besprochen)
+### V6 — Sammlung und Booster (umgesetzt, docs/SAMMLUNG.md)
 
 Zufälliger einfacher Start-Kartensatz, Packs nach Siegen gegen den Computer
 (jeder Sieg: normales Pack, jeder 10.: seltenes, jeder 100.: episches),

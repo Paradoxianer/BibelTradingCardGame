@@ -685,4 +685,70 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get spaltenProfil =>
       'Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen.';
+
+  @override
+  String sammlungZeile(int anzahl, int arten) {
+    return 'Deine Sammlung: $anzahl Karten, $arten verschiedene';
+  }
+
+  @override
+  String packsOeffnen(int anzahl) {
+    return 'Packs öffnen ($anzahl)';
+  }
+
+  @override
+  String get packNormal => 'Pack';
+
+  @override
+  String get packSelten => 'Seltenes Pack';
+
+  @override
+  String get packEpisch => 'Episches Pack';
+
+  @override
+  String get siegBelohnung => 'Belohnung';
+
+  @override
+  String packOeffnenTitel(Object pack) {
+    return '$pack öffnen';
+  }
+
+  @override
+  String get packTippen => 'Tippe, um die nächste Karte aufzudecken';
+
+  @override
+  String get packNaechstes => 'Nächstes Pack';
+
+  @override
+  String get packFertig => 'Fertig';
+
+  @override
+  String get karteNeu => 'Neu!';
+
+  @override
+  String get seltenheitHaeufig => 'häufig';
+
+  @override
+  String get seltenheitSelten => 'selten';
+
+  @override
+  String get seltenheitEpisch => 'episch';
+
+  @override
+  String get seltenheitEinzigartig => 'einzigartig';
+
+  @override
+  String get deckMeineKarten => 'Meine Karten';
+
+  @override
+  String get deckFreiesSpiel =>
+      'Freies Spiel — zählt nicht für deine Sammlung.';
+
+  @override
+  String get deckSammlungSpiel => 'Siege gegen den Computer bringen Packs.';
+
+  @override
+  String siegNaechstesSelten(int anzahl) {
+    return 'Noch $anzahl Siege bis zum seltenen Pack.';
+  }
 }

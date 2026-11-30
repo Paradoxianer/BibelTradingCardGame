@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
@@ -20,7 +22,11 @@ import '../widgets/spiel_hilfen.dart';
 class DeckbauScreen extends StatefulWidget {
   final Kartenset kartenset;
 
-  const DeckbauScreen({super.key, required this.kartenset});
+  /// Eigener Kartenbesitz (docs/SAMMLUNG.md). `null` = alle Karten frei
+  /// (freies Spiel ohne Sammlung).
+  final Sammlung? sammlung;
+
+  const DeckbauScreen({super.key, required this.kartenset, this.sammlung});
 
   @override
   State<DeckbauScreen> createState() => _DeckbauScreenState();
@@ -59,7 +65,10 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
   @override
   void initState() {
     super.initState();
-    _auswaehlbar = widget.kartenset.alleKarten.where((k) => k.kategorie != Kategorie.start).toList();
+    final besitz = widget.sammlung;
+    _auswaehlbar = widget.kartenset.alleKarten
+        .where((k) => k.kategorie != Kategorie.start && (besitz == null || (besitz[k.id] ?? 0) > 0))
+        .toList();
     _alleDecks = DeckRepository.alle();
     _aktiveDeckId = DeckRepository.aktiveId() ?? _alleDecks.first.id;
     _deck = List.of(DeckRepository.ladeKarten(_aktuellerEintrag, widget.kartenset.alleKarten));
@@ -200,7 +209,17 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
 
   int _anzahlImDeck(Karte karte) => _deck.where((k) => k.id == karte.id).length;
 
-  bool _kannHinzufuegen(Karte karte) => _anzahlImDeck(karte) < karte.anzahlImDeckMax;
+  /// Wie oft [karte] ins Deck darf: Deck-Limit, bei eigener Sammlung
+  /// höchstens so oft, wie man sie besitzt.
+  int _erlaubt(Karte karte) {
+    final besitz = widget.sammlung;
+    final limit = karte.anzahlImDeckMax;
+    if (besitz == null) return limit;
+    final n = besitz[karte.id] ?? 0;
+    return n < limit ? n : limit;
+  }
+
+  bool _kannHinzufuegen(Karte karte) => _anzahlImDeck(karte) < _erlaubt(karte);
 
   /// Hängt [karte] ans Deck an und blättert das Deck-Karussell dorthin.
   void _hinzufuegen(Karte karte) {
@@ -248,6 +267,24 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
   }
 
   void _zufaelligFuellen() {
+    if (widget.sammlung != null) {
+      final zufall = Random();
+      final exemplare = [
+        for (final k in _auswaehlbar)
+          for (var n = 0; n < _erlaubt(k); n++) k,
+      ]..shuffle(zufall);
+      final evil = <String, Karte>{};
+      final rest = <Karte>[];
+      for (final k in exemplare) {
+        if (k.kategorie == Kategorie.evil) {
+          if (evil.length < kEvilAnzahlImDeck) evil[k.id] = k;
+        } else if (rest.length < kDeckGroesse - kEvilAnzahlImDeck) {
+          rest.add(k);
+        }
+      }
+      setState(() => _deck = [...rest, ...evil.values]);
+      return;
+    }
     final aufbau = baueZufaelligesDeck(
       id: 'vorschlag',
       name: '',
@@ -512,7 +549,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
         fit: StackFit.expand,
         children: [
           _karteVoll(karte),
-          Positioned(top: 4, right: 4, child: _Zaehler(anzahl: _anzahlImDeck(karte), max: karte.anzahlImDeckMax)),
+          Positioned(top: 4, right: 4, child: _Zaehler(anzahl: _anzahlImDeck(karte), max: _erlaubt(karte))),
         ],
       ),
     );

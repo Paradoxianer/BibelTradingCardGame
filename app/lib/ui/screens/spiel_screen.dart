@@ -74,7 +74,16 @@ bool grossansichtLohnt(KartenAnsicht ansicht, double breite) =>
 class SpielScreen extends StatelessWidget {
   final VoidCallback onNeuesSpiel;
 
-  const SpielScreen({super.key, required this.onNeuesSpiel});
+  /// Siehe [SiegScreen.belohnung].
+  final Future<List<PackArt>> Function(bool menschGewinnt)? belohnung;
+  final VoidCallback? onPacksOeffnen;
+
+  const SpielScreen({
+    super.key,
+    required this.onNeuesSpiel,
+    this.belohnung,
+    this.onPacksOeffnen,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +95,8 @@ class SpielScreen extends StatelessWidget {
             spiel: state.spiel,
             onNeuesSpiel: onNeuesSpiel,
             istBot: bloc.istBot,
+            belohnung: belohnung,
+            onPacksOeffnen: onPacksOeffnen,
           );
         }
         if (state.zeigtUebergabe) {
