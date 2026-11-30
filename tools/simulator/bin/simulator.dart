@@ -26,6 +26,7 @@ void main(List<String> arguments) {
   var erneuerungMenge = 2;
   var sieg = kSiegHeiligkeit;
   var bonus = kNachzieherBonus;
+  var gnade = kGnadeAbstand;
 
   for (var i = 0; i < arguments.length; i++) {
     switch (arguments[i]) {
@@ -51,6 +52,8 @@ void main(List<String> arguments) {
         sieg = int.parse(arguments[++i]);
       case '--bonus':
         bonus = int.parse(arguments[++i]);
+      case '--gnade':
+        gnade = int.parse(arguments[++i]);
     }
   }
 
@@ -62,6 +65,7 @@ void main(List<String> arguments) {
     startspielerZiehtNurVier: startspielerVier,
     siegHeiligkeit: sieg,
     nachzieherBonus: bonus,
+    gnadeAbstand: gnade,
     erneuerungKopien: erneuerungKopien,
     erneuerungMenge: erneuerungMenge,
   );

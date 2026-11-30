@@ -202,6 +202,13 @@ Dauer wird in den Playtests in Minuten gemessen und erst dann nachjustiert
 Gewählt: Sieg 75, Nachzieher +3 → 12–16 eigene Züge, Startspieler im
 Zielband 48–52 %.
 
+**Gnade-Regel (SPIELDESIGN V4) gemessen und nicht übernommen:** „wer ≥ 15
+bzw. ≥ 20 zurückliegt, zieht auf 6 Karten“ ändert Dauer, Startspieler-Quote
+und Führungswechsel nicht messbar (1000 Partien je Paarung). Aufholen läuft
+stattdessen über Karten mit `aufholen` (z. B. David und Goliat, +4,8 %
+Winrate je Karte) — thematisch passend und eine Sonderregel weniger.
+Option bleibt im Code (`RegelConfig.gnadeAbstand`, Standard 0).
+
 ## 8. Begriffe (Glossar)
 
 | Begriff | Bedeutung |

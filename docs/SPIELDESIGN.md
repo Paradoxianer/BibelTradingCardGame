@@ -95,7 +95,7 @@ Per Simulator-Reihe die Kombination aus Start-Heiligkeit, Siegschwelle und
 Handgröße suchen, die 12–16 eigene Züge ergibt (Vorschlag zum Testen:
 Sieg bei 75 statt 100). Dann Playtest in Minuten.
 
-### V4 — Aufholen: „Gnade“
+### V4 — Aufholen: „Gnade“ (gemessen: als Regel wirkungslos → über `aufholen`-Karten gelöst, REGELWERK §7a)
 
 Liegt ein Spieler ≥ 20 Heiligkeit zurück, zieht er eine Karte mehr. Thema:
 Gnade gilt gerade dem, der zurückliegt. Führende verlieren nichts.

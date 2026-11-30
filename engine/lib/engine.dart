@@ -320,8 +320,13 @@ class GameEngine {
       return (neuerState, events);
     }
 
+    final abstand = state.config.gnadeAbstand;
+    final rueckstand =
+        neuerState.spieler.map((s) => s.heiligkeit).reduce(max) -
+        aktiver.heiligkeit;
+    final handZiel = abstand > 0 && rueckstand >= abstand ? 6 : 5;
     final anzahlZuZiehen = min(
-      max(0, 5 - aktiver.hand.length),
+      max(0, handZiel - aktiver.hand.length),
       aktiver.deck.length,
     );
     if (anzahlZuZiehen > 0) {

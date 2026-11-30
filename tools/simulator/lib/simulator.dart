@@ -10,6 +10,7 @@ class SimulatorConfig {
   final bool startspielerZiehtNurVier; // D5-Zusatzoption
   final int siegHeiligkeit;
   final int nachzieherBonus;
+  final int gnadeAbstand;
 
   /// D6-Experiment: so viele Ressourcenkarten je Deck tragen testweise den
   /// Effekt `erneuerung` (EFFEKTE §2.7). Das Basis-Set enthält (noch) keine
@@ -24,6 +25,7 @@ class SimulatorConfig {
     this.startspielerZiehtNurVier = false,
     this.siegHeiligkeit = kSiegHeiligkeit,
     this.nachzieherBonus = kNachzieherBonus,
+    this.gnadeAbstand = kGnadeAbstand,
     this.erneuerungKopien = 0,
     this.erneuerungMenge = 2,
   });
@@ -163,6 +165,7 @@ Partieergebnis spielePartieMitMetriken({
       startspielerZiehtNurVier: config.startspielerZiehtNurVier,
       siegHeiligkeit: config.siegHeiligkeit,
       nachzieherBonus: config.nachzieherBonus,
+      gnadeAbstand: config.gnadeAbstand,
     ),
   );
   final startspielerId = state.spieler[0].id;
