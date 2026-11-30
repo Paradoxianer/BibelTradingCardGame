@@ -146,6 +146,13 @@ wünschen.
    Partie? Würden sie nochmal spielen?
 3. Jede Runde: die 3 größten Stolpersteine beheben, dann nächste Runde.
 
+**Stand 2026-11-30: vorbereitet, Playtests offen.** Testversion wird bei jedem
+Merge nach `master` auf GitHub Pages gebaut (Workflow bestand schon); neu:
+CI-Workflow für alle Pakete bei jedem Pull Request, Test gegen
+auseinanderlaufende Kartendaten-Kopien, Leitfaden und Beobachtungsbogen in
+`docs/PLAYTEST.md`. Die drei Runden mit echten Menschen kann nur das Team
+durchführen.
+
 ### M6 — Release 1.0
 
 1. REGELWERK auf v1.0 heben (alle Zahlen final).
