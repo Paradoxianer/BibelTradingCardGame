@@ -440,9 +440,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get zugBeenden => 'Zug beenden';
 
   @override
-  String get rueckgaengig => 'Zurücknehmen';
-
-  @override
   String get jetztBauen =>
       'Wähle eine Karte aus deiner Hand und lege sie auf eines deiner Felder.';
 
@@ -461,8 +458,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get jetztBeenden =>
-      'Fertig? Dann beende den Zug. Bis dahin kannst du die Karte zurücknehmen.';
+  String get jetztBeenden => 'Fertig gelegt? Dann beende den Zug.';
 
   @override
   String jetztReaktion(Object name) {
@@ -548,7 +544,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hinweisZugBeenden =>
-      'Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Passt alles, beende den Zug — sonst nimm die Karte zurück.';
+      'Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Beende jetzt den Zug.';
 
   @override
   String get hinweisWertung =>

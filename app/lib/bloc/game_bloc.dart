@@ -44,10 +44,6 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
   SeedableRng _botRng;
   final List<Command> _verlauf = [];
 
-  /// Stand vor dem letzten Bauen eines Menschen, solange es zurückgenommen
-  /// werden darf (bis zum nächsten Command).
-  ({GameUiState state, int verlaufLaenge})? _vorDemBauen;
-
   GameBloc({
     required this.kartenset,
     required List<SpielerAufbau> aufbauListe,
@@ -73,7 +69,6 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
     on<PassenAngetippt>(_aufPassenAngetippt);
     on<ReaktionskarteAngetippt>(_aufReaktionskarteAngetippt);
     on<UebergabeBestaetigt>(_aufUebergabeBestaetigt);
-    on<ZugRueckgaengig>(_aufZugRueckgaengig);
     on<BotZugAusloesen>(_aufBotZugAusloesen);
     add(const BotZugAusloesen());
   }
@@ -151,13 +146,8 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
 
   void _anwenden(Emitter<GameUiState> emit, Command command) {
     try {
-      final vorher = state;
-      final verlaufVorher = _verlauf.length;
       final (nachMenschenzug, eventsMensch) = _engine.apply(state.spiel, command);
       _verlauf.add(command);
-      _vorDemBauen = command is KarteBauen
-          ? (state: vorher, verlaufLaenge: verlaufVorher)
-          : null;
       final (neu, events) = _spieleBotsWeiter(nachMenschenzug, eventsMensch);
       final zugWurdeBeendet = events.any((e) => e is ZugBeendet);
       final wertung = events.whereType<WertungBerechnet>().lastOrNull?.wertung;
@@ -167,7 +157,6 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
           letzteEvents: events,
           letzteWertung: wertung ?? state.letzteWertung,
           letzteWertungen: _wertungenNach(events),
-          kannRueckgaengig: _vorDemBauen != null,
           // Kein Übergabe-Screen gegen einen Bot — es gibt keine zweite
           // Hand zu verdecken.
           zeigtUebergabe: _botSpieler.isEmpty && zugWurdeBeendet && neu.spielLaeuft,
@@ -240,14 +229,6 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
     Emitter<GameUiState> emit,
   ) {
     _anwenden(emit, SofortReagieren(karteId: event.karte.id));
-  }
-
-  void _aufZugRueckgaengig(ZugRueckgaengig event, Emitter<GameUiState> emit) {
-    final vorher = _vorDemBauen;
-    if (vorher == null) return;
-    _vorDemBauen = null;
-    _verlauf.removeRange(vorher.verlaufLaenge, _verlauf.length);
-    emit(vorher.state.copyWith(kannRueckgaengig: false, fehler: null));
   }
 
   void _aufUebergabeBestaetigt(

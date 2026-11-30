@@ -35,8 +35,9 @@ jobs:
       - run: flutter pub get
 
       # The app is served from https://<user>.github.io/BibelTradingCardGame/,
-      # so asset URLs must be rooted there.
-      - run: flutter build web --release --base-href /BibelTradingCardGame/
+      # so asset URLs must be rooted there. CanvasKit is bundled instead of
+      # loaded from Google's CDN (privacy note in README).
+      - run: flutter build web --release --base-href /BibelTradingCardGame/ --no-web-resources-cdn
 
       - uses: actions/upload-pages-artifact@v3
         with:

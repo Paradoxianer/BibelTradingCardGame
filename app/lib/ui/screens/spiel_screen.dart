@@ -294,7 +294,14 @@ class _Bereich extends StatelessWidget {
           breite: feldBreite,
           ansicht: ansicht,
           hervorgehoben: kandidaten.isNotEmpty || zielMoeglich,
-          vorschauKarte: kandidaten.isEmpty ? null : kandidaten.first,
+          // Vorschau beim Ziehen — und ebenso, wenn eine Karte nur
+          // angetippt ist: dann zeigt jedes passende Feld, was sie dort
+          // bringen würde.
+          vorschauKarte: kandidaten.isNotEmpty
+              ? kandidaten.first
+              : zielMoeglich
+              ? auswahl
+              : null,
           onTap: eigen
               ? () => bloc.add(FeldAngetippt(i))
               : () => bloc.add(
@@ -553,16 +560,6 @@ class _AktionsZeile extends StatelessWidget {
               child: Text(context.l10n.bauenUeberspringen),
             )
           else ...[
-            if (state.kannRueckgaengig) ...[
-              OutlinedButton.icon(
-                key: const ValueKey('zuruecknehmen'),
-                style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
-                onPressed: () => bloc.add(const ZugRueckgaengig()),
-                icon: const Icon(Icons.undo),
-                label: Text(context.l10n.rueckgaengig),
-              ),
-              const SizedBox(width: 8),
-            ],
             FilledButton.icon(
               key: const ValueKey('zug-beenden'),
               onPressed: () => bloc.add(const PassenAngetippt()),

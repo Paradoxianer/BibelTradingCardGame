@@ -96,8 +96,10 @@ Der wichtigste Meilenstein für „intuitiv".
    sind ausgegraut statt still verweigert.
 4. **Sofort-Reaktion** als deutlicher, kurzer Dialog mit „Reagieren /
    Nicht reagieren", nicht als Nebenzustand.
-5. **Ablegen zurücknehmen**, solange der Zug nicht beendet ist (Bestätigen-
-   Knopf statt sofortiger Wirkung) — senkt die Angst vor Fehlern deutlich.
+5. ~~Ablegen zurücknehmen~~ — **verworfen (2026-11-30):** die Punkte-Vorschau
+   zeigt die Wirkung schon vor dem Legen (beim Ziehen und beim Antippen);
+   ein Zurücknehmen wäre zusätzlicher Zustand, der im späteren
+   Online-Multiplayer stört.
 6. **Regel-Spickzettel** über ein „?" im Spiel: eine Seite, Bilder statt
    Fließtext.
 7. Barrierefreiheit: Mindest-Tippflächen, Kontraste, Slot-Symbole nicht nur
@@ -107,8 +109,9 @@ Der wichtigste Meilenstein für „intuitiv".
 „Erste Partie mit Tipps“ (leichter Computer, fester Seed) und Tipps, die
 beim ersten Greifen einer Regel einmal erscheinen (`app/lib/ui/hinweise.dart`);
 Zeile „Was jetzt?“ oben; Zug des Gegners und eigene Wertung je Spalte
-(grün/rot); Sofort-Reaktion mit „Reagieren mit …“/„Nicht reagieren“;
-„Zurücknehmen“ bis „Zug beenden“; „?“ öffnet den Regel-Spickzettel;
+(grün/rot); Punkte-Vorschau „vorher → nachher“ auch beim bloßen Antippen
+einer Karte; Sofort-Reaktion mit „Reagieren mit …“/„Nicht reagieren“;
+„Zug beenden“ als klarer Abschluss; „?“ öffnet den Regel-Spickzettel;
 Einführung nur beim ersten Start; Screenreader-Beschriftung der Karten.
 Slot-Symbole sind ohne Farbe unterscheidbar (Ziffer, Minus mit Dreiecken,
 feste Spalte je Person) — dafür war nichts zu ändern.
@@ -159,6 +162,16 @@ durchführen.
 2. Web (GitHub Pages) + Android-Build (Play Store intern/offen).
 3. README für Spieler (nicht nur Entwickler), Datenschutzhinweis (lokal,
    keine Datenerhebung).
+
+**Stand 2026-11-30: vorbereitet.** REGELWERK auf v1.0 (Release-Kandidat)
+mit Zahlentabelle §7a; README für Spieler mit Datenschutzhinweis; Web-Build
+liefert CanvasKit selbst aus (kein Google-CDN). Android: Gradle/AGP/Kotlin
+auf die Mindestversionen der aktuellen Flutter-Version gehoben, App-Name
+gesetzt. **Bleibt beim Team:** Playtests (M5) abwarten und Zahlen
+bestätigen; Release-Signaturschlüssel anlegen (derzeit Debug-Signatur);
+Play-Store-Eintrag (Konto, Datenschutzerklärung als URL, Screenshots);
+optional Schriftdatei mitliefern, damit die Webversion keine Schriften von
+Google lädt.
 
 ## Bewusst nicht in 1.0
 

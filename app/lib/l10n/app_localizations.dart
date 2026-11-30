@@ -842,12 +842,6 @@ abstract class AppLocalizations {
   /// **'Zug beenden'**
   String get zugBeenden;
 
-  /// No description provided for @rueckgaengig.
-  ///
-  /// In de, this message translates to:
-  /// **'Zurücknehmen'**
-  String get rueckgaengig;
-
   /// No description provided for @jetztBauen.
   ///
   /// In de, this message translates to:
@@ -875,7 +869,7 @@ abstract class AppLocalizations {
   /// No description provided for @jetztBeenden.
   ///
   /// In de, this message translates to:
-  /// **'Fertig? Dann beende den Zug. Bis dahin kannst du die Karte zurücknehmen.'**
+  /// **'Fertig gelegt? Dann beende den Zug.'**
   String get jetztBeenden;
 
   /// No description provided for @jetztReaktion.
@@ -1007,7 +1001,7 @@ abstract class AppLocalizations {
   /// No description provided for @hinweisZugBeenden.
   ///
   /// In de, this message translates to:
-  /// **'Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Passt alles, beende den Zug — sonst nimm die Karte zurück.'**
+  /// **'Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Beende jetzt den Zug.'**
   String get hinweisZugBeenden;
 
   /// No description provided for @hinweisWertung.

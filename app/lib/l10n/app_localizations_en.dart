@@ -436,9 +436,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zugBeenden => 'End turn';
 
   @override
-  String get rueckgaengig => 'Undo';
-
-  @override
   String get jetztBauen =>
       'Pick a card from your hand and place it on one of your fields.';
 
@@ -457,8 +454,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get jetztBeenden =>
-      'Done? Then end your turn. Until then you can take the card back.';
+  String get jetztBeenden => 'All placed? Then end your turn.';
 
   @override
   String jetztReaktion(Object name) {
@@ -544,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hinweisZugBeenden =>
-      'Well placed! Below each field you see what it is worth right now. If you are happy, end your turn — otherwise take the card back.';
+      'Well placed! Below each field you see what it is worth right now. Now end your turn.';
 
   @override
   String get hinweisWertung =>

@@ -30,11 +30,6 @@ class ReaktionskarteAngetippt extends GameUiEvent {
   const ReaktionskarteAngetippt(this.karte);
 }
 
-/// Die in diesem Zug gelegte Karte zurück auf die Hand nehmen.
-class ZugRueckgaengig extends GameUiEvent {
-  const ZugRueckgaengig();
-}
-
 class UebergabeBestaetigt extends GameUiEvent {
   const UebergabeBestaetigt();
 }

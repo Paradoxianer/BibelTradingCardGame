@@ -58,47 +58,6 @@ Future<void> _warte() => Future<void>.delayed(Duration.zero);
 void main() {
   setUp(() => HydratedBloc.storage = SpeicherImArbeitsspeicher());
 
-  group('Zurücknehmen (M3.5)', () {
-    test('gelegte Karte geht zurück auf die Hand, der Verlauf mit', () async {
-      final bloc = _bloc();
-      addTearDown(bloc.close);
-      final vorher = bloc.state.spiel;
-      final karte = _ersteBaubare(bloc);
-
-      bloc
-        ..add(HandkarteAngetippt(karte))
-        ..add(const FeldAngetippt(1));
-      await _warte();
-      expect(bloc.state.spiel.phase, ZugPhase.evilSpielen);
-      expect(bloc.state.kannRueckgaengig, isTrue);
-      expect((bloc.toJson(bloc.state)!['verlauf'] as List).length, 1);
-
-      bloc.add(const ZugRueckgaengig());
-      await _warte();
-      final nachher = bloc.state.spiel;
-      expect(nachher.phase, ZugPhase.bauen);
-      expect(nachher.aktiverSpieler.hand.map((k) => k.id), vorher.aktiverSpieler.hand.map((k) => k.id));
-      expect(nachher.aktiverSpieler.spielfelder[1].istLeer, isTrue);
-      expect(bloc.state.kannRueckgaengig, isFalse);
-      expect((bloc.toJson(bloc.state)!['verlauf'] as List), isEmpty);
-    });
-
-    test('nach Zug beenden gibt es nichts mehr zurückzunehmen', () async {
-      final bloc = _bloc();
-      addTearDown(bloc.close);
-      bloc
-        ..add(HandkarteAngetippt(_ersteBaubare(bloc)))
-        ..add(const FeldAngetippt(0))
-        ..add(const PassenAngetippt());
-      await _warte();
-      expect(bloc.state.kannRueckgaengig, isFalse);
-      final aktiver = bloc.state.spiel.aktiverSpieler.id;
-      bloc.add(const ZugRueckgaengig());
-      await _warte();
-      expect(bloc.state.spiel.aktiverSpieler.id, aktiver);
-    });
-  });
-
   group('Tipps (M3.1)', () {
     test('zu Beginn der Tipp zum ersten Zug, danach keiner mehr', () {
       final bloc = _bloc();
@@ -129,7 +88,7 @@ void main() {
     });
   });
 
-  testWidgets('Bedienleiste: bauen, zurücknehmen, Zug beenden; Tipp wegklicken', (tester) async {
+  testWidgets('Bedienleiste: antippen zeigt Vorschau, bauen, Zug beenden; Tipp wegklicken', (tester) async {
     tester.view.physicalSize = const Size(1000, 1200);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -156,14 +115,17 @@ void main() {
     bloc.add(HandkarteAngetippt(karte));
     await tester.pump();
     expect(find.textContaining('Tippe auf eines deiner Felder'), findsOneWidget);
+    // Vorschau ohne Ziehen: das angetippte Kärtchen zeigt auf jedem
+    // eigenen Feld „vorher → nachher".
+    expect(find.textContaining('→'), findsNWidgets(3));
     await tester.tap(find.byKey(const ValueKey('eigenes-feld-1')));
     await tester.pump();
 
     expect(find.byKey(const ValueKey('zug-beenden')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('zuruecknehmen')));
+    expect(find.textContaining('→'), findsNothing);
+    final amZug = bloc.state.spiel.aktiverSpieler.id;
+    await tester.tap(find.byKey(const ValueKey('zug-beenden')));
     await tester.pump();
-    expect(bloc.state.spiel.phase, ZugPhase.bauen);
-    expect(bloc.state.spiel.aktiverSpieler.hand.map((k) => k.id), contains(karte.id));
-    expect(find.byKey(const ValueKey('bauen-ueberspringen')), findsOneWidget);
+    expect(bloc.state.spiel.aktiverSpieler.id, isNot(amZug));
   });
 }

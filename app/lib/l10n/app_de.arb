@@ -270,7 +270,6 @@
   "onbBereitFuss": "Diese Erklärung findest du jederzeit wieder über den\nHilfe-Button auf dem Startbildschirm.",
   "verstanden": "Verstanden",
   "zugBeenden": "Zug beenden",
-  "rueckgaengig": "Zurücknehmen",
   "jetztBauen": "Wähle eine Karte aus deiner Hand und lege sie auf eines deiner Felder.",
   "jetztFeldWaehlen": "Tippe auf eines deiner Felder, um „{name}\" dorthin zu legen.",
   "@jetztFeldWaehlen": {
@@ -285,7 +284,7 @@
       "name": {}
     }
   },
-  "jetztBeenden": "Fertig? Dann beende den Zug. Bis dahin kannst du die Karte zurücknehmen.",
+  "jetztBeenden": "Fertig gelegt? Dann beende den Zug.",
   "jetztReaktion": "{name} wird angegriffen. Mit einer Sofort-Karte kannst du dich wehren.",
   "@jetztReaktion": {
     "placeholders": {
@@ -355,7 +354,7 @@
   "spickLoch": "Ein Loch lässt die Karte darunter durchscheinen.",
   "spickEvil": "Gegen Evil hilft: eine Karte darüberlegen, die an dieser Stelle kein Loch hat.",
   "hinweisErsterZug": "Lege eine Karte aus deiner Hand auf eines deiner Felder — ziehen oder antippen. Auf Feld 1 liegt „Alle sind Sünder\": Sie kostet dich jeden Zug Heiligkeit, bis du sie zudeckst.",
-  "hinweisZugBeenden": "Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Passt alles, beende den Zug — sonst nimm die Karte zurück.",
+  "hinweisZugBeenden": "Gut gelegt! Unter jedem Feld siehst du, was es gerade bringt. Beende jetzt den Zug.",
   "hinweisWertung": "Nach jedem Zug werden deine Felder gewertet. Oben steht, woher die Punkte kamen: Grün ist Plus, Rot ist Minus.",
   "hinweisLoch": "Durch ein Loch zählt jetzt ein bunter Wert der Karte darunter. So sammelst du Heiligkeit: Löcher über bunte Werte legen!",
   "hinweisEvilMoeglich": "Du hast eine Evil-Karte. Leg sie auf ein Feld deines Gegners — sie kostet ihn Punkte, solange sie sichtbar ist. Oder beende einfach den Zug.",
