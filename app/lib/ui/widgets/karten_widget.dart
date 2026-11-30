@@ -229,6 +229,19 @@ class StapelWidget extends StatelessWidget {
                 breite: breite,
               ),
             ),
+          // Obenauf: welche Spalte gerade zählt — deutlich, nicht nur über
+          // die kleinen Dreiecke auf der Karte.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(
+                key: const ValueKey('wertungs-markierung'),
+                painter: WertungsMarkierung(
+                  wertung: werteFeld(feld, 0),
+                  layout: SlotLayout.fuerKarte(breite),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -478,4 +491,69 @@ class _Rueckseitenmuster extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Markiert auf einem Stapel jede Spalte, die bei der Wertung zählt: ein
+/// kräftiger Ring um das sichtbare Symbol (grün = Plus, rot = Minus) und
+/// darunter der Wert als Plakette.
+class WertungsMarkierung extends CustomPainter {
+  final FeldWertung wertung;
+  final SlotLayout layout;
+
+  const WertungsMarkierung({required this.wertung, required this.layout});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final s in wertung.slots) {
+      if (s.punkte == 0) continue;
+      final mitte = layout.mitte(kSlotOrder.indexOf(s.slot));
+      final farbe = s.punkte > 0 ? const Color(0xFF00E676) : const Color(0xFFFF1744);
+      final dicke = layout.zelle * 0.16;
+      final r = layout.symbolRadius + dicke * 0.9;
+      canvas.drawCircle(
+        mitte,
+        r + dicke * 0.5,
+        Paint()
+          ..color = Colors.black.withValues(alpha: 0.55)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = dicke * 0.6,
+      );
+      canvas.drawCircle(
+        mitte,
+        r,
+        Paint()
+          ..color = farbe
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = dicke,
+      );
+      final text = TextPainter(
+        text: TextSpan(
+          text: s.punkte > 0 ? '+${s.punkte}' : '${s.punkte}',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: layout.zelle * 0.42,
+            fontWeight: FontWeight.w900,
+            height: 1,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final plakette = Rect.fromCenter(
+        center: mitte + Offset(0, layout.zelle * 0.78),
+        width: text.width + layout.zelle * 0.22,
+        height: text.height + layout.zelle * 0.12,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(plakette, Radius.circular(plakette.height / 2)),
+        Paint()..color = farbe,
+      );
+      text.paint(canvas, plakette.center - Offset(text.width / 2, text.height / 2));
+    }
+  }
+
+  @override
+  bool shouldRepaint(WertungsMarkierung alt) =>
+      alt.layout.zelle != layout.zelle ||
+      alt.wertung.slots.map((s) => s.punkte).join() !=
+          wertung.slots.map((s) => s.punkte).join();
 }

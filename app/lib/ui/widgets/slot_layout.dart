@@ -34,7 +34,7 @@ class SlotLayout {
       zelle: zelle,
       // Etwas mehr als die Rahmenbreite (breite/40): sitzt die Slot-Zeile
       // direkt darauf, schneidet der Kartenrahmen die Dreieck-Spitzen an.
-      oben: breite / 40 + zelle * 0.12,
+      oben: breite / 40 + zelle * 0.3,
     );
   }
 
