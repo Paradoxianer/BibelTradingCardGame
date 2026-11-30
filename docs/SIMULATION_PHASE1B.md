@@ -264,3 +264,29 @@ dart run bin/simulator.dart --spiele 500 --bot1 defensiv --bot2 defensiv --erneu
 
 dart run bin/spezialisierung.dart --spiele 300 --seed 1
 ```
+
+## M1 — Kartenset erweitern (Stand 2026-11-30)
+
+Messung jeweils `dart run bin/simulator.dart --seed 1` (300 Partien,
+Greedy vs. Greedy, Evil an) und Stichproben mit anderen Bot-Paarungen.
+
+### Batch 1: 25 `lehre`-Karten (LE2001–LE2025)
+
+Slot-Werte am Bestand ausgerichtet (Ø 2,3 Löcher, Ø Wertsumme 3,0): je Karte
+2 Löcher (L4 „Vater, Sohn und Geist" 3), Wertsumme 3, die `2` bei der
+Schwerpunkt-Person aus KARTEN_KANDIDATEN. Seltenheit 8 häufig / 8 selten /
+6 episch / 3 einzigartig — Vielfalt, nicht Stärke.
+
+| Messung | vorher (86 Karten) | nachher (111) |
+|---|---:|---:|
+| Partiedauer Median (Greedy/Greedy) | 31 | 33 |
+| Partiedauer Median (Defensiv/Greedy) | 23 | 25 |
+| Startspieler-Winrate (Greedy/Greedy) | 52,7 % | 52,0 % |
+| Anteil `gebet` | 63,5 % | **48,6 %** |
+| Anteil `lehre` | — | 18,9 % |
+| Person Vater / Sohn / Geist | 45 / 23 / 32 % | 42 / 29 / 29 % |
+
+`lehre` stellt 22,5 % der Ressourcenkarten und trägt 18,9 % bei — pro Karte
+etwa so stark wie `gebet` (59,5 % Karten → 48,6 %). Die Karten sind also
+nicht übermächtig. Ziel < 35 % je Kategorie/Person ist noch nicht erreicht;
+die `tun`-Karten (überwiegend Sohn) folgen als nächster Batch.

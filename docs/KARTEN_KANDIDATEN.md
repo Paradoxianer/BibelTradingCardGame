@@ -33,9 +33,10 @@ breit ab und bekommt keine neuen Karten.
 
 **Spalte „Person":** Schwerpunkt für die Slot-Werte (V = Vater, S = Sohn,
 G = Heiliger Geist). Sohn ist im Bestand am schwächsten vertreten (25 % der
-Wertsumme, Vater 43 %) — deshalb viele S-Karten. Die Karten-ID wird beim
-Eintragen nach der Person vergeben (`RV20xx`, `RS20xx`, `RH20xx`, Planung
-vom 2026-08-12).
+Wertsumme, Vater 43 %) — deshalb viele S-Karten. IDs nach Kategorie
+(`LE20xx`, `TU20xx`; glauben/gottesdienst setzen ihre Blöcke fort), siehe
+KARTEN_SPEZIFIKATION §4 — eine Person-ID passt nicht zu Karten mit mehreren
+Personen.
 
 ---
 

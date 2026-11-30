@@ -61,6 +61,7 @@ Karte parseKarte(String set, Map<String, dynamic> json) {
     effekt: parseEffekt(json['effekt']),
     anzahlImDeckMax: json['anzahlImDeckMax'] as int,
     pictureLink: json['picture_link'] as String,
+    lernsatz: json['lernsatz'] as String?,
   );
 }
 

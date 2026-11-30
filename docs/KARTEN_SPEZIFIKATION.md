@@ -66,6 +66,12 @@ Beobachtete Belegung:
 | `GD` | `12xx` (+ `0102`) | Gottesdienst |
 | `E` | `12xx` | Evil |
 | `EStart` | — | Startkarte |
+| `LE` | `20xx` | Lehre (neu ab 2026-11, M1) |
+| `TU` | `20xx` | Tun (neu ab 2026-11, M1) |
+
+Neue Kategorien bekommen ein eigenes, eindeutiges Präfix; neue Karten in
+`glauben` und `gottesdienst` setzen den bestehenden Block fort (`RG11xx`,
+`GD12xx`), damit vorhandene IDs unverändert bleiben.
 
 **Offene Punkte (kein Regel-, sondern Datenthema):**
 
@@ -132,6 +138,15 @@ das Spiel braucht.
 | `sofort` | Reaktionskarte (REGELWERK D4) |
 | `effekt` | `null` oder typisiertes Objekt gemäß **docs/EFFEKTE.md** |
 | `anzahlImDeckMax` | Deckbau-Limit; Evil immer `1` |
+| `lernsatz` | Optional. Die Kernaussage der Karte in einem Satz, den auch ein Kind versteht. Steht in der Großansicht über dem Bibeltext. Pflicht für `lehre` und `tun` (Test in `engine/test/rules/kartenset_parser_test.dart`). |
+
+### Bibeltext
+
+`bible_text` stammt aus der **Menge-Bibel 1939** (gemeinfrei). Er wird nicht
+abgetippt, sondern mit `tools/bibeltext` aus `bible_vers` erzeugt
+(`dart run bin/bibeltext.dart --fuellen ../../data/sets/base.json`).
+Fußnoten der Ausgabe entfallen, Menges Klammerzusätze bleiben. Teilverse
+(`12b`) werden von Hand gekürzt.
 
 ### Abgeleitete Felder (nicht mehr pflegen)
 

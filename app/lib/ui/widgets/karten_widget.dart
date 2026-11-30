@@ -324,9 +324,38 @@ class _VolleKarte extends StatelessWidget {
                     // hier nur der Text, keine zweite Angabe der Stelle.
                     Expanded(
                       child: SingleChildScrollView(
-                        child: Text(
-                          karte.vers.text,
-                          style: TextStyle(fontSize: breite / 24, height: 1.25),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Der Lernsatz ist die Botschaft der Karte in
+                            // Kinderworten — zuerst, damit man ihn auch
+                            // liest, wenn der Bibeltext lang ist.
+                            if (karte.lernsatz case final satz?) ...[
+                              Text(
+                                satz,
+                                key: const ValueKey('karte-lernsatz'),
+                                style: TextStyle(
+                                  fontSize: breite / 21,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.25,
+                                ),
+                              ),
+                              SizedBox(height: breite / 40),
+                            ],
+                            Text(
+                              karte.vers.text,
+                              style: TextStyle(
+                                fontSize: breite / 24,
+                                height: 1.25,
+                                fontStyle: karte.lernsatz == null
+                                    ? FontStyle.normal
+                                    : FontStyle.italic,
+                                color: karte.lernsatz == null
+                                    ? null
+                                    : Colors.grey.shade800,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
