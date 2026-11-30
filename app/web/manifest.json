@@ -1,11 +1,11 @@
 {
-    "name": "btcg_app",
-    "short_name": "btcg_app",
+    "name": "BibelTradingCardGame",
+    "short_name": "BibelTCG",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Kartenspiel mit biblischen Kernwahrheiten",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
