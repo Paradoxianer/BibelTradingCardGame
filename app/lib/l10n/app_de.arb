@@ -37,16 +37,6 @@
   "startHotseat": "Neues Hotseat-Spiel (2 Spieler)",
   "startGegenComputer": "Gegen den Computer spielen",
   "startDeckBearbeiten": "Eigenes Deck bearbeiten",
-  "startDeckAktiv": "Deck „{name}\" aktiv ({anzahl} Karten) — Spieler 1 spielt damit.",
-  "@startDeckAktiv": {
-    "placeholders": {
-      "name": {},
-      "anzahl": {
-        "type": "int"
-      }
-    }
-  },
-  "startKeinDeck": "Kein eigenes Deck gespeichert — Spieler 1 bekommt ein zufälliges.",
   "siegGewinnt": "{name} gewinnt!",
   "@siegGewinnt": {
     "placeholders": {
@@ -372,5 +362,38 @@
   "hinweisEvilErhalten": "Auf einem deiner Felder liegt jetzt Evil. Leg eine Karte darüber, die an diesen Stellen kein Loch hat — dann ist das Böse zugedeckt.",
   "hinweisSofort": "Du wirst angegriffen! Eine Sofort-Karte kann den Angriff abwehren — du darfst sie jetzt spielen.",
   "startErstePartie": "Erste Partie mit Tipps",
-  "startErstePartieText": "Gegen einen leichten Computer — Tipps erscheinen genau dann, wenn du sie brauchst."
+  "startErstePartieText": "Gegen einen leichten Computer — Tipps erscheinen genau dann, wenn du sie brauchst.",
+  "startSchwierigkeit": "Schwierigkeit",
+  "stufeLeicht": "Leicht",
+  "stufeMittel": "Mittel",
+  "stufeSchwer": "Schwer",
+  "startDeckWahl": "Dein Deck",
+  "deckZufaellig": "Zufälliges Deck",
+  "deckZufaelligText": "Jede Partie ein neu gemischtes Deck aus allen Karten.",
+  "deckEigenText": "Dein selbst gebautes Deck ({anzahl} Karten).",
+  "@deckEigenText": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "deckGruppeStart": "Startdecks",
+  "deckGruppeEigen": "Eigene Decks",
+  "siegGelerntTitel": "Das hast du heute gelernt",
+  "siegRunden": "{anzahl} Runden gespielt",
+  "@siegRunden": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "siegVerloren": "Diesmal hat {name} gewonnen — beim nächsten Mal klappt es!",
+  "@siegVerloren": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "phaseAbschliessen": "Zug abschließen"
 }

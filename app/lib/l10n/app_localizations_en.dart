@@ -66,14 +66,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startDeckBearbeiten => 'Edit your deck';
 
   @override
-  String startDeckAktiv(Object name, int anzahl) {
-    return 'Deck “$name” active ($anzahl cards) — player 1 plays with it.';
-  }
-
-  @override
-  String get startKeinDeck => 'No deck saved — player 1 gets a random one.';
-
-  @override
   String siegGewinnt(Object name) {
     return '$name wins!';
   }
@@ -580,4 +572,53 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get startErstePartieText =>
       'Against an easy computer — tips appear exactly when you need them.';
+
+  @override
+  String get startSchwierigkeit => 'Difficulty';
+
+  @override
+  String get stufeLeicht => 'Easy';
+
+  @override
+  String get stufeMittel => 'Medium';
+
+  @override
+  String get stufeSchwer => 'Hard';
+
+  @override
+  String get startDeckWahl => 'Your deck';
+
+  @override
+  String get deckZufaellig => 'Random deck';
+
+  @override
+  String get deckZufaelligText =>
+      'A freshly shuffled deck from all cards every game.';
+
+  @override
+  String deckEigenText(int anzahl) {
+    return 'Your own deck ($anzahl cards).';
+  }
+
+  @override
+  String get deckGruppeStart => 'Starter decks';
+
+  @override
+  String get deckGruppeEigen => 'Your decks';
+
+  @override
+  String get siegGelerntTitel => 'What you learned today';
+
+  @override
+  String siegRunden(int anzahl) {
+    return '$anzahl rounds played';
+  }
+
+  @override
+  String siegVerloren(Object name) {
+    return 'This time $name won — better luck next time!';
+  }
+
+  @override
+  String get phaseAbschliessen => 'Finish turn';
 }

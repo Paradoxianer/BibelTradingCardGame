@@ -17,6 +17,7 @@ export 'rules/kartenset_parser.dart';
 export 'rules/regel_verstoss.dart';
 export 'rules/sichtbarkeit.dart';
 export 'rules/spiel_aufbau.dart';
+export 'rules/startdecks.dart';
 export 'rules/wertung.dart';
 
 /// Wendet [Command]s auf einen [GameState] an (REGELWERK §5) und liefert den

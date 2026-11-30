@@ -1,6 +1,7 @@
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/sprache.dart';
 import 'loch_stanzung.dart';
 import 'slot_layout.dart';
 import 'slot_symbole.dart';
@@ -250,9 +251,9 @@ class _LeeresFeld extends StatelessWidget {
       border: Border.all(color: Colors.white38, width: breite / 40),
       borderRadius: BorderRadius.circular(breite / 14),
     ),
-    child: const Text(
-      'leer',
-      style: TextStyle(fontSize: 10, color: Colors.white54),
+    child: Text(
+      context.l10n.stapelLeer,
+      style: const TextStyle(fontSize: 10, color: Colors.white54),
     ),
   );
 }

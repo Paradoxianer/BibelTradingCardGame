@@ -128,6 +128,16 @@ danach eine freie Partie gegen den Bot gewinnen *kann*.
    Karten („Das hast du heute gelernt").
 5. Optional: dezente Sounds, abschaltbar.
 
+**Stand 2026-11-30: umgesetzt.** Drei Startdecks (`data/sets/base_startdecks.json`,
+erzeugt mit `tools/simulator/bin/startdecks.dart`: je 10 Kandidaten, 200
+Partien gegen Zufallsdecks, gewählt der nächste an 50 % — Gebet 50,5 %,
+Glauben & Tun 51,5 %, Gemeinde 50,0 %), Deckwahl und Schwierigkeit
+(Leicht = Zufall, Mittel = Defensiv, Schwer = Greedy) auf dem Startbildschirm,
+Animationen (Karte erscheint auf dem Stapel, Feld leuchtet bei Punktänderung,
+Heiligkeit zählt), Siegbildschirm mit Rückblick und „Das hast du heute
+gelernt“. Sounds (optional) bewusst weggelassen — erst wenn Playtests sie
+wünschen.
+
 ### M5 — Playtests und Feinschliff (#7)
 
 1. Web-Build auf GitHub Pages als Testversion.

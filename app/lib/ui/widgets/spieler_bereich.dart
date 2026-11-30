@@ -87,15 +87,18 @@ class SpielerBereich extends StatelessWidget {
         for (var i = 0; i < spieler.spielfelder.length; i++)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                feldBauen(context, i),
-                if (i < feldPunkte.length) ...[
-                  const SizedBox(height: 2),
-                  _Punkte(feldPunkte[i]),
+            child: _FeldPuls(
+              punkte: i < feldPunkte.length ? feldPunkte[i] : null,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  feldBauen(context, i),
+                  if (i < feldPunkte.length) ...[
+                    const SizedBox(height: 2),
+                    _Punkte(feldPunkte[i]),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         const SizedBox(width: 12),
@@ -134,12 +137,19 @@ class _Kopfzeile extends StatelessWidget {
       const SizedBox(width: 10),
       const Icon(Icons.auto_awesome, size: 14, color: Colors.amber),
       const SizedBox(width: 3),
-      Text(
-        '${spieler.heiligkeit}',
-        style: const TextStyle(
-          fontSize: 14,
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
+      // Heiligkeit zählt sichtbar hoch bzw. runter (PLAN M4.3).
+      TweenAnimationBuilder<double>(
+        tween: Tween(end: spieler.heiligkeit.toDouble()),
+        duration: const Duration(milliseconds: 700),
+        curve: Curves.easeOut,
+        builder: (context, wert, _) => Text(
+          '${wert.round()}',
+          key: ValueKey('heiligkeit-${spieler.id}'),
+          style: const TextStyle(
+            fontSize: 14,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
       const SizedBox(width: 10),
@@ -260,4 +270,65 @@ class _Hand extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Lässt ein Feld kurz grün (mehr Punkte) bzw. rot (weniger) aufleuchten,
+/// wenn sich sein Wert ändert — z. B. wenn ein Loch einen bunten Wert
+/// freilegt (PLAN M4.3).
+class _FeldPuls extends StatefulWidget {
+  final int? punkte;
+  final Widget child;
+
+  const _FeldPuls({required this.punkte, required this.child});
+
+  @override
+  State<_FeldPuls> createState() => _FeldPulsState();
+}
+
+class _FeldPulsState extends State<_FeldPuls> with SingleTickerProviderStateMixin {
+  late final AnimationController _puls = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+  Color _farbe = Colors.greenAccent;
+
+  @override
+  void didUpdateWidget(covariant _FeldPuls oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final alt = oldWidget.punkte;
+    final neu = widget.punkte;
+    if (alt != null && neu != null && alt != neu) {
+      _farbe = neu > alt ? Colors.greenAccent : Colors.redAccent;
+      _puls.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _puls.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _puls,
+    child: widget.child,
+    builder: (context, child) {
+      final t = _puls.isAnimating ? 1 - _puls.value : 0.0;
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            if (t > 0)
+              BoxShadow(
+                color: _farbe.withValues(alpha: 0.7 * t),
+                blurRadius: 18 * t,
+                spreadRadius: 4 * t,
+              ),
+          ],
+        ),
+        child: child,
+      );
+    },
+  );
 }

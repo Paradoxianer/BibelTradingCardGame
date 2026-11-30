@@ -22,3 +22,14 @@ Future<Kartenset> ladeKartenset({
   final text = await rootBundle.loadString(assetPfad, cache: false);
   return parseKartenset(text, sprache: sprache);
 }
+
+/// Startdecks (PLAN M4.1) zu [kartenset], Texte in [sprache]. Kopie von
+/// `data/sets/base_startdecks.json` wie beim Kartenset.
+Future<List<Startdeck>> ladeStartdecks(
+  Kartenset kartenset, {
+  String assetPfad = 'assets/kartensets/base_startdecks.json',
+  String sprache = 'de',
+}) async {
+  final text = await rootBundle.loadString(assetPfad, cache: false);
+  return parseStartdecks(text, kartenset, sprache: sprache);
+}

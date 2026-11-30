@@ -1,0 +1,152 @@
+{
+  "set": "BASE",
+  "startdecks": [
+    {
+      "id": "gebet",
+      "name": {
+        "de": "Gebet",
+        "en": "Prayer"
+      },
+      "beschreibung": {
+        "de": "Reden mit Gott — viele Gebetskarten, dazu Grundwahrheiten.",
+        "en": "Talking with God — many prayer cards, plus core truths."
+      },
+      "siegquote": 0.505,
+      "karten": [
+        "RG0122",
+        "RG0140",
+        "RG0111",
+        "RG0134",
+        "RG0133",
+        "RG0149",
+        "RG0126",
+        "RG0124",
+        "RG0112",
+        "RG0154",
+        "RG0109",
+        "RG0145",
+        "RG0132",
+        "RG0125",
+        "RG0129",
+        "RG0104",
+        "RG0141",
+        "RG0117",
+        "RG0105",
+        "RG0119",
+        "LE2006",
+        "LE2014",
+        "LE2018",
+        "LE2020",
+        "LE2003",
+        "LE2023",
+        "LE2010",
+        "LE2008",
+        "E1219",
+        "E1211",
+        "E1206",
+        "E1213",
+        "E1215",
+        "E1212",
+        "E1207"
+      ]
+    },
+    {
+      "id": "glauben_tun",
+      "name": {
+        "de": "Glauben & Tun",
+        "en": "Faith & Deeds"
+      },
+      "beschreibung": {
+        "de": "Gott vertrauen und danach handeln.",
+        "en": "Trusting God and acting on it."
+      },
+      "siegquote": 0.515,
+      "karten": [
+        "RG1115",
+        "RG1118",
+        "RG1116",
+        "RG1119",
+        "RG1125",
+        "RG1107",
+        "RG1109",
+        "RG1122",
+        "RG1108",
+        "RG1102",
+        "RG1121",
+        "RG1123",
+        "TU2017",
+        "TU2008",
+        "TU2021",
+        "TU2004",
+        "TU2003",
+        "TU2024",
+        "TU2011",
+        "TU2012",
+        "TU2014",
+        "TU2022",
+        "TU2018",
+        "TU2013",
+        "LE2018",
+        "LE2024",
+        "LE2013",
+        "LE2003",
+        "E1204",
+        "E1201",
+        "E1210",
+        "E1206",
+        "E1215",
+        "E1212",
+        "E1202"
+      ]
+    },
+    {
+      "id": "gemeinde",
+      "name": {
+        "de": "Gemeinde",
+        "en": "Church"
+      },
+      "beschreibung": {
+        "de": "Gemeinsam Gott ehren — Gottesdienst, Gebet und Lehre.",
+        "en": "Honouring God together — worship, prayer and teaching."
+      },
+      "siegquote": 0.5,
+      "karten": [
+        "GD1223",
+        "GD1202",
+        "GD1219",
+        "GD1209",
+        "GD1204",
+        "GD1221",
+        "GD1214",
+        "GD1212",
+        "GD1213",
+        "GD1205",
+        "GD1201",
+        "GD1203",
+        "GD1218",
+        "GD1216",
+        "RG0130",
+        "RG0116",
+        "RG0121",
+        "RG0110",
+        "RG0158",
+        "RG0142",
+        "RG0101",
+        "RG0111",
+        "LE2020",
+        "LE2008",
+        "LE2013",
+        "LE2018",
+        "LE2012",
+        "LE2003",
+        "E1218",
+        "E1203",
+        "E1209",
+        "E1208",
+        "E1202",
+        "E1213",
+        "E1210"
+      ]
+    }
+  ]
+}

@@ -15,11 +15,15 @@ import '../widgets/spieler_bereich.dart';
 import 'sieg_screen.dart';
 import 'uebergabe_screen.dart';
 
-String _phaseName(AppLocalizations l, ZugPhase phase) => switch (phase) {
-  ZugPhase.bauen => l.phaseBauen,
-  ZugPhase.evilSpielen => l.phaseEvil,
-  ZugPhase.reaktion => l.phaseReaktion,
-};
+String _phaseName(AppLocalizations l, GameUiState state) =>
+    switch (state.spiel.phase) {
+      ZugPhase.bauen => l.phaseBauen,
+      // Ohne mögliche Evil-Karte (z. B. Runde 1) nicht „Evil spielen“
+      // anzeigen — dann bleibt nur, den Zug abzuschließen.
+      ZugPhase.evilSpielen when evilMoeglich(state) => l.phaseEvil,
+      ZugPhase.evilSpielen => l.phaseAbschliessen,
+      ZugPhase.reaktion => l.phaseReaktion,
+    };
 
 /// Hintergrund des Spielbretts. Dunkel und ruhig, damit die Löcher in den
 /// Karten sichtbar durchscheinen (ARCHITEKTUR §3).
@@ -76,7 +80,12 @@ class SpielScreen extends StatelessWidget {
     return BlocBuilder<GameBloc, GameUiState>(
       builder: (context, state) {
         if (!state.spiel.spielLaeuft) {
-          return SiegScreen(spiel: state.spiel, onNeuesSpiel: onNeuesSpiel);
+          final bloc = context.read<GameBloc>();
+          return SiegScreen(
+            spiel: state.spiel,
+            onNeuesSpiel: onNeuesSpiel,
+            istBot: bloc.istBot,
+          );
         }
         if (state.zeigtUebergabe) {
           return UebergabeScreen(
@@ -126,7 +135,7 @@ class _SpielBrettState extends State<_SpielBrett> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_phaseName(context.l10n, spiel.phase)),
+        title: Text(_phaseName(context.l10n, state)),
         actions: [
           IconButton(
             key: const ValueKey('spickzettel'),
@@ -362,7 +371,28 @@ class _AntippbaresFeld extends StatelessWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.all(2),
-              child: StapelWidget(feld: feld, breite: breite, ansicht: ansicht),
+              // Eine neu gelegte Karte „fällt“ sichtbar auf den Stapel.
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 350),
+                switchInCurve: Curves.easeOutBack,
+                transitionBuilder: (kind, animation) => FadeTransition(
+                  opacity: animation,
+                  child: ScaleTransition(
+                    scale: Tween(begin: 1.15, end: 1.0).animate(animation),
+                    child: kind,
+                  ),
+                ),
+                layoutBuilder: (aktuell, vorige) => Stack(
+                  alignment: Alignment.center,
+                  children: [...vorige, if (aktuell != null) aktuell],
+                ),
+                child: StapelWidget(
+                  key: ValueKey(feld.stapel.length),
+                  feld: feld,
+                  breite: breite,
+                  ansicht: ansicht,
+                ),
+              ),
             ),
           ),
           if (vorschauKarte != null)

@@ -69,6 +69,7 @@ flutter:
 
   assets:
     - assets/kartensets/base.json
+    - assets/kartensets/base_startdecks.json
     - assets/artwork/
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -200,18 +200,6 @@ abstract class AppLocalizations {
   /// **'Eigenes Deck bearbeiten'**
   String get startDeckBearbeiten;
 
-  /// No description provided for @startDeckAktiv.
-  ///
-  /// In de, this message translates to:
-  /// **'Deck „{name}\" aktiv ({anzahl} Karten) — Spieler 1 spielt damit.'**
-  String startDeckAktiv(Object name, int anzahl);
-
-  /// No description provided for @startKeinDeck.
-  ///
-  /// In de, this message translates to:
-  /// **'Kein eigenes Deck gespeichert — Spieler 1 bekommt ein zufälliges.'**
-  String get startKeinDeck;
-
   /// No description provided for @siegGewinnt.
   ///
   /// In de, this message translates to:
@@ -1063,6 +1051,90 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Gegen einen leichten Computer — Tipps erscheinen genau dann, wenn du sie brauchst.'**
   String get startErstePartieText;
+
+  /// No description provided for @startSchwierigkeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwierigkeit'**
+  String get startSchwierigkeit;
+
+  /// No description provided for @stufeLeicht.
+  ///
+  /// In de, this message translates to:
+  /// **'Leicht'**
+  String get stufeLeicht;
+
+  /// No description provided for @stufeMittel.
+  ///
+  /// In de, this message translates to:
+  /// **'Mittel'**
+  String get stufeMittel;
+
+  /// No description provided for @stufeSchwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwer'**
+  String get stufeSchwer;
+
+  /// No description provided for @startDeckWahl.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Deck'**
+  String get startDeckWahl;
+
+  /// No description provided for @deckZufaellig.
+  ///
+  /// In de, this message translates to:
+  /// **'Zufälliges Deck'**
+  String get deckZufaellig;
+
+  /// No description provided for @deckZufaelligText.
+  ///
+  /// In de, this message translates to:
+  /// **'Jede Partie ein neu gemischtes Deck aus allen Karten.'**
+  String get deckZufaelligText;
+
+  /// No description provided for @deckEigenText.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein selbst gebautes Deck ({anzahl} Karten).'**
+  String deckEigenText(int anzahl);
+
+  /// No description provided for @deckGruppeStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Startdecks'**
+  String get deckGruppeStart;
+
+  /// No description provided for @deckGruppeEigen.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigene Decks'**
+  String get deckGruppeEigen;
+
+  /// No description provided for @siegGelerntTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'Das hast du heute gelernt'**
+  String get siegGelerntTitel;
+
+  /// No description provided for @siegRunden.
+  ///
+  /// In de, this message translates to:
+  /// **'{anzahl} Runden gespielt'**
+  String siegRunden(int anzahl);
+
+  /// No description provided for @siegVerloren.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesmal hat {name} gewonnen — beim nächsten Mal klappt es!'**
+  String siegVerloren(Object name);
+
+  /// No description provided for @phaseAbschliessen.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug abschließen'**
+  String get phaseAbschliessen;
 }
 
 class _AppLocalizationsDelegate

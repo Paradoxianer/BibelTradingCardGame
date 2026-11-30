@@ -66,15 +66,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get startDeckBearbeiten => 'Eigenes Deck bearbeiten';
 
   @override
-  String startDeckAktiv(Object name, int anzahl) {
-    return 'Deck „$name\" aktiv ($anzahl Karten) — Spieler 1 spielt damit.';
-  }
-
-  @override
-  String get startKeinDeck =>
-      'Kein eigenes Deck gespeichert — Spieler 1 bekommt ein zufälliges.';
-
-  @override
   String siegGewinnt(Object name) {
     return '$name gewinnt!';
   }
@@ -585,4 +576,53 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get startErstePartieText =>
       'Gegen einen leichten Computer — Tipps erscheinen genau dann, wenn du sie brauchst.';
+
+  @override
+  String get startSchwierigkeit => 'Schwierigkeit';
+
+  @override
+  String get stufeLeicht => 'Leicht';
+
+  @override
+  String get stufeMittel => 'Mittel';
+
+  @override
+  String get stufeSchwer => 'Schwer';
+
+  @override
+  String get startDeckWahl => 'Dein Deck';
+
+  @override
+  String get deckZufaellig => 'Zufälliges Deck';
+
+  @override
+  String get deckZufaelligText =>
+      'Jede Partie ein neu gemischtes Deck aus allen Karten.';
+
+  @override
+  String deckEigenText(int anzahl) {
+    return 'Dein selbst gebautes Deck ($anzahl Karten).';
+  }
+
+  @override
+  String get deckGruppeStart => 'Startdecks';
+
+  @override
+  String get deckGruppeEigen => 'Eigene Decks';
+
+  @override
+  String get siegGelerntTitel => 'Das hast du heute gelernt';
+
+  @override
+  String siegRunden(int anzahl) {
+    return '$anzahl Runden gespielt';
+  }
+
+  @override
+  String siegVerloren(Object name) {
+    return 'Diesmal hat $name gewonnen — beim nächsten Mal klappt es!';
+  }
+
+  @override
+  String get phaseAbschliessen => 'Zug abschließen';
 }
