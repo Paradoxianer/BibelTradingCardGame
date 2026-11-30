@@ -157,11 +157,13 @@ void main() {
     await pumpScreen(tester, kartenset);
 
     expect(find.text('Deck ist gültig.'), findsNothing);
+    expect(find.byKey(const ValueKey('spalten-profil')), findsNothing);
 
     await tester.tap(find.text('Zufällig füllen'));
     await tester.pump();
 
     expect(find.text('35/35 Karten · 7/7 Evil'), findsOneWidget);
+    expect(find.byKey(const ValueKey('spalten-profil')), findsOneWidget);
     expect(find.text('Deck ist gültig.'), findsOneWidget);
 
     await tester.tap(find.text('Speichern'));

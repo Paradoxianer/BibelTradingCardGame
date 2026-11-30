@@ -100,7 +100,14 @@ Sieg bei 75 statt 100). Dann Playtest in Minuten.
 Liegt ein Spieler ≥ 20 Heiligkeit zurück, zieht er eine Karte mehr. Thema:
 Gnade gilt gerade dem, der zurückliegt. Führende verlieren nichts.
 
-### V5 — Spalten-Strategie sichtbar machen statt verbieten
+### V5 — Spalten-Strategie sichtbar machen statt verbieten (umgesetzt)
+
+**Gemessen** (`tools/simulator/bin/spaltendeck.dart`, 400 Partien gegen
+Zufallsdecks): nur häufige Karten auf V1/V2/S1 abgestimmt → **25 %**
+Siegquote; nur seltene Karten, gleich abgestimmt → **59 %**. Die
+Abstimmung bringt also echte Stärke, ersetzt aber keine guten Karten — keine
+Gefahr für das Spiel. Umgesetzt: Spalten-Profil im Deckbau (Löcher hell,
+Werte kräftig je Spalte).
 
 Sie ist gute Tiefe (Kompetenz, Leitlinie 3). Deshalb: im Deckbau ein
 kleines **Spalten-Profil** des Decks (wie viele Löcher/Werte je Spalte) —

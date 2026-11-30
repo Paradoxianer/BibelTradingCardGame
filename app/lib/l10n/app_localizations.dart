@@ -1213,6 +1213,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Angriff abgewehrt!'**
   String get lernMomentAbgewehrt;
+
+  /// No description provided for @spaltenProfil.
+  ///
+  /// In de, this message translates to:
+  /// **'Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen.'**
+  String get spaltenProfil;
 }
 
 class _AppLocalizationsDelegate

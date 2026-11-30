@@ -681,4 +681,8 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lernMomentAbgewehrt => 'Angriff abgewehrt!';
+
+  @override
+  String get spaltenProfil =>
+      'Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen.';
 }

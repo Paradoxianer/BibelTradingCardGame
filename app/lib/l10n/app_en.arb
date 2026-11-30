@@ -185,5 +185,6 @@
   "faehigkeitAura": "For everyone: {wert} per scoring while this card is on top.",
   "faehigkeitSonst": "Special ability.",
   "sofortHinweis": "Instant reaction: playable when you are attacked.",
-  "lernMomentAbgewehrt": "Attack fended off!"
+  "lernMomentAbgewehrt": "Attack fended off!",
+  "spaltenProfil": "Column profile: light = holes, strong = values. Points come where holes lie over values in the same column."
 }

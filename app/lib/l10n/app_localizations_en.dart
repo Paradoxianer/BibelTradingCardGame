@@ -677,4 +677,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lernMomentAbgewehrt => 'Attack fended off!';
+
+  @override
+  String get spaltenProfil =>
+      'Column profile: light = holes, strong = values. Points come where holes lie over values in the same column.';
 }

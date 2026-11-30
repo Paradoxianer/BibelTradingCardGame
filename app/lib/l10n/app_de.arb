@@ -457,5 +457,6 @@
   },
   "faehigkeitSonst": "Besondere Fähigkeit.",
   "sofortHinweis": "Sofort-Reaktion: spielbar, wenn du angegriffen wirst.",
-  "lernMomentAbgewehrt": "Angriff abgewehrt!"
+  "lernMomentAbgewehrt": "Angriff abgewehrt!",
+  "spaltenProfil": "Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen."
 }
