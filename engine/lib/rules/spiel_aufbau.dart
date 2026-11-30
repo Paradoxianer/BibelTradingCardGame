@@ -49,6 +49,7 @@ GameState neuesSpiel({
       Spieler(
         id: aufbau.id,
         name: aufbau.name,
+        heiligkeit: kStartHeiligkeit + (i == 0 ? 0 : config.nachzieherBonus),
         hand: hand,
         deck: deckRest,
         spielfelder: [

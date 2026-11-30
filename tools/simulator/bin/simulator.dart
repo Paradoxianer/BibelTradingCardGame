@@ -24,6 +24,8 @@ void main(List<String> arguments) {
   var inputPfad = '../../data/sets/base.json';
   var erneuerungKopien = 0;
   var erneuerungMenge = 2;
+  var sieg = kSiegHeiligkeit;
+  var bonus = kNachzieherBonus;
 
   for (var i = 0; i < arguments.length; i++) {
     switch (arguments[i]) {
@@ -45,6 +47,10 @@ void main(List<String> arguments) {
         erneuerungKopien = int.parse(arguments[++i]);
       case '--erneuerung-menge':
         erneuerungMenge = int.parse(arguments[++i]);
+      case '--sieg':
+        sieg = int.parse(arguments[++i]);
+      case '--bonus':
+        bonus = int.parse(arguments[++i]);
     }
   }
 
@@ -54,6 +60,8 @@ void main(List<String> arguments) {
   final config = SimulatorConfig(
     mitEvil: mitEvil,
     startspielerZiehtNurVier: startspielerVier,
+    siegHeiligkeit: sieg,
+    nachzieherBonus: bonus,
     erneuerungKopien: erneuerungKopien,
     erneuerungMenge: erneuerungMenge,
   );

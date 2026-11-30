@@ -54,7 +54,7 @@ legacy/   archivierter Qt-Prototyp — NIEMALS ändern, nur als Referenz lesen
 
 ## Domänen-Schnellreferenz
 
-- Sieg: 100 **Heiligkeit**, Start 30, Untergrenze 0.
+- Sieg: 75 **Heiligkeit**, Start 30 (Nachzieher +3), Untergrenze 0.
 - Deck: 35 Karten, davon 7 *unterschiedliche* Evil-Karten.
 - 3 Spielfelder = 3 Stapel pro Spieler, neue Karte immer obenauf.
 - Wertung pro Slot-Spalte von oben: Löcher (`X`) durchschauen bis zum ersten

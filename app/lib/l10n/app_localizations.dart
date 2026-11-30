@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbZiel.
   ///
   /// In de, this message translates to:
-  /// **'Ziel: Bringe deine Heiligkeit von 30 auf 100.\nSie kann nie unter 0 fallen.'**
+  /// **'Ziel: Bringe deine Heiligkeit von 30 auf 75.\nSie kann nie unter 0 fallen.'**
   String get onbZiel;
 
   /// No description provided for @onbMotto.
@@ -959,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @spickZiel.
   ///
   /// In de, this message translates to:
-  /// **'Ziel: 100 Heiligkeit. Du startest mit 30.'**
+  /// **'Ziel: 75 Heiligkeit. Du startest mit 30.'**
   String get spickZiel;
 
   /// No description provided for @spickZug.

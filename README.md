@@ -7,7 +7,7 @@ Familien, Jugendgruppen und alle ab etwa 8 Jahren. Deutsch und Englisch.
 
 ## Für Spielerinnen und Spieler
 
-**Ziel:** Bring deine Heiligkeit von 30 auf 100. Wer es zuerst schafft,
+**Ziel:** Bring deine Heiligkeit von 30 auf 75. Wer es zuerst schafft,
 gewinnt.
 
 **So geht ein Zug:**

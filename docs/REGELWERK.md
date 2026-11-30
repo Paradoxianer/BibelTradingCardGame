@@ -13,7 +13,8 @@ Jeder Spieler strebt danach, „durch und durch geheiligt" zu werden (Hebräer 1
 Die **Heiligkeit** ist der Punktestand eines Spielers.
 
 - Start-Heiligkeit: **30**
-- Siegbedingung: Als Erster **100** Heiligkeit erreichen.
+- Siegbedingung: Als Erster **75** Heiligkeit erreichen (bis 2026-11-30: 100 —
+  gesenkt für 12–16 eigene Züge, siehe §7a).
 - Untergrenze: Heiligkeit kann nie unter **0** fallen.
 
 Leitmotiv der Mechanik: *„Überwinde das Böse mit Gutem"* (Röm 12,21) — Böses wird
@@ -59,7 +60,8 @@ Sofort-Kennzeichnung (§7 D4).
 1. Jeder Spieler mischt sein Deck und legt es verdeckt vor sich.
 2. EStart wird auf Spielfeld 1 gelegt (kostet unbedeckt −6/Runde).
 3. Jeder Spieler zieht **5 Handkarten**.
-4. Startspieler wird zufällig bestimmt.
+4. Startspieler wird zufällig bestimmt. Jeder andere Spieler beginnt mit
+   **+3 Heiligkeit** (33) als Ausgleich für den Startspieler-Vorteil.
 
 ## 5. Rundenablauf (pro Spieler, im Uhrzeigersinn)
 
@@ -82,7 +84,7 @@ Ein Zug besteht aus diesen Phasen, in fester Reihenfolge:
    Deck leer: es wird nicht mehr nachgezogen (D2).
 5. Der nächste Spieler ist an der Reihe.
 
-Erreicht ein Spieler am Ende seiner Wertungsphase ≥ 100 Heiligkeit, gewinnt er
+Erreicht ein Spieler am Ende seiner Wertungsphase ≥ 75 Heiligkeit, gewinnt er
 sofort.
 
 ## 6. Wertungsalgorithmus (verbindlich für die Engine)
@@ -169,7 +171,7 @@ Effekte, keine Sofort-Reaktionen) und ersetzen die Simulation aus Phase 1b nicht
 
 | Wert | 1.0 | Beleg |
 |---|---|---|
-| Start-Heiligkeit / Sieg / Untergrenze | 30 / 100 / 0 | §1 |
+| Start-Heiligkeit / Sieg / Untergrenze | 30 (Nachzieher 33) / 75 / 0 | §1, §4; Messung unten |
 | Deckgröße / davon Evil (verschieden) | 35 / 7 | §2 |
 | Spielfelder je Spieler | 3 (Gebietserweiterung: 4, max. 1×) | §2, EFFEKTE.md |
 | Handkarten | 5 | §4 |
@@ -184,6 +186,21 @@ Greedy/Greedy, 300 Partien): Startspieler-Winrate **51,7 %** (Ziel
 Median 33 Bot-Züge (Ziel 15–25) — Bots bauen anders als Menschen; die
 Dauer wird in den Playtests in Minuten gemessen und erst dann nachjustiert
 (Stellschrauben: Start-Heiligkeit, Siegschwelle).
+
+### Tempo und Startspieler (Messung 2026-11-30)
+
+1000 Partien je Paarung, Seed 3 (`--sieg`, `--bonus` im Simulator).
+„Züge“ = Züge beider Spieler.
+
+| Sieg | Bonus | Greedy/Greedy Dauer · Startspieler | Defensiv/Greedy | Anführer/Defensiv |
+|---|---|---|---|---|
+| 100 | 0 | 41 · 58,6 % (n=500) | 31 · 50,8 % | — |
+| 75 | 0 | 31 · 54,6 % | 23 · 53,3 % | 23 · 50,2 % |
+| **75** | **3** | **31 · 51,2 %** | **23 · 51,7 %** | **23 · 48,5 %** |
+| 75 | 6 | 30 · 47,1 % | 22 · 50,1 % | 22 · 47,3 % |
+
+Gewählt: Sieg 75, Nachzieher +3 → 12–16 eigene Züge, Startspieler im
+Zielband 48–52 %.
 
 ## 8. Begriffe (Glossar)
 

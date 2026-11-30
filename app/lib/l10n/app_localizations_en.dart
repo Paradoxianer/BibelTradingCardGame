@@ -334,7 +334,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbZiel =>
-      'Goal: raise your holiness from 30 to 100.\nIt can never drop below 0.';
+      'Goal: raise your holiness from 30 to 75.\nIt can never drop below 0.';
 
   @override
   String get onbMotto => '“Overcome evil with good.” (Romans 12:21)';
@@ -515,7 +515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spickzettel => 'Rules at a glance';
 
   @override
-  String get spickZiel => 'Goal: 100 holiness. You start with 30.';
+  String get spickZiel => 'Goal: 75 holiness. You start with 30.';
 
   @override
   String get spickZug =>

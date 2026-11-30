@@ -338,7 +338,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onbZiel =>
-      'Ziel: Bringe deine Heiligkeit von 30 auf 100.\nSie kann nie unter 0 fallen.';
+      'Ziel: Bringe deine Heiligkeit von 30 auf 75.\nSie kann nie unter 0 fallen.';
 
   @override
   String get onbMotto => '„Überwinde das Böse mit Gutem.\" (Röm 12,21)';
@@ -519,7 +519,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spickzettel => 'Regeln auf einen Blick';
 
   @override
-  String get spickZiel => 'Ziel: 100 Heiligkeit. Du startest mit 30.';
+  String get spickZiel => 'Ziel: 75 Heiligkeit. Du startest mit 30.';
 
   @override
   String get spickZug =>

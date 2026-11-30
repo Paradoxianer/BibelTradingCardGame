@@ -313,7 +313,7 @@ class GameEngine {
     );
     var neuerState = state.mitSpieler(aktiver);
 
-    if (neuHeiligkeit >= kSiegHeiligkeit) {
+    if (neuHeiligkeit >= state.config.siegHeiligkeit) {
       neuerState = neuerState.copyWith(gewinnerId: aktiver.id);
       events.add(SpielerGewonnen(aktiver.id));
       return (neuerState, events);

@@ -14,10 +14,24 @@ enum ZugPhase {
 /// Konfigurierbare Regelvarianten für die Simulation (Phase 1b). Alle
 /// D-Punkte sind laut ÜBERGABE.md entschieden — einzige offene Zahlenwert-
 /// Variante ist D5 (REGELWERK §7).
+/// Startbonus für jeden Spieler nach dem Startspieler (REGELWERK §4).
+const int kNachzieherBonus = 3;
+
 class RegelConfig {
   final bool startspielerZiehtNurVier;
 
-  const RegelConfig({this.startspielerZiehtNurVier = false});
+  /// Siegschwelle (REGELWERK §1). Einstellbar für Simulator-Reihen.
+  final int siegHeiligkeit;
+
+  /// Ausgleich für den Startspieler-Vorteil: jeder spätere Spieler beginnt
+  /// mit so viel Heiligkeit mehr (wie Komi im Go).
+  final int nachzieherBonus;
+
+  const RegelConfig({
+    this.startspielerZiehtNurVier = false,
+    this.siegHeiligkeit = kSiegHeiligkeit,
+    this.nachzieherBonus = kNachzieherBonus,
+  });
 }
 
 class GameState {
