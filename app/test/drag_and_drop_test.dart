@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'test_storage.dart';
+import 'package:btcg_app/l10n/app_localizations.dart';
 
 Karte _karte(
   String id,
@@ -89,6 +90,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: BlocProvider.value(
           value: bloc,
           child: SpielScreen(onNeuesSpiel: () {}),
@@ -131,6 +135,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: BlocProvider.value(
           value: bloc,
           child: SpielScreen(onNeuesSpiel: () {}),
@@ -168,6 +175,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
         home: BlocProvider.value(
           value: bloc,
           child: SpielScreen(onNeuesSpiel: () {}),

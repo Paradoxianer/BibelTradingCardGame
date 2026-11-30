@@ -8,8 +8,13 @@ class GameUiState {
   final Karte? ausgewaehlteHandkarte;
   final bool zeigtUebergabe;
   final Wertung? letzteWertung;
+
+  /// Letzte Wertung je Spieler-ID — gegen den Computer sieht man so die
+  /// eigene Wertung, auch wenn danach der Bot schon gewertet wurde.
+  final Map<String, Wertung> letzteWertungen;
   final List<GameEvent> letzteEvents;
-  final String? fehler;
+  /// Warum der letzte Zug abgelehnt wurde; die UI übersetzt den Grund.
+  final RegelVerstossGrund? fehler;
 
   const GameUiState({
     required this.spiel,
@@ -17,6 +22,7 @@ class GameUiState {
     this.ausgewaehlteHandkarte,
     this.zeigtUebergabe = false,
     this.letzteWertung,
+    this.letzteWertungen = const {},
     this.letzteEvents = const [],
     this.fehler,
   });
@@ -26,6 +32,7 @@ class GameUiState {
     Object? ausgewaehlteHandkarte = _unset,
     bool? zeigtUebergabe,
     Wertung? letzteWertung,
+    Map<String, Wertung>? letzteWertungen,
     List<GameEvent>? letzteEvents,
     Object? fehler = _unset,
   }) => GameUiState(
@@ -36,8 +43,9 @@ class GameUiState {
         : ausgewaehlteHandkarte as Karte?,
     zeigtUebergabe: zeigtUebergabe ?? this.zeigtUebergabe,
     letzteWertung: letzteWertung ?? this.letzteWertung,
+    letzteWertungen: letzteWertungen ?? this.letzteWertungen,
     letzteEvents: letzteEvents ?? this.letzteEvents,
-    fehler: fehler == _unset ? this.fehler : fehler as String?,
+    fehler: fehler == _unset ? this.fehler : fehler as RegelVerstossGrund?,
   );
 }
 

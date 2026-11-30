@@ -25,6 +25,10 @@ class Karte {
   final int anzahlImDeckMax;
   final String pictureLink;
 
+  /// Die Kernaussage der Karte in einem Satz, den auch ein Kind versteht
+  /// (KARTEN_SPEZIFIKATION §5). `null` bei Karten, die noch keinen haben.
+  final String? lernsatz;
+
   Karte({
     required this.id,
     required this.cardId,
@@ -37,6 +41,7 @@ class Karte {
     required this.effekt,
     required this.anzahlImDeckMax,
     required this.pictureLink,
+    this.lernsatz,
   }) : assert(slots.length == 6);
 
   SlotSymbol slotAn(SlotPosition pos) => slots[pos.index];

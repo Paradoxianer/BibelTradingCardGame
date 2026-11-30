@@ -8,6 +8,7 @@ import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:btcg_app/l10n/app_localizations.dart';
 
 const Color _hintergrund = Color(0xFFFF0000);
 
@@ -35,6 +36,9 @@ Future<List<Color>> _farbenAnSlots(
   final schluessel = GlobalKey();
   await tester.pumpWidget(
     MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: RepaintBoundary(
         key: schluessel,
         child: ColoredBox(

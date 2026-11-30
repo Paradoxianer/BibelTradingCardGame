@@ -1,7 +1,9 @@
-# Regelwerk v0.9 — BibelTradingCardGame
+# Regelwerk v1.0 (Release-Kandidat) — BibelTradingCardGame
 
-> **Status:** Regeln vollständig entschieden (§7), Zahlenwerte noch in
-> Feinjustierung (Phase 1b, Simulation). Dieses Dokument ist die **Source of
+> **Status:** Regeln vollständig entschieden (§7), Zahlenwerte für 1.0
+> festgelegt (§7a, belegt per Simulation). „Release-Kandidat" heißt: die
+> Zahlen gelten, bis die Playtests (PLAN M5, docs/PLAYTEST.md) einen
+> konkreten Grund liefern, sie zu ändern. Dieses Dokument ist die **Source of
 > Truth** für die Spiel-Engine: Jede Regel hier muss eindeutig implementierbar
 > sein. Kartendaten und -format: KARTEN_SPEZIFIKATION.md · Effekte: EFFEKTE.md
 
@@ -138,10 +140,10 @@ EStart zeigt in allen sechs Slots `-1` und hat **kein** Loch. Wirkung:
 - Mit jeder weiteren Schicht wird es unwahrscheinlicher, dass eine Spalte
   durchgehend aus Löchern besteht. Sünde verschwindet also nicht, sie wird
   **überbaut** — Mechanik und Botschaft fallen zusammen (Röm 12,21).
-- Vollständig zudecken können EStart nur lochfreie Karten; davon gibt es im
-  Bestand genau zwei (`RG1103`, `RG1108`). Das ist als seltener Glücksfall
-  in Ordnung, sollte aber beim Ergänzen von `R_Tun`/`R_Lehre` bewusst
-  mitgestaltet werden.
+- Vollständig zudecken können EStart nur lochfreie Karten. Seit M1 gibt es
+  davon sechs (`RG1103`, `RG1108`, `GD0102` aus dem Bestand; `RG1116`,
+  `GD1215`, `TU2021` bewusst neu) — selten genug, dass Sünde meist
+  überbaut statt ausgelöscht wird, häufig genug, dass es vorkommt.
 
 ### Baseline-Messung (Prototyp-Simulation auf den echten Kartendaten)
 
@@ -162,6 +164,26 @@ natürlich begrenzen. Der einzige klare Ausreißer ist der Startspielervorteil.
 
 *Diese Zahlen sind eine Vorabschätzung mit vereinfachten Bots (keine
 Effekte, keine Sofort-Reaktionen) und ersetzen die Simulation aus Phase 1b nicht.*
+
+## 7a. Zahlenwerte 1.0
+
+| Wert | 1.0 | Beleg |
+|---|---|---|
+| Start-Heiligkeit / Sieg / Untergrenze | 30 / 100 / 0 | §1 |
+| Deckgröße / davon Evil (verschieden) | 35 / 7 | §2 |
+| Spielfelder je Spieler | 3 (Gebietserweiterung: 4, max. 1×) | §2, EFFEKTE.md |
+| Handkarten | 5 | §4 |
+| Evil je Zug / je Ziel und Runde | 1 / 1, nicht in Runde 1 | §5, D5 |
+| EStart | 6 × `-1`, keine Löcher | D7 |
+| Kartenset BASE | 187 Karten: gebet 66, glauben 26, gottesdienst 25, lehre 25, tun 25, evil 19, start 1 | KARTEN_SPEZIFIKATION |
+
+Messung mit diesem Stand (SIMULATION_PHASE1B.md, Abschnitt M1;
+Greedy/Greedy, 300 Partien): Startspieler-Winrate **51,7 %** (Ziel
+48–52 % ✅), größte Kategorie `gebet` **32,4 %**, Personen V/S/G je
+**~33 %** (Ziel < 35 % ✅), Kartenvielfalt 99 %. **Offen:** Partiedauer
+Median 33 Bot-Züge (Ziel 15–25) — Bots bauen anders als Menschen; die
+Dauer wird in den Playtests in Minuten gemessen und erst dann nachjustiert
+(Stellschrauben: Start-Heiligkeit, Siegschwelle).
 
 ## 8. Begriffe (Glossar)
 

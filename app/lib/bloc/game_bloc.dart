@@ -107,6 +107,9 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
     return GameUiState(spiel: zustand, kartenset: kartenset);
   }
 
+  /// Ob [spielerId] vom Computer gespielt wird.
+  bool istBot(String spielerId) => _botSpieler.containsKey(spielerId);
+
   String _verantwortlicherId(GameState s) =>
       s.phase == ZugPhase.reaktion ? s.pendingEvilOpferId! : s.aktiverSpieler.id;
 
@@ -135,6 +138,12 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
     return (aktuellerState, alleEvents);
   }
 
+  Map<String, Wertung> _wertungenNach(List<GameEvent> events) => {
+    ...state.letzteWertungen,
+    for (final e in events.whereType<WertungBerechnet>())
+      e.wertung.spielerId: e.wertung,
+  };
+
   void _anwenden(Emitter<GameUiState> emit, Command command) {
     try {
       final (nachMenschenzug, eventsMensch) = _engine.apply(state.spiel, command);
@@ -147,6 +156,7 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
           spiel: neu,
           letzteEvents: events,
           letzteWertung: wertung ?? state.letzteWertung,
+          letzteWertungen: _wertungenNach(events),
           // Kein Übergabe-Screen gegen einen Bot — es gibt keine zweite
           // Hand zu verdecken.
           zeigtUebergabe: _botSpieler.isEmpty && zugWurdeBeendet && neu.spielLaeuft,
@@ -156,7 +166,7 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
       );
       if (!neu.spielLaeuft) unawaited(clear());
     } on RegelVerstoss catch (e) {
-      emit(state.copyWith(fehler: e.nachricht));
+      emit(state.copyWith(fehler: e.grund));
     }
   }
 
@@ -170,6 +180,7 @@ class GameBloc extends HydratedBloc<GameUiEvent, GameUiState> {
         spiel: neu,
         letzteEvents: events,
         letzteWertung: wertung ?? state.letzteWertung,
+        letzteWertungen: _wertungenNach(events),
       ),
     );
     if (!neu.spielLaeuft) unawaited(clear());

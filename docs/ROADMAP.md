@@ -79,11 +79,10 @@ Folge der Kartenzahl-Schieflage (66 gebet vs. 13/7/0/0). Daraus folgt eine
 neue, noch offene Aufgabe:
 
 - **Kategorien `tun`/`lehre` befüllen, alle Kategorien auf eine ähnliche
-  Kartenzahl bringen** (Zielzahl offen — Redaktionsentscheidung), priorisiert
-  nach den wichtigsten Lehrversen der Bibel. Das ist Inhaltsarbeit
-  (Bibelvers-Auswahl, Kartentexte), keine Code-Aufgabe — Claude Code kann
-  hier höchstens den Import-Workflow bereitstellen (bereits vorhanden,
-  `tools/sheet_import`), nicht die Verse auswählen.
+  Kartenzahl bringen**, priorisiert nach den wichtigsten Lehrversen der
+  Bibel. Claude wählt Verse, Texte und Zielzahlen selbst (CLAUDE.md 3a) und
+  belegt die Balance per Simulator — Umsetzung siehe
+  [docs/PLAN_SPIELBARE_VERSION.md](PLAN_SPIELBARE_VERSION.md), Meilenstein 1.
 
 ## Phase 2 — Online & Besitz
 

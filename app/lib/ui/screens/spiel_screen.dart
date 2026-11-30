@@ -7,16 +7,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../bloc/game_bloc.dart';
 import '../../bloc/game_event.dart';
 import '../../bloc/game_ui_state.dart';
+import '../../l10n/sprache.dart';
+import '../hinweise.dart';
 import '../widgets/karten_widget.dart';
+import '../widgets/spiel_hilfen.dart';
 import '../widgets/spieler_bereich.dart';
 import 'sieg_screen.dart';
 import 'uebergabe_screen.dart';
 
-String _phaseName(ZugPhase phase) => switch (phase) {
-  ZugPhase.bauen => 'Bauen',
-  ZugPhase.evilSpielen => 'Evil spielen (optional)',
-  ZugPhase.reaktion => 'Reaktion auf Evil',
-};
+String _phaseName(AppLocalizations l, GameUiState state) =>
+    switch (state.spiel.phase) {
+      ZugPhase.bauen => l.phaseBauen,
+      // Ohne mögliche Evil-Karte (z. B. Runde 1) nicht „Evil spielen“
+      // anzeigen — dann bleibt nur, den Zug abzuschließen.
+      ZugPhase.evilSpielen when evilMoeglich(state) => l.phaseEvil,
+      ZugPhase.evilSpielen => l.phaseAbschliessen,
+      ZugPhase.reaktion => l.phaseReaktion,
+    };
 
 /// Hintergrund des Spielbretts. Dunkel und ruhig, damit die Löcher in den
 /// Karten sichtbar durchscheinen (ARCHITEKTUR §3).
@@ -73,7 +80,12 @@ class SpielScreen extends StatelessWidget {
     return BlocBuilder<GameBloc, GameUiState>(
       builder: (context, state) {
         if (!state.spiel.spielLaeuft) {
-          return SiegScreen(spiel: state.spiel, onNeuesSpiel: onNeuesSpiel);
+          final bloc = context.read<GameBloc>();
+          return SiegScreen(
+            spiel: state.spiel,
+            onNeuesSpiel: onNeuesSpiel,
+            istBot: bloc.istBot,
+          );
         }
         if (state.zeigtUebergabe) {
           return UebergabeScreen(
@@ -89,33 +101,72 @@ class SpielScreen extends StatelessWidget {
   }
 }
 
-class _SpielBrett extends StatelessWidget {
+class _SpielBrett extends StatefulWidget {
   final GameUiState state;
   const _SpielBrett({required this.state});
 
   @override
+  State<_SpielBrett> createState() => _SpielBrettState();
+}
+
+class _SpielBrettState extends State<_SpielBrett> {
+  late Set<Hinweis> _gesehen = geseheneHinweise();
+
+  /// Wer gerade vor dem Gerät sitzt: gegen den Computer immer der Mensch,
+  /// im Hotseat der aktive Spieler (bei einer Reaktion der Angegriffene).
+  String _menschId(GameBloc bloc) {
+    final spiel = widget.state.spiel;
+    final menschen = spiel.spieler.where((s) => !bloc.istBot(s.id)).toList();
+    if (menschen.length == 1) return menschen.single.id;
+    return spiel.phase == ZugPhase.reaktion
+        ? spiel.pendingEvilOpferId!
+        : spiel.aktiverSpieler.id;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final state = widget.state;
     final spiel = state.spiel;
     final aktiver = spiel.aktiverSpieler;
+    final bloc = context.read<GameBloc>();
+    final menschId = _menschId(bloc);
+    final hinweis = passenderHinweis(state, menschId, _gesehen);
+    final eigeneWertung = state.letzteWertungen[menschId];
 
     return Scaffold(
-      appBar: AppBar(title: Text(_phaseName(spiel.phase))),
+      appBar: AppBar(
+        title: Text(_phaseName(context.l10n, state)),
+        actions: [
+          IconButton(
+            key: const ValueKey('spickzettel'),
+            icon: const Icon(Icons.help_outline),
+            tooltip: context.l10n.spickzettel,
+            onPressed: () => zeigeSpickzettel(context),
+          ),
+        ],
+      ),
       body: DecoratedBox(
         decoration: _bretthintergrund,
         child: Column(
           children: [
+            NaechsterSchritt(state: state),
+            GegnerZug(state: state, menschId: menschId),
+            if (eigeneWertung != null && spiel.phase == ZugPhase.bauen)
+              EigeneWertung(wertung: eigeneWertung),
             if (state.fehler != null)
               Container(
                 width: double.infinity,
                 color: Colors.red.shade100,
                 padding: const EdgeInsets.all(8),
                 child: Text(
-                  state.fehler!,
+                  regelText(context.l10n, state.fehler!),
                   style: const TextStyle(color: Colors.red),
                 ),
               ),
             Expanded(
-              child: LayoutBuilder(
+              child: Stack(
+                children: [
+                  Positioned.fill(child: LayoutBuilder(
                 builder: (context, flaeche) {
                   final darstellung = kartenDarstellungFuer(
                     flaeche.biggest,
@@ -148,6 +199,26 @@ class _SpielBrett extends StatelessWidget {
                     ),
                   );
                 },
+              )),
+                  if (hinweis != null)
+                    Positioned(
+                      left: 12,
+                      right: 12,
+                      top: 8,
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 520),
+                          child: HinweisKarte(
+                            hinweis: hinweis,
+                            onVerstanden: () {
+                              hinweisGesehen(hinweis);
+                              setState(() => _gesehen = {..._gesehen, hinweis});
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
             if (spiel.phase == ZugPhase.reaktion)
@@ -183,7 +254,15 @@ class _Bereich extends StatelessWidget {
     final bloc = context.read<GameBloc>();
     final phase = state.spiel.phase;
     final bauenMoeglich = eigen && phase == ZugPhase.bauen;
-    final evilMoeglich = !eigen && phase == ZugPhase.evilSpielen;
+    final evilZiel = !eigen && phase == ZugPhase.evilSpielen;
+    final auswahl = state.ausgewaehlteHandkarte;
+    // Wohin die ausgewählte Karte darf — diese Felder leuchten.
+    final zielMoeglich = auswahl != null &&
+        (eigen
+            ? phase == ZugPhase.bauen && auswahl.kategorie != Kategorie.evil
+            : evilZiel &&
+                auswahl.kategorie == Kategorie.evil &&
+                !state.spiel.evilEmpfangenDieseRunde.contains(spieler.id));
 
     return SpielerBereich(
       spieler: spieler,
@@ -200,7 +279,7 @@ class _Bereich extends StatelessWidget {
       feldBauen: (context, i) => DragTarget<Karte>(
         onWillAcceptWithDetails: (d) => bauenMoeglich
             ? d.data.kategorie != Kategorie.evil
-            : evilMoeglich && d.data.kategorie == Kategorie.evil,
+            : evilZiel && d.data.kategorie == Kategorie.evil,
         onAcceptWithDetails: (d) {
           bloc.add(HandkarteAngetippt(d.data));
           if (eigen) {
@@ -214,8 +293,15 @@ class _Bereich extends StatelessWidget {
           feld: spieler.spielfelder[i],
           breite: feldBreite,
           ansicht: ansicht,
-          hervorgehoben: kandidaten.isNotEmpty,
-          vorschauKarte: kandidaten.isEmpty ? null : kandidaten.first,
+          hervorgehoben: kandidaten.isNotEmpty || zielMoeglich,
+          // Vorschau beim Ziehen — und ebenso, wenn eine Karte nur
+          // angetippt ist: dann zeigt jedes passende Feld, was sie dort
+          // bringen würde.
+          vorschauKarte: kandidaten.isNotEmpty
+              ? kandidaten.first
+              : zielMoeglich
+              ? auswahl
+              : null,
           onTap: eigen
               ? () => bloc.add(FeldAngetippt(i))
               : () => bloc.add(
@@ -226,8 +312,7 @@ class _Bereich extends StatelessWidget {
       handkarteBauen: (context, karte) {
         final spielbar =
             (phase == ZugPhase.bauen && karte.kategorie != Kategorie.evil) ||
-            (phase == ZugPhase.evilSpielen &&
-                karte.kategorie == Kategorie.evil);
+            (karte.kategorie == Kategorie.evil && evilMoeglich(state));
         final ausgewaehlt = karte.id == state.ausgewaehlteHandkarte?.id;
         final karteWidget = _AntippbareHandkarte(
           karte: karte,
@@ -293,7 +378,28 @@ class _AntippbaresFeld extends StatelessWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.all(2),
-              child: StapelWidget(feld: feld, breite: breite, ansicht: ansicht),
+              // Eine neu gelegte Karte „fällt“ sichtbar auf den Stapel.
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 350),
+                switchInCurve: Curves.easeOutBack,
+                transitionBuilder: (kind, animation) => FadeTransition(
+                  opacity: animation,
+                  child: ScaleTransition(
+                    scale: Tween(begin: 1.15, end: 1.0).animate(animation),
+                    child: kind,
+                  ),
+                ),
+                layoutBuilder: (aktuell, vorige) => Stack(
+                  alignment: Alignment.center,
+                  children: [...vorige, if (aktuell != null) aktuell],
+                ),
+                child: StapelWidget(
+                  key: ValueKey(feld.stapel.length),
+                  feld: feld,
+                  breite: breite,
+                  ansicht: ansicht,
+                ),
+              ),
             ),
           ),
           if (vorschauKarte != null)
@@ -439,30 +545,28 @@ class _AktionsZeile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final phase = state.spiel.phase;
-    final hinweis = switch (phase) {
-      ZugPhase.bauen => 'Karte auf ein eigenes Feld ziehen oder antippen.',
-      ZugPhase.evilSpielen =>
-        'Evil-Karte auf ein Feld eines Mitspielers ziehen (optional).',
-      ZugPhase.reaktion => '',
-    };
+    final bloc = context.read<GameBloc>();
     return Container(
       color: Colors.black38,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          Expanded(
-            child: Text(
-              hinweis,
-              style: const TextStyle(fontSize: 12, color: Colors.white70),
+          if (phase == ZugPhase.bauen)
+            OutlinedButton(
+              key: const ValueKey('bauen-ueberspringen'),
+              style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
+              onPressed: () => _passenBestaetigen(context, phase),
+              child: Text(context.l10n.bauenUeberspringen),
+            )
+          else ...[
+            FilledButton.icon(
+              key: const ValueKey('zug-beenden'),
+              onPressed: () => bloc.add(const PassenAngetippt()),
+              icon: const Icon(Icons.check),
+              label: Text(context.l10n.zugBeenden),
             ),
-          ),
-          OutlinedButton(
-            style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
-            onPressed: () => _passenBestaetigen(context, phase),
-            child: Text(
-              phase == ZugPhase.bauen ? 'Bauen überspringen' : 'Evil überspringen',
-            ),
-          ),
+          ],
         ],
       ),
     );
@@ -479,19 +583,16 @@ class _AktionsZeile extends StatelessWidget {
     final ja = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Bauen überspringen?'),
-        content: const Text(
-          'Du legst diese Runde keine Karte an. Die Auslage bleibt, wie sie '
-          'ist — und bringt entsprechend weniger Heiligkeit.',
-        ),
+        title: Text(context.l10n.bauenUeberspringenFrage),
+        content: Text(context.l10n.bauenUeberspringenText),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Zurück'),
+            child: Text(context.l10n.zurueck),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Überspringen'),
+            child: Text(context.l10n.ueberspringen),
           ),
         ],
       ),
@@ -516,23 +617,25 @@ class _ReaktionsLeiste extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Evil-Angriff auf ${verteidiger.name}! Reaktion mit Sofort-Karte möglich.',
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            context.l10n.reaktionTitel(verteidiger.name),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Wrap(
-            spacing: 6,
+            spacing: 8,
+            runSpacing: 8,
             children: [
               for (final karte in sofortKarten)
-                ActionChip(
-                  label: Text(karte.name),
+                FilledButton.icon(
+                  icon: const Icon(Icons.shield),
+                  label: Text(context.l10n.reagierenMit(karte.name)),
                   onPressed: () =>
                       context.read<GameBloc>().add(ReaktionskarteAngetippt(karte)),
                 ),
-              ActionChip(
-                label: const Text('Passen'),
+              OutlinedButton(
                 onPressed: () =>
                     context.read<GameBloc>().add(const PassenAngetippt()),
+                child: Text(context.l10n.nichtReagieren),
               ),
             ],
           ),

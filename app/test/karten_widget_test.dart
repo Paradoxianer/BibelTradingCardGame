@@ -3,9 +3,14 @@ import 'package:btcg_app/ui/widgets/slot_symbole.dart';
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:btcg_app/l10n/app_localizations.dart';
 
-Karte _karte(String id, List<String> slots, {String seltenheit = 'haeufig'}) =>
-    Karte(
+Karte _karte(
+  String id,
+  List<String> slots, {
+  String seltenheit = 'haeufig',
+  String? lernsatz,
+}) => Karte(
       id: id,
       cardId: id,
       name: id,
@@ -17,6 +22,7 @@ Karte _karte(String id, List<String> slots, {String seltenheit = 'haeufig'}) =>
       effekt: null,
       anzahlImDeckMax: 3,
       pictureLink: '',
+      lernsatz: lernsatz,
     );
 
 /// Die tatsächlich gezeichneten Slot-Zellen aus dem Widgetbaum.
@@ -24,7 +30,11 @@ List<SlotAnzeige> _gezeichnet(WidgetTester tester) =>
     tester.widget<SlotSymbole>(find.byType(SlotSymbole)).zellen;
 
 Future<void> _zeige(WidgetTester tester, Widget w) async {
-  await tester.pumpWidget(MaterialApp(home: Scaffold(body: Center(child: w))));
+  await tester.pumpWidget(MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: Center(child: w))));
 }
 
 void main() {
@@ -48,6 +58,29 @@ void main() {
       voll.map((z) => (z.pos, z.symbol, z.verdeckt)),
       reason: 'gleiche Karte, gleiche Symbole — nur anders angeordnet',
     );
+  });
+
+  testWidgets('Lernsatz steht nur in der Vollansicht, vor dem Bibeltext', (
+    tester,
+  ) async {
+    final mitSatz = _karte('b', [
+      'x',
+      '1',
+      '-1',
+      '0',
+      '2',
+      '0',
+    ], lernsatz: 'Gott hört dich.');
+    await _zeige(tester, KartenWidget.handkarte(mitSatz));
+    expect(find.text('Gott hört dich.'), findsNothing);
+
+    await _zeige(
+      tester,
+      KartenWidget.handkarte(mitSatz, ansicht: KartenAnsicht.voll, breite: 320),
+    );
+    final satz = tester.getTopLeft(find.text('Gott hört dich.'));
+    final text = tester.getTopLeft(find.text('Denn ich weiß …'));
+    expect(satz.dy, lessThan(text.dy));
   });
 
   testWidgets('nur die Vollansicht zeigt Bibeltext und card_id', (
@@ -117,6 +150,9 @@ void main() {
     Future<Size> groesseBei(double boxBreite, double boxHoehe) async {
       await tester.pumpWidget(
         MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
           home: Center(
             child: SizedBox(
               width: boxBreite,

@@ -10,9 +10,26 @@ import 'package:flutter/services.dart' show rootBundle;
 /// statischen `flutter build`), deshalb liegt hier eine synchronisierte
 /// Kopie. Nach jedem `dart run tools/sheet_import` erneut nach
 /// `app/assets/kartensets/base.json` kopieren.
+///
+/// [sprache] wählt die Kartentexte (`i18n` im Set, Deutsch als Rückfall).
 Future<Kartenset> ladeKartenset({
   String assetPfad = 'assets/kartensets/base.json',
+  String sprache = 'de',
 }) async {
-  final text = await rootBundle.loadString(assetPfad);
-  return parseKartenset(text);
+  // Ohne Cache: die Datei wird je Sprache nur einmal pro Startbildschirm
+  // gelesen, und ein gecachter Future aus einem früheren Test (andere
+  // Fake-Async-Zone) würde sonst nie fertig.
+  final text = await rootBundle.loadString(assetPfad, cache: false);
+  return parseKartenset(text, sprache: sprache);
+}
+
+/// Startdecks (PLAN M4.1) zu [kartenset], Texte in [sprache]. Kopie von
+/// `data/sets/base_startdecks.json` wie beim Kartenset.
+Future<List<Startdeck>> ladeStartdecks(
+  Kartenset kartenset, {
+  String assetPfad = 'assets/kartensets/base_startdecks.json',
+  String sprache = 'de',
+}) async {
+  final text = await rootBundle.loadString(assetPfad, cache: false);
+  return parseStartdecks(text, kartenset, sprache: sprache);
 }

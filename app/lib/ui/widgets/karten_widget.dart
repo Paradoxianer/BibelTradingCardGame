@@ -1,6 +1,7 @@
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/sprache.dart';
 import 'loch_stanzung.dart';
 import 'slot_layout.dart';
 import 'slot_symbole.dart';
@@ -136,7 +137,10 @@ class KartenWidget extends StatelessWidget {
         if (slots[i].symbol is Loch && !slots[i].verdeckt) i,
     ];
 
-    return SizedBox(
+    // Screenreader: verdeckte Karten verraten ihren Namen nicht.
+    return Semantics(
+      label: rueckseite ? null : '${k.name}, ${k.vers.stelle}',
+      child: SizedBox(
       width: breite,
       height: hoehe,
       // Erst ausstanzen, dann zeichnen: an den Lochstellen ist die Karte
@@ -184,6 +188,7 @@ class KartenWidget extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -246,9 +251,9 @@ class _LeeresFeld extends StatelessWidget {
       border: Border.all(color: Colors.white38, width: breite / 40),
       borderRadius: BorderRadius.circular(breite / 14),
     ),
-    child: const Text(
-      'leer',
-      style: TextStyle(fontSize: 10, color: Colors.white54),
+    child: Text(
+      context.l10n.stapelLeer,
+      style: const TextStyle(fontSize: 10, color: Colors.white54),
     ),
   );
 }
@@ -324,9 +329,38 @@ class _VolleKarte extends StatelessWidget {
                     // hier nur der Text, keine zweite Angabe der Stelle.
                     Expanded(
                       child: SingleChildScrollView(
-                        child: Text(
-                          karte.vers.text,
-                          style: TextStyle(fontSize: breite / 24, height: 1.25),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Der Lernsatz ist die Botschaft der Karte in
+                            // Kinderworten — zuerst, damit man ihn auch
+                            // liest, wenn der Bibeltext lang ist.
+                            if (karte.lernsatz case final satz?) ...[
+                              Text(
+                                satz,
+                                key: const ValueKey('karte-lernsatz'),
+                                style: TextStyle(
+                                  fontSize: breite / 21,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.25,
+                                ),
+                              ),
+                              SizedBox(height: breite / 40),
+                            ],
+                            Text(
+                              karte.vers.text,
+                              style: TextStyle(
+                                fontSize: breite / 24,
+                                height: 1.25,
+                                fontStyle: karte.lernsatz == null
+                                    ? FontStyle.normal
+                                    : FontStyle.italic,
+                                color: karte.lernsatz == null
+                                    ? null
+                                    : Colors.grey.shade800,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
