@@ -171,5 +171,19 @@
   "siegGelerntTitel": "What you learned today",
   "siegRunden": "{anzahl} rounds played",
   "siegVerloren": "This time {name} won — better luck next time!",
-  "phaseAbschliessen": "Finish turn"
+  "phaseAbschliessen": "Finish turn",
+  "faehigkeitVergebung": "Forgiveness: evil on this field disappears.",
+  "faehigkeitSegen": "Blessing: +{wert} at each of your scorings while this card is on top.",
+  "faehigkeitAufholen": "Catch up: +{wert} per scoring while you are behind.",
+  "faehigkeitBefreiung": "Freedom: +2 per scoring, and “Everyone Has Sinned” counts +1 instead of −1.",
+  "faehigkeitUmkehrung": "Evil turned to good: black values under the holes count +1.",
+  "faehigkeitSchutzFeld": "Protection: fends off evil on this field {anzahl}×.",
+  "faehigkeitSchutzSpieler": "Protection: fends off evil on all your fields {anzahl}×.",
+  "faehigkeitKarten": "Draw {anzahl} card(s) at once.",
+  "faehigkeitHeiligkeit": "Gain {anzahl} holiness at once.",
+  "faehigkeitGebiet": "New land: you get a 4th field.",
+  "faehigkeitAura": "For everyone: {wert} per scoring while this card is on top.",
+  "faehigkeitSonst": "Special ability.",
+  "sofortHinweis": "Instant reaction: playable when you are attacked.",
+  "lernMomentAbgewehrt": "Attack fended off!"
 }

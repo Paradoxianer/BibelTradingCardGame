@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:btcg_engine/engine.dart';
@@ -112,6 +113,32 @@ class _SpielBrett extends StatefulWidget {
 class _SpielBrettState extends State<_SpielBrett> {
   late Set<Hinweis> _gesehen = geseheneHinweise();
 
+  /// Gerade gezeigter Lern-Moment (SPIELDESIGN V1): eine Fähigkeit hat
+  /// gewirkt — ihr Lernsatz erscheint kurz groß.
+  ({Karte karte, bool abgewehrt})? _moment;
+  Timer? _momentTimer;
+
+  @override
+  void didUpdateWidget(covariant _SpielBrett oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.state.letzteEvents, widget.state.letzteEvents)) {
+      final moment = lernMomentAus(widget.state);
+      if (moment != null) {
+        _momentTimer?.cancel();
+        _moment = moment;
+        _momentTimer = Timer(const Duration(seconds: 5), () {
+          if (mounted) setState(() => _moment = null);
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _momentTimer?.cancel();
+    super.dispose();
+  }
+
   /// Wer gerade vor dem Gerät sitzt: gegen den Computer immer der Mensch,
   /// im Hotseat der aktive Spieler (bei einer Reaktion der Angegriffene).
   String _menschId(GameBloc bloc) {
@@ -200,6 +227,22 @@ class _SpielBrettState extends State<_SpielBrett> {
                   );
                 },
               )),
+                  if (_moment case final m?)
+                    Positioned(
+                      left: 12,
+                      right: 12,
+                      bottom: 12,
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 520),
+                          child: LernMomentKarte(
+                            karte: m.karte,
+                            abgewehrt: m.abgewehrt,
+                            onSchliessen: () => setState(() => _moment = null),
+                          ),
+                        ),
+                      ),
+                    ),
                   if (hinweis != null)
                     Positioned(
                       left: 12,

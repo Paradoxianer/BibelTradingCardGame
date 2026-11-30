@@ -89,8 +89,8 @@
         "name": "Gebet im Verborgenen",
         "bible_vers": "Matthäus 6,6",
         "bible_text": "Du aber, wenn du beten willst, so geh in deine Kammer, schließe deine Tür zu und bete zu deinem Vater, der im Verborgenen ist; dein Vater aber, der auch ins Verborgene hineinsieht, wird es dir alsdann vergelten.",
-        "V1": "0",
-        "V2": "1",
+        "V1": "1",
+        "V2": "0",
         "S1": "1",
         "S2": "x",
         "HG1": "0",
@@ -116,8 +116,8 @@
         "name": "Gott allein",
         "bible_vers": "2. Mose 23,13",
         "bible_text": "Auf alles, was ich euch geboten habe, sollt ihr achtgeben. Den Namen anderer Götter aber sollt ihr nicht aussprechen: er soll nicht über deine Lippen kommen.",
-        "V1": "0",
-        "V2": "1",
+        "V1": "1",
+        "V2": "0",
         "S1": "0",
         "S2": "x",
         "HG1": "x",
@@ -143,8 +143,8 @@
         "name": "Götzen nicht anbeten",
         "bible_vers": "2. Mose 23,24",
         "bible_text": "dann wirf dich vor ihren Göttern nicht nieder, diene ihnen nicht und ahme ihr Tun nicht nach! Nein, du sollst ihre Götzenbilder allesamt niederreißen und ihre Malsteine zertrümmern.",
-        "V1": "0",
-        "V2": "1",
+        "V1": "1",
+        "V2": "0",
         "S1": "0",
         "S2": "x",
         "HG1": "x",
@@ -170,8 +170,8 @@
         "name": "Gebet nicht auslassen",
         "bible_vers": "1. Samuel 12,23",
         "bible_text": "Auch von mir sei es fern, mich am HERRN zu versündigen, daß ich davon ablassen sollte, Fürbitte für euch einzulegen! Nein, ich will euch den guten und rechten Weg lehren.",
-        "V1": "0",
-        "V2": "1",
+        "V1": "1",
+        "V2": "0",
         "S1": "2",
         "S2": "x",
         "HG1": "0",
@@ -179,7 +179,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Für andere zu beten ist ein Geschenk, das man nicht aufgeben soll.",
@@ -332,8 +338,8 @@
         "name": "Not vor Gott bringen",
         "bible_vers": "2. Chronik 6,29-30",
         "bible_text": "was man alsdann erbittet und erfleht, es geschehe von einem einzelnen Menschen oder von deinem ganzen Volke Israel, wenn ein jeder sich in seinem Gewissen getroffen und von Reue ergriffen fühlt und er seine Hände nach diesem Hause hin ausstreckt: so wollest du es vom Himmel her hören an der Stätte, wo du thronst, und wollest Verzeihung gewähren und einem jeden ganz nach Verdienst vergelten, wie du sein Herz kennst – denn du allein kennst das Herz der Menschenkinder –,",
-        "V1": "0",
-        "V2": "1",
+        "V1": "1",
+        "V2": "0",
         "S1": "1",
         "S2": "x",
         "HG1": "0",
@@ -368,7 +374,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wenn wir umkehren und beten, vergibt Gott und macht neu.",
@@ -386,8 +398,8 @@
         "name": "Demütiges Gebet",
         "bible_vers": "2. Chronik 33,12",
         "bible_text": "Als er sich nun in Not befand, flehte er zum HERRN, seinem Gott, um Gnade und demütigte sich tief vor dem Gott seiner Väter;",
-        "V1": "x",
-        "V2": "2",
+        "V1": "2",
+        "V2": "x",
         "S1": "0",
         "S2": "0",
         "HG1": "x",
@@ -395,7 +407,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott hört auch den, der viel falsch gemacht hat und um Hilfe bittet.",
@@ -503,7 +521,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Bibel lesen und beten gehören zusammen.",
@@ -523,14 +547,20 @@
         "bible_text": "und rufe mich an am Tage der Not, so will ich dich retten, und du sollst mich preisen!«",
         "V1": "0",
         "V2": "x",
-        "S1": "1",
-        "S2": "0",
+        "S1": "0",
+        "S2": "1",
         "HG1": "x",
         "HG2": "2",
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott sagt: Ruf mich an, wenn du in Not bist — ich helfe dir.",
@@ -665,7 +695,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott gebührt Ehre — wir kommen gern zu ihm.",
@@ -719,7 +755,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gebet macht Mut und gibt Kraft.",
@@ -818,8 +860,8 @@
         "name": "Gebet und vergeben",
         "bible_vers": "Markus 11,25",
         "bible_text": "Und wenn ihr dasteht und beten wollt, so vergebt (zunächst), wenn ihr etwas gegen jemand habt, damit auch euer himmlischer Vater euch eure Übertretungen vergebe.",
-        "V1": "0",
-        "V2": "1",
+        "V1": "1",
+        "V2": "0",
         "S1": "1",
         "S2": "x",
         "HG1": "0",
@@ -849,8 +891,8 @@
         "V2": "1",
         "S1": "0",
         "S2": "x",
-        "HG1": "x",
-        "HG2": "1",
+        "HG1": "1",
+        "HG2": "x",
         "kategorie": "gebet",
         "seltenheit": "haeufig",
         "sofort": false,
@@ -881,7 +923,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Bete immer weiter und gib nicht auf.",
@@ -980,16 +1028,22 @@
         "name": "Jesus betet für Dich",
         "bible_vers": "Johannes 17,9",
         "bible_text": "Ich bitte für sie; nicht für die Welt bitte ich, sondern für die, welche du mir gegeben hast; denn sie sind dein Eigentum,",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
         "S2": "2",
-        "HG1": "x",
-        "HG2": "1",
+        "HG1": "0",
+        "HG2": "x",
         "kategorie": "gebet",
         "seltenheit": "episch",
-        "sofort": false,
-        "effekt": null,
+        "sofort": true,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jesus selbst betet für die, die zu ihm gehören.",
@@ -1007,8 +1061,8 @@
         "name": "Jesus betet für Einheit",
         "bible_vers": "Johannes 17,21",
         "bible_text": "daß sie alle eins seien; wie du, Vater, in mir bist und ich in dir bin, so laß auch sie in uns eins sein, damit die Welt glaube, daß du mich gesandt hast.",
-        "V1": "1",
-        "V2": "0",
+        "V1": "0",
+        "V2": "1",
         "S1": "0",
         "S2": "x",
         "HG1": "x",
@@ -1043,7 +1097,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Die ersten Christen beteten gemeinsam und gaben nicht auf.",
@@ -1070,7 +1130,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Bei wichtigen Entscheidungen fragen wir Gott um Rat.",
@@ -1097,7 +1163,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wer eine Aufgabe bekommt, wird unter Gebet gesegnet.",
@@ -1115,8 +1187,8 @@
         "name": "Gebet um Heiligen Geist",
         "bible_vers": "Apostelgeschichte 8,15",
         "bible_text": "Diese beteten nach ihrer Ankunft für sie, daß sie den heiligen Geist empfangen möchten;",
-        "V1": "2",
-        "V2": "0",
+        "V1": "0",
+        "V2": "2",
         "S1": "0",
         "S2": "x",
         "HG1": "x",
@@ -1124,7 +1196,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wir dürfen Gott um seinen Heiligen Geist bitten.",
@@ -1142,16 +1220,18 @@
         "name": "Petrus betet für Tabita",
         "bible_vers": "Apostelgeschichte 9,40",
         "bible_text": "Petrus ließ nun alle aus dem Zimmer hinausgehen, kniete nieder und betete; dann wandte er sich der Toten zu und sagte: »Tabitha, stehe auf!« Da schlug sie die Augen auf, und als sie Petrus erblickte, setzte sie sich aufrecht hin.",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
         "S2": "x",
-        "HG1": "1",
+        "HG1": "0",
         "HG2": "2",
         "kategorie": "gebet",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "vergebung"
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott kann heilen — Petrus betete für Tabita.",
@@ -1178,7 +1258,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Beim Beten kann Gott uns etwas zeigen.",
@@ -1205,7 +1291,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wer für Gott losgeht, wird mit Gebet begleitet.",
@@ -1232,7 +1324,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Auch im Gefängnis lobten Paulus und Silas Gott — und andere hörten zu.",
@@ -1279,14 +1377,20 @@
         "bible_text": "Gleicherweise kommt aber auch der Geist unserer Schwachheit zu Hilfe; denn wir wissen nicht, was wir so, wie es gerade not tut, beten sollen. Da tritt dann aber der Geist selbst mit unaussprechlichen Seufzern für uns ein;",
         "V1": "2",
         "V2": "x",
-        "S1": "1",
-        "S2": "x",
-        "HG1": "2",
-        "HG2": "1",
+        "S1": "0",
+        "S2": "2",
+        "HG1": "0",
+        "HG2": "x",
         "kategorie": "gebet",
         "seltenheit": "episch",
-        "sofort": false,
-        "effekt": null,
+        "sofort": true,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wenn mir die Worte fehlen, betet der Heilige Geist für mich.",
@@ -1335,12 +1439,17 @@
         "V2": "x",
         "S1": "2",
         "S2": "x",
-        "HG1": "2",
-        "HG2": "2",
+        "HG1": "1",
+        "HG2": "0",
         "kategorie": "gebet",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 2
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jesus hat uns gelehrt, wie wir beten können: Unser Vater im Himmel.",
@@ -1360,14 +1469,20 @@
         "bible_text": "denn wenn ich in Zungenrede bete, so betet dabei wohl mein Geist, aber mein Verstand bleibt unbeteiligt.",
         "V1": "2",
         "V2": "0",
-        "S1": "x",
-        "S2": "0",
+        "S1": "0",
+        "S2": "x",
         "HG1": "1",
         "HG2": "x",
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Manchmal betet mein Geist, auch wenn mein Verstand nicht alles versteht.",
@@ -1421,7 +1536,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wer beschenkt wurde, betet dankbar für andere.",
@@ -1441,14 +1562,20 @@
         "bible_text": "Wir freuen uns ja, wenn wir schwach sind, ihr aber stark seid; und dahin geht auch unser Gebet, nämlich daß ihr euch völlig zurechtbringen laßt.",
         "V1": "2",
         "V2": "1",
-        "S1": "x",
-        "S2": "0",
+        "S1": "0",
+        "S2": "x",
         "HG1": "0",
         "HG2": "x",
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wir beten, dass andere im Glauben wachsen.",
@@ -1475,7 +1602,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gottes Geist in uns sagt: Gott ist mein Vater.",
@@ -1502,7 +1635,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Ich bete, dass andere Gottes große Liebe verstehen.",
@@ -1556,7 +1695,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Beten ist das Erste und Wichtigste in der Gemeinde.",
@@ -1576,14 +1721,20 @@
         "bible_text": "für Könige und alle obrigkeitlichen Personen, damit wir ein stilles und ruhiges Leben in aller Gottseligkeit und Ehrbarkeit führen können.",
         "V1": "0",
         "V2": "x",
-        "S1": "x",
-        "S2": "0",
+        "S1": "0",
+        "S2": "x",
         "HG1": "2",
         "HG2": "1",
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wir beten auch für die, die ein Land regieren.",
@@ -1603,8 +1754,8 @@
         "bible_text": "Eine wirkliche Witwe aber, die ganz allein steht, hat ihre Hoffnung auf Gott gesetzt und verharrt in ihren Bitten und Gebeten bei Tag und Nacht;",
         "V1": "1",
         "V2": "0",
-        "S1": "x",
-        "S2": "0",
+        "S1": "0",
+        "S2": "x",
         "HG1": "1",
         "HG2": "x",
         "kategorie": "gebet",
@@ -1664,7 +1815,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wenn es schwer ist, bete; wenn es gut ist, singe.",
@@ -1684,8 +1841,8 @@
         "bible_text": "Ist jemand unter euch krank, so lasse er die Ältesten der Gemeinde zu sich kommen; diese sollen dann über ihm beten, nachdem sie ihn im Namen des Herrn mit Öl gesalbt haben;",
         "V1": "1",
         "V2": "x",
-        "S1": "x",
-        "S2": "0",
+        "S1": "0",
+        "S2": "x",
         "HG1": "1",
         "HG2": "0",
         "kategorie": "gebet",
@@ -1718,7 +1875,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Das Gebet eines Menschen, der Gott vertraut, bewirkt viel.",
@@ -1745,7 +1908,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Der Heilige Geist hilft uns beim Beten.",
@@ -1772,7 +1941,13 @@
         "kategorie": "gebet",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Nur Gott allein beten wir an.",
@@ -1900,16 +2075,21 @@
         "name": "Glaube wie ein Senfkorn",
         "bible_vers": "Matthäus 17,20",
         "bible_text": "Er antwortete ihnen: »Wegen eures Kleinglaubens! Denn wahrlich ich sage euch: Wenn ihr Glauben wie ein Senfkorn habt und diesem Berge gebietet: ›Rücke von hier weg dorthin!‹, so wird er hinwegrücken, und nichts wird euch unmöglich sein.",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
-        "S1": "1",
+        "S1": "0",
         "S2": "x",
         "HG1": "2",
         "HG2": "2",
         "kategorie": "glauben",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "aufholen",
+          "parameter": {
+            "wert": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Schon ein kleiner Glaube kann Großes bewirken.",
@@ -1927,16 +2107,24 @@
         "name": "Glauben versetzt Berge",
         "bible_vers": "Matthäus 21,21",
         "bible_text": "Da antwortete ihnen Jesus: »Wahrlich ich sage euch: Wenn ihr Glauben habt und keinen Zweifel hegt, so werdet ihr nicht nur das, was hier mit dem Feigenbaume geschehen ist, tun können, sondern auch, wenn ihr zu dem Berge hier sagtet: ›Hebe dich empor und stürze dich ins Meer!‹, so würde es geschehen;",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
-        "S1": "1",
+        "S1": "0",
         "S2": "x",
         "HG1": "2",
         "HG2": "2",
         "kategorie": "glauben",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "umkehrung",
+          "parameter": {
+            "slots": [
+              2,
+              4
+            ]
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Mit Gott ist nichts unmöglich.",
@@ -1990,7 +2178,13 @@
         "kategorie": "glauben",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jesus sagt: Vertraut auf Gott!",
@@ -2044,7 +2238,13 @@
         "kategorie": "glauben",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Ich darf Gott bitten: Mach meinen Glauben stark.",
@@ -2062,8 +2262,8 @@
         "name": "Glauben wie ein Senfkorn",
         "bible_vers": "Lukas 17,6",
         "bible_text": "Da antwortete der Herr: »Wenn ihr Glauben wie ein Senfkorn hättet und ihr diesem Maulbeerbaum gebötet: ›Entwurzle dich und verpflanze dich ins Meer!‹, so würde er euch gehorsam sein.«",
-        "V1": "x",
-        "V2": "0",
+        "V1": "0",
+        "V2": "x",
         "S1": "1",
         "S2": "x",
         "HG1": "1",
@@ -2125,7 +2325,13 @@
         "kategorie": "glauben",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wer auf Jesus schaut und ihm glaubt, bekommt ewiges Leben.",
@@ -2143,8 +2349,8 @@
         "name": "Was Glaube ist",
         "bible_vers": "Hebräer 11,1",
         "bible_text": "Es ist aber der Glaube ein zuversichtliches Vertrauen auf das, was man hofft, ein festes Überzeugtsein von Dingen, die man (mit Augen) nicht sieht.",
-        "V1": "x",
-        "V2": "0",
+        "V1": "0",
+        "V2": "x",
         "S1": "1",
         "S2": "0",
         "HG1": "1",
@@ -2179,7 +2385,13 @@
         "kategorie": "glauben",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Vertraue Gott mehr als deinem eigenen Verstand — er führt dich.",
@@ -2200,13 +2412,19 @@
         "V1": "2",
         "V2": "2",
         "S1": "1",
-        "S2": "1",
-        "HG1": "1",
-        "HG2": "1",
+        "S2": "0",
+        "HG1": "0",
+        "HG2": "0",
         "kategorie": "glauben",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "spieler",
+            "ladungen": 2
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott sorgt für mich wie ein Hirte für seine Schafe, auch im dunklen Tal.",
@@ -2251,8 +2469,8 @@
         "name": "Die Vögel des Himmels",
         "bible_vers": "Matthäus 6,26",
         "bible_text": "Sehet die Vögel des Himmels an: sie säen nicht und ernten nicht und sammeln nichts in Scheuern, und euer himmlischer Vater ernährt sie doch. Seid ihr denn nicht viel mehr wert als sie?",
-        "V1": "x",
-        "V2": "0",
+        "V1": "0",
+        "V2": "x",
         "S1": "2",
         "S2": "1",
         "HG1": "x",
@@ -2260,7 +2478,13 @@
         "kategorie": "glauben",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott versorgt die Vögel — und dich noch viel mehr.",
@@ -2287,7 +2511,13 @@
         "kategorie": "glauben",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Hab keine Angst — Gott ist bei dir, wohin du auch gehst.",
@@ -2332,16 +2562,21 @@
         "name": "David und Goliat",
         "bible_vers": "1. Samuel 17,45",
         "bible_text": "David aber erwiderte ihm: »Du trittst mir mit Schwert und Lanze und Wurfspieß entgegen, ich aber trete dir entgegen mit dem Namen des HERRN der Heerscharen, des Gottes der Schlachtreihen Israels, die du verhöhnt hast.",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
         "S2": "x",
         "HG1": "2",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "glauben",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "aufholen",
+          "parameter": {
+            "wert": 3
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Mit Gott ist auch der Kleine stärker als ein Riese.",
@@ -2361,14 +2596,20 @@
         "bible_text": "Mein Gott hat seinen Engel gesandt und den Löwen den Rachen verschlossen, so daß sie mir nichts zuleide getan haben, weil meine Unschuld ihm bekannt war; und auch dir gegenüber habe ich mir kein Unrecht zuschulden kommen lassen.«",
         "V1": "2",
         "V2": "x",
-        "S1": "1",
-        "S2": "x",
-        "HG1": "2",
-        "HG2": "1",
+        "S1": "2",
+        "S2": "0",
+        "HG1": "0",
+        "HG2": "x",
         "kategorie": "glauben",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Daniel hielt an Gott fest, und Gott beschützte ihn.",
@@ -2386,16 +2627,22 @@
         "name": "Petrus auf dem Wasser",
         "bible_vers": "Matthäus 14,29–31",
         "bible_text": "Er erwiderte: »So komm!« Da stieg Petrus aus dem Boot, ging über das Wasser hin und kam auf Jesus zu; doch als er den Sturmwind wahrnahm, wurde ihm angst, und als er unterzusinken begann, rief er laut: »Herr, hilf mir!« Sogleich streckte Jesus die Hand aus, faßte ihn und sagte zu ihm: »Du Kleingläubiger! Warum hast du gezweifelt?«",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "glauben",
         "seltenheit": "episch",
-        "sofort": false,
-        "effekt": null,
+        "sofort": true,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Schau auf Jesus, nicht auf die Wellen; er hält dich, wenn du zweifelst.",
@@ -2422,7 +2669,13 @@
         "kategorie": "glauben",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Glücklich ist, wer glaubt, auch ohne zu sehen.",
@@ -2440,16 +2693,22 @@
         "name": "Bekennen und glauben",
         "bible_vers": "Römer 10,9",
         "bible_text": "Denn wenn du »mit deinem Munde« Jesus als den Herrn bekennst und »mit deinem Herzen« glaubst, daß Gott ihn von den Toten auferweckt hat, so wirst du gerettet werden.",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "glauben",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 3
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wer Jesus als Herrn bekennt und an seine Auferstehung glaubt, wird gerettet.",
@@ -2468,15 +2727,23 @@
         "bible_vers": "Römer 8,28",
         "bible_text": "Wir wissen aber, daß denen, die Gott lieben, alle Dinge zum Guten mitwirken, nämlich denen, welche nach seinem Vorsatz berufen sind.",
         "V1": "2",
-        "V2": "1",
-        "S1": "1",
+        "V2": "0",
+        "S1": "0",
         "S2": "x",
         "HG1": "2",
         "HG2": "x",
         "kategorie": "glauben",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "umkehrung",
+          "parameter": {
+            "slots": [
+              4,
+              6
+            ]
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott kann auch aus Schwerem Gutes machen für die, die ihn lieben.",
@@ -2523,8 +2790,8 @@
         "name": "Gott dienen",
         "bible_vers": "Hebräer 12,28",
         "bible_text": "Darum wollen wir, weil wir ein unerschütterliches Reich empfangen sollen, dankbar dafür sein; denn dadurch dienen wir Gott so, wie es ihm wohlgefällig ist, mit frommer Scheu und Furcht;",
-        "V1": "x",
-        "V2": "1",
+        "V1": "1",
+        "V2": "x",
         "S1": "0",
         "S2": "x",
         "HG1": "0",
@@ -2559,7 +2826,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott freut sich, wenn wir uns um Menschen in Not kümmern.",
@@ -2606,14 +2879,20 @@
         "bible_text": "Wer darf hinaufgehn zum Berge des HERRN, wer stehen an seiner heiligen Stätte? Wer schuldlos ist an Händen und reinen Herzens, wer nie den Sinn auf Täuschung richtet, und wer nicht betrügerisch schwört:",
         "V1": "2",
         "V2": "1",
-        "S1": "x",
-        "S2": "0",
+        "S1": "0",
+        "S2": "x",
         "HG1": "x",
         "HG2": "0",
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott wünscht sich ein ehrliches Herz und saubere Hände.",
@@ -2667,7 +2946,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Alles, was lebt, soll Gott loben.",
@@ -2685,16 +2970,21 @@
         "name": "Die erste Gemeinde",
         "bible_vers": "Apostelgeschichte 2,42",
         "bible_text": "Sie hielten aber beharrlich fest an der Lehre der Apostel und an der (brüderlichen) Gemeinschaft, am Brechen des Brotes und an den (gemeinsamen) Gebeten.",
-        "V1": "x",
-        "V2": "1",
+        "V1": "0",
+        "V2": "x",
         "S1": "2",
-        "S2": "1",
+        "S2": "0",
         "HG1": "x",
         "HG2": "2",
         "kategorie": "gottesdienst",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Die ersten Christen hörten Gottes Wort, teilten, aßen zusammen und beteten.",
@@ -2712,8 +3002,8 @@
         "name": "Einander ermutigen",
         "bible_vers": "Hebräer 10,24–25",
         "bible_text": "Und laßt uns auch aufeinander achtgeben, um uns gegenseitig zur Liebe und zu guten Werken anzuregen, indem wir unsere Zusammenkünfte nicht versäumen, wie das bei etlichen Gewohnheit ist, sondern uns gegenseitig ermuntern, und zwar um so mehr, als ihr den Tag (der Wiederkunft Jesu) schon nahen seht.",
-        "V1": "x",
-        "V2": "0",
+        "V1": "0",
+        "V2": "x",
         "S1": "1",
         "S2": "x",
         "HG1": "2",
@@ -2721,7 +3011,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Trefft euch weiter und macht einander Mut.",
@@ -2739,16 +3035,21 @@
         "name": "Mitten unter ihnen",
         "bible_vers": "Matthäus 18,20",
         "bible_text": "denn wo zwei oder drei auf meinen Namen hin versammelt sind, da bin ich mitten unter ihnen.«",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "gottesdienst",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wo Menschen in Jesu Namen zusammenkommen, ist er mitten unter ihnen.",
@@ -2794,15 +3095,21 @@
         "bible_vers": "Matthäus 3,16–17",
         "bible_text": "Als Jesus aber getauft und soeben aus dem Wasser gestiegen war, siehe, da taten sich ihm die Himmel auf, und er (Johannes oder Jesus) sah den Geist Gottes wie eine Taube herabschweben und auf ihn kommen. Und siehe, eine Stimme erscholl aus den Himmeln: »Dieser ist mein geliebter Sohn, an dem ich Wohlgefallen gefunden habe!«",
         "V1": "x",
-        "V2": "1",
+        "V2": "0",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "gottesdienst",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 4
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Bei Jesu Taufe sagt Gott: Das ist mein geliebter Sohn.",
@@ -2910,7 +3217,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Ein Tag in der Woche gehört Gott und der Ruhe.",
@@ -2937,7 +3250,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wir beten Gott an, weil er uns gemacht hat.",
@@ -2991,7 +3310,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Dein ganzes Leben kann ein Dienst für Gott sein.",
@@ -3009,8 +3334,8 @@
         "name": "Gott ist an diesem Ort",
         "bible_vers": "1. Mose 28,16–17",
         "bible_text": "Da erwachte Jakob aus seinem Schlaf und sagte: »Wahrlich, der HERR ist an dieser Stätte gegenwärtig, ohne daß ich es wußte!« Da fürchtete er sich und rief aus: »Wie schaurig ist diese Stätte! Ja, hier ist das Haus Gottes und hier die Pforte des Himmels!«",
-        "V1": "x",
-        "V2": "2",
+        "V1": "2",
+        "V2": "x",
         "S1": "0",
         "S2": "0",
         "HG1": "x",
@@ -3018,7 +3343,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott ist da — auch wo wir es nicht erwarten.",
@@ -3092,8 +3423,8 @@
         "bible_text": "Es kommt aber die Stunde, ja, sie ist jetzt schon da, in der die wahren Anbeter den Vater im Geist und in Wahrheit anbeten werden; denn auch der Vater will solche als seine Anbeter haben. Gott ist Geist, und die ihn anbeten, müssen ihn im Geist und in Wahrheit anbeten.«",
         "V1": "1",
         "V2": "0",
-        "S1": "x",
-        "S2": "0",
+        "S1": "0",
+        "S2": "x",
         "HG1": "1",
         "HG2": "x",
         "kategorie": "gottesdienst",
@@ -3153,7 +3484,13 @@
         "kategorie": "gottesdienst",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wie schön ist es, wenn Geschwister friedlich zusammenleben.",
@@ -3176,13 +3513,15 @@
         "V1": "2",
         "V2": "x",
         "S1": "2",
-        "S2": "1",
+        "S2": "0",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "gebietserweiterung"
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott hat Himmel und Erde gemacht — alles beginnt bei ihm.",
@@ -3202,14 +3541,19 @@
         "bible_text": "Da schuf Gott den Menschen nach seinem Bilde: nach dem Bilde Gottes schuf er ihn; als Mann und Weib schuf er sie.",
         "V1": "2",
         "V2": "x",
-        "S1": "1",
-        "S2": "x",
-        "HG1": "2",
-        "HG2": "1",
+        "S1": "2",
+        "S2": "0",
+        "HG1": "0",
+        "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jeder Mensch ist nach Gottes Bild geschaffen und unendlich wertvoll.",
@@ -3229,14 +3573,19 @@
         "bible_text": "Höre, Israel: Der HERR ist unser Gott, der HERR allein! So liebe denn den HERRN, deinen Gott, mit deinem ganzen Herzen, mit deiner ganzen Seele und mit all deiner Kraft!",
         "V1": "2",
         "V2": "2",
-        "S1": "1",
+        "S1": "0",
         "S2": "x",
-        "HG1": "1",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Es gibt nur einen Gott — ihn sollen wir von ganzem Herzen lieben.",
@@ -3256,14 +3605,19 @@
         "bible_text": "Darum gehet hin und macht alle Völker zu (meinen) Jüngern: tauft sie auf den Namen des Vaters, des Sohnes und des heiligen Geistes",
         "V1": "2",
         "V2": "2",
-        "S1": "2",
+        "S1": "1",
         "S2": "x",
-        "HG1": "2",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 3
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott ist einer und begegnet uns als Vater, Sohn und Heiliger Geist.",
@@ -3284,13 +3638,18 @@
         "V1": "2",
         "V2": "x",
         "S1": "2",
-        "S2": "2",
-        "HG1": "2",
+        "S2": "1",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 2
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Liebe ist Gottes innerstes Wesen — wer liebt, bleibt bei Gott.",
@@ -3317,7 +3676,13 @@
         "kategorie": "lehre",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gottes Güte ist jeden Morgen neu — er gibt uns nie auf.",
@@ -3337,14 +3702,20 @@
         "bible_text": "Denn ich bin dessen gewiß, daß weder Tod noch Leben, weder Engel noch Gewalten, weder Gegenwärtiges noch Zukünftiges noch irgendwelche Mächte, weder Höhe noch Tiefe noch sonst irgendetwas anderes Geschaffenes imstande sein wird, uns von der Liebe Gottes zu scheiden, die da ist in Christus Jesus, unserm Herrn.",
         "V1": "2",
         "V2": "2",
-        "S1": "1",
+        "S1": "0",
         "S2": "x",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "lehre",
         "seltenheit": "episch",
-        "sofort": false,
-        "effekt": null,
+        "sofort": true,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Nichts auf der Welt kann uns von Gottes Liebe trennen.",
@@ -3364,14 +3735,20 @@
         "bible_text": "Er antwortete ihm: »Du sollst den Herrn, deinen Gott, lieben mit deinem ganzen Herzen, mit deiner ganzen Seele und mit deinem ganzen Denken. Dies ist das Hauptgebot, das obenan steht. Ein zweites aber steht ihm gleich: ›Du sollst deinen Nächsten lieben wie dich selbst!‹",
         "V1": "2",
         "V2": "2",
-        "S1": "x",
-        "S2": "2",
-        "HG1": "2",
+        "S1": "1",
+        "S2": "x",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott lieben und den Nächsten wie dich selbst — das ist das Wichtigste.",
@@ -3425,7 +3802,13 @@
         "kategorie": "lehre",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gottes Wort zeigt den Weg wie eine Lampe im Dunkeln.",
@@ -3471,15 +3854,20 @@
         "bible_vers": "Römer 3,23–24",
         "bible_text": "alle haben ja gesündigt und ermangeln des Ruhmes, den Gott verleiht; so werden sie umsonst durch seine Gnade gerechtfertigt vermöge der Erlösung, die in Christus Jesus (erfolgt) ist.",
         "V1": "x",
-        "V2": "1",
+        "V2": "0",
         "S1": "2",
         "S2": "x",
         "HG1": "2",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "aufholen",
+          "parameter": {
+            "wert": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Alle Menschen tun Unrecht — und Gott schenkt ihnen durch Jesus Gerechtigkeit.",
@@ -3497,16 +3885,18 @@
         "name": "So sehr geliebt",
         "bible_vers": "Johannes 3,16",
         "bible_text": "Denn so sehr hat Gott die Welt geliebt, daß er seinen eingeborenen Sohn hingegeben hat, damit alle, die an ihn glauben, nicht verloren gehen, sondern ewiges Leben haben.",
-        "V1": "x",
-        "V2": "2",
+        "V1": "2",
+        "V2": "x",
         "S1": "2",
-        "S2": "2",
-        "HG1": "2",
+        "S2": "1",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "befreiung"
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott liebt die Welt so sehr, dass er seinen Sohn gab; wer glaubt, hat ewiges Leben.",
@@ -3524,16 +3914,22 @@
         "name": "Der Retter ist geboren",
         "bible_vers": "Lukas 2,11",
         "bible_text": "denn euch ist heute ein Retter geboren, welcher ist Christus, der Herr, in der Stadt Davids.",
-        "V1": "1",
+        "V1": "0",
         "V2": "2",
-        "S1": "x",
-        "S2": "2",
-        "HG1": "1",
+        "S1": "2",
+        "S2": "x",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 4
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott wurde Mensch: Jesus, der Retter, ist geboren.",
@@ -3551,16 +3947,18 @@
         "name": "Für uns verwundet",
         "bible_vers": "Jesaja 53,5",
         "bible_text": "Und doch war er verwundet um unserer Übertretungen willen und zerschlagen infolge unserer Verschuldungen: die Strafe war auf ihn gelegt zu unserm Frieden, und durch seine Striemen ist uns Heilung zuteil geworden.",
-        "V1": "1",
-        "V2": "x",
+        "V1": "x",
+        "V2": "0",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "vergebung"
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jesus trug unsere Schuld, damit wir Frieden mit Gott haben.",
@@ -3582,12 +3980,18 @@
         "V2": "x",
         "S1": "x",
         "S2": "2",
-        "HG1": "2",
-        "HG2": "2",
+        "HG1": "1",
+        "HG2": "0",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 8
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jesus starb für unsere Sünden, wurde begraben und ist auferstanden.",
@@ -3608,13 +4012,18 @@
         "V1": "2",
         "V2": "x",
         "S1": "2",
-        "S2": "2",
+        "S2": "1",
         "HG1": "x",
-        "HG2": "2",
+        "HG2": "0",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "aufholen",
+          "parameter": {
+            "wert": 4
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gerettet werden ist ein Geschenk Gottes — man kann es sich nicht verdienen.",
@@ -3633,15 +4042,21 @@
         "bible_vers": "1. Johannes 1,9",
         "bible_text": "wenn wir (aber) unsere Sünden bekennen, so ist er treu und gerecht, daß er uns die Sünden vergibt und uns von aller Ungerechtigkeit reinigt.",
         "V1": "x",
-        "V2": "1",
+        "V2": "2",
         "S1": "x",
         "S2": "2",
         "HG1": "0",
         "HG2": "0",
         "kategorie": "lehre",
-        "seltenheit": "selten",
-        "sofort": false,
-        "effekt": null,
+        "seltenheit": "episch",
+        "sofort": true,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wenn wir unsere Schuld bekennen, vergibt Gott uns.",
@@ -3660,15 +4075,21 @@
         "bible_vers": "Johannes 14,6",
         "bible_text": "Jesus antwortete ihm: »Ich bin der Weg und die Wahrheit und das Leben; niemand kommt zum Vater außer durch mich.",
         "V1": "x",
-        "V2": "1",
+        "V2": "0",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jesus ist der Weg, die Wahrheit und das Leben.",
@@ -3689,13 +4110,19 @@
         "V1": "x",
         "V2": "2",
         "S1": "2",
-        "S2": "2",
-        "HG1": "2",
+        "S2": "1",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 6
+          }
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Jesus ist die Auferstehung; wer an ihn glaubt, wird leben.",
@@ -3715,8 +4142,8 @@
         "bible_text": "die sagten: »Ihr Männer aus Galiläa, was steht ihr da und blickt zum Himmel empor? Dieser Jesus, der aus eurer Mitte in den Himmel emporgehoben worden ist, wird in derselben Weise kommen, wie ihr ihn in den Himmel habt auffahren sehen!«",
         "V1": "x",
         "V2": "0",
-        "S1": "1",
-        "S2": "x",
+        "S1": "x",
+        "S2": "1",
         "HG1": "1",
         "HG2": "0",
         "kategorie": "lehre",
@@ -3741,15 +4168,21 @@
         "bible_vers": "Johannes 14,26",
         "bible_text": "Der Helfer aber, der heilige Geist, den der Vater in meinem Namen senden wird, der wird euch über alles (Weitere) belehren und euch an alles erinnern, was ich euch gesagt habe. –",
         "V1": "2",
-        "V2": "1",
+        "V2": "0",
         "S1": "x",
-        "S2": "1",
+        "S2": "0",
         "HG1": "2",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "episch",
-        "sofort": false,
-        "effekt": null,
+        "sofort": true,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Der Heilige Geist hilft uns, Jesus zu verstehen, und erinnert uns an sein Wort.",
@@ -3767,16 +4200,21 @@
         "name": "Frucht des Geistes",
         "bible_vers": "Galater 5,22–23",
         "bible_text": "Die Frucht des Geistes dagegen besteht in Liebe, Freude, Friede, Geduld, Freundlichkeit, Gütigkeit, Treue, Sanftmut, Beständigkeit; gegen derartige (Geistesfrüchte) kann das Gesetz keine Anklage erheben.",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
-        "S2": "1",
-        "HG1": "x",
-        "HG2": "2",
+        "S2": "0",
+        "HG1": "2",
+        "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "segen",
+          "parameter": {
+            "wert": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Der Geist lässt in uns Liebe, Freude, Frieden, Geduld und Freundlichkeit wachsen.",
@@ -3824,13 +4262,15 @@
         "V1": "x",
         "V2": "2",
         "S1": "2",
-        "S2": "2",
-        "HG1": "2",
+        "S2": "1",
+        "HG1": "0",
         "HG2": "x",
         "kategorie": "lehre",
         "seltenheit": "einzigartig",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "vergebung"
+        },
         "anzahlImDeckMax": 1,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Bei Gott wird es kein Leid, keine Tränen und keinen Tod mehr geben.",
@@ -3850,16 +4290,22 @@
         "name": "Die Goldene Regel",
         "bible_vers": "Matthäus 7,12",
         "bible_text": "»Alles nun, was ihr von den Menschen erwartet, das erweist auch ihr ihnen ebenso; denn darin besteht (die Erfüllung) des Gesetzes und der Propheten. –",
-        "V1": "1",
+        "V1": "0",
         "V2": "x",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "tun",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 3
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Behandle andere so, wie du behandelt werden möchtest.",
@@ -3878,15 +4324,21 @@
         "bible_vers": "Lukas 10,36–37",
         "bible_text": "Wer von diesen dreien hat sich nun nach deiner Ansicht dem unter die Räuber Gefallenen als Nächster erwiesen?« Jener antwortete: »Der, welcher die Barmherzigkeit an ihm geübt hat.« Da sagte Jesus zu ihm: »So gehe hin und handle du ebenso!«",
         "V1": "x",
-        "V2": "1",
+        "V2": "0",
         "S1": "2",
         "S2": "2",
         "HG1": "x",
-        "HG2": "1",
+        "HG2": "0",
         "kategorie": "tun",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Mein Nächster ist jeder, der Hilfe braucht — auch ein Fremder.",
@@ -3931,16 +4383,18 @@
         "name": "Siebzigmal siebenmal",
         "bible_vers": "Matthäus 18,21–22",
         "bible_text": "Hierauf trat Petrus an ihn heran und fragte ihn: »Herr, wie oft muß ich meinem Bruder vergeben, wenn er sich gegen mich vergeht? Bis zu siebenmal?« Da antwortete ihm Jesus: »Ich sage dir: Nicht bis zu siebenmal, sondern bis siebenzigmal siebenmal.",
-        "V1": "1",
+        "V1": "2",
         "V2": "0",
-        "S1": "1",
+        "S1": "2",
         "S2": "x",
         "HG1": "0",
         "HG2": "x",
         "kategorie": "tun",
-        "seltenheit": "haeufig",
+        "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "vergebung"
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Vergeben hört nicht auf zu zählen.",
@@ -3960,14 +4414,20 @@
         "bible_text": "Ich dagegen sage euch: Liebet eure Feinde und betet für eure Verfolger,",
         "V1": "x",
         "V2": "0",
-        "S1": "1",
+        "S1": "2",
         "S2": "x",
-        "HG1": "1",
+        "HG1": "2",
         "HG2": "0",
         "kategorie": "tun",
-        "seltenheit": "haeufig",
-        "sofort": false,
-        "effekt": null,
+        "seltenheit": "episch",
+        "sofort": true,
+        "effekt": {
+          "typ": "schutz",
+          "parameter": {
+            "reichweite": "feld",
+            "ladungen": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Liebe auch die, die dich nicht mögen, und bete für sie.",
@@ -3994,7 +4454,13 @@
         "kategorie": "tun",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wer Streit schlichtet und Frieden bringt, ist ein Kind Gottes.",
@@ -4129,7 +4595,13 @@
         "kategorie": "tun",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wer Jesu Worte tut, baut sein Leben auf festen Grund.",
@@ -4176,8 +4648,8 @@
         "bible_text": "Darum leget die Lüge ab und »redet die Wahrheit, ein jeder mit seinem Nächsten«; wir sind ja untereinander Glieder (desselben Leibes). –",
         "V1": "0",
         "V2": "x",
-        "S1": "0",
-        "S2": "1",
+        "S1": "1",
+        "S2": "0",
         "HG1": "x",
         "HG2": "1",
         "kategorie": "tun",
@@ -4237,7 +4709,13 @@
         "kategorie": "tun",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Echter Glaube zeigt sich darin, dass man praktisch hilft.",
@@ -4311,8 +4789,8 @@
         "bible_text": "Vergeßt die Gastfreundschaft nicht; denn durch diese haben einige, ohne es zu wissen, Engel beherbergt.",
         "V1": "x",
         "V2": "1",
-        "S1": "0",
-        "S2": "x",
+        "S1": "x",
+        "S2": "0",
         "HG1": "0",
         "HG2": "1",
         "kategorie": "tun",
@@ -4364,15 +4842,23 @@
         "bible_vers": "Römer 12,21",
         "bible_text": "Laß dich nicht vom Bösen überwinden, sondern überwinde das Böse durch das Gute!",
         "V1": "2",
-        "V2": "1",
+        "V2": "0",
         "S1": "x",
-        "S2": "1",
+        "S2": "0",
         "HG1": "2",
         "HG2": "x",
         "kategorie": "tun",
         "seltenheit": "episch",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "umkehrung",
+          "parameter": {
+            "slots": [
+              3,
+              6
+            ]
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Antworte auf Böses nicht mit Bösem, sondern mit Gutem.",
@@ -4399,7 +4885,13 @@
         "kategorie": "tun",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "heiligkeit",
+            "menge": 2
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Gott hat uns die Erde anvertraut, damit wir sie pflegen.",
@@ -4426,7 +4918,13 @@
         "kategorie": "tun",
         "seltenheit": "selten",
         "sofort": false,
-        "effekt": null,
+        "effekt": {
+          "typ": "zuwendung",
+          "parameter": {
+            "art": "karten",
+            "menge": 1
+          }
+        },
         "anzahlImDeckMax": 3,
         "picture_link": "https://github.com/Paradoxianer/BibelTradingCardGame/raw/master/ArtWork/Placeholder.png",
         "lernsatz": "Wenn du helfen kannst, dann tu es.",
@@ -4500,8 +4998,8 @@
         "bible_text": "sagt in jeder Lage Dank, denn so will es Gott von euch in Christus Jesus.",
         "V1": "0",
         "V2": "x",
-        "S1": "0",
-        "S2": "1",
+        "S1": "1",
+        "S2": "0",
         "HG1": "x",
         "HG2": "1",
         "kategorie": "tun",

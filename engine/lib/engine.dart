@@ -100,6 +100,7 @@ class GameEngine {
       karte: karte,
       rng: neuerState.rng,
       wahl: cmd.effektWahl,
+      feldIndex: cmd.feldIndex,
     );
     neuerState = neuerState
         .mitSpieler(ergebnis.spieler)

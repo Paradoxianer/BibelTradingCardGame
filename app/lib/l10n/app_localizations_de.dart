@@ -621,4 +621,64 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get phaseAbschliessen => 'Zug abschließen';
+
+  @override
+  String get faehigkeitVergebung =>
+      'Vergebung: Evil auf diesem Feld verschwindet.';
+
+  @override
+  String faehigkeitSegen(int wert) {
+    return 'Segen: +$wert bei jeder deiner Wertungen, solange die Karte oben liegt.';
+  }
+
+  @override
+  String faehigkeitAufholen(int wert) {
+    return 'Aufholen: +$wert je Wertung, solange du zurückliegst.';
+  }
+
+  @override
+  String get faehigkeitBefreiung =>
+      'Befreiung: +2 je Wertung, und „Alle sind Sünder\" zählt +1 statt −1.';
+
+  @override
+  String get faehigkeitUmkehrung =>
+      'Böses wird gut: schwarze Werte unter den Löchern zählen +1.';
+
+  @override
+  String faehigkeitSchutzFeld(int anzahl) {
+    return 'Schutz: wehrt $anzahl× Evil auf diesem Feld ab.';
+  }
+
+  @override
+  String faehigkeitSchutzSpieler(int anzahl) {
+    return 'Schutz: wehrt $anzahl× Evil auf allen deinen Feldern ab.';
+  }
+
+  @override
+  String faehigkeitKarten(int anzahl) {
+    return 'Ziehe sofort $anzahl Karte(n).';
+  }
+
+  @override
+  String faehigkeitHeiligkeit(int anzahl) {
+    return 'Sofort +$anzahl Heiligkeit.';
+  }
+
+  @override
+  String get faehigkeitGebiet => 'Neues Land: du bekommst ein 4. Feld.';
+
+  @override
+  String faehigkeitAura(int wert) {
+    return 'Für alle: $wert je Wertung, solange die Karte oben liegt.';
+  }
+
+  @override
+  String get faehigkeitSonst => 'Besondere Fähigkeit.';
+
+  @override
+  String get sofortHinweis =>
+      'Sofort-Reaktion: spielbar, wenn du angegriffen wirst.';
+
+  @override
+  String get lernMomentAbgewehrt => 'Angriff abgewehrt!';
 }

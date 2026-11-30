@@ -1,4 +1,5 @@
 import '../engine.dart';
+import '../rules/effekt_resolver.dart';
 import 'bot.dart';
 
 /// Wählt je Phase die Aktion mit dem besten sofortigen Wertungs-Preview:
@@ -16,7 +17,7 @@ class GreedyBot implements Bot {
     final command = switch (state.phase) {
       ZugPhase.bauen => _besterBauZug(state, spielerId),
       ZugPhase.evilSpielen => _besterEvilZug(state, spielerId),
-      ZugPhase.reaktion => const Passen(),
+      ZugPhase.reaktion => _reaktion(state, spielerId),
     };
     return (command, rng);
   }
@@ -58,8 +59,22 @@ class GreedyBot implements Bot {
       for (var i = 0; i < spieler.spielfelder.length; i++) {
         final neueFelder = List<Spielfeld>.of(spieler.spielfelder);
         neueFelder[i] = neueFelder[i].legeObenauf(karte);
-        final kandidat = spieler.copyWith(spielfelder: neueFelder);
-        final wert = berechneWertung(state.mitSpieler(kandidat), spielerId).punkte;
+        var kandidat = spieler.copyWith(spielfelder: neueFelder);
+        var sofortWert = 0;
+        // Sofort-Effekte ohne Auswahl mitdenken (Vergebung, Zuwendung).
+        if (karte.effekt case Vergebung() || Zuwendung()) {
+          final nachher = resolveSofortEffekt(
+            spieler: kandidat,
+            karte: karte,
+            rng: state.rng,
+            feldIndex: i,
+          ).spieler;
+          sofortWert = nachher.heiligkeit - kandidat.heiligkeit +
+              2 * (nachher.hand.length - kandidat.hand.length);
+          kandidat = nachher.copyWith(heiligkeit: kandidat.heiligkeit);
+        }
+        final wert =
+            berechneWertung(state.mitSpieler(kandidat), spielerId).punkte + sofortWert;
         betrachte(KarteBauen(feldIndex: i, karteId: karte.id, effektWahl: wahl), wert);
       }
     }
@@ -113,5 +128,14 @@ class GreedyBot implements Bot {
       zielFeldIndex: feldIndex,
       karteId: karte.id,
     );
+  }
+
+  /// Wehrt einen Evil-Angriff ab, wenn eine Sofort-Karte mit Schutz in der
+  /// Hand ist (REGELWERK D4) — sonst passen.
+  Command _reaktion(GameState state, String spielerId) {
+    for (final k in state.spielerMitId(spielerId).hand) {
+      if (k.sofort && k.effekt is Schutz) return SofortReagieren(karteId: k.id);
+    }
+    return const Passen();
   }
 }

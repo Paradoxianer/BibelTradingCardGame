@@ -1129,6 +1129,90 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Zug abschließen'**
   String get phaseAbschliessen;
+
+  /// No description provided for @faehigkeitVergebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergebung: Evil auf diesem Feld verschwindet.'**
+  String get faehigkeitVergebung;
+
+  /// No description provided for @faehigkeitSegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Segen: +{wert} bei jeder deiner Wertungen, solange die Karte oben liegt.'**
+  String faehigkeitSegen(int wert);
+
+  /// No description provided for @faehigkeitAufholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufholen: +{wert} je Wertung, solange du zurückliegst.'**
+  String faehigkeitAufholen(int wert);
+
+  /// No description provided for @faehigkeitBefreiung.
+  ///
+  /// In de, this message translates to:
+  /// **'Befreiung: +2 je Wertung, und „Alle sind Sünder\" zählt +1 statt −1.'**
+  String get faehigkeitBefreiung;
+
+  /// No description provided for @faehigkeitUmkehrung.
+  ///
+  /// In de, this message translates to:
+  /// **'Böses wird gut: schwarze Werte unter den Löchern zählen +1.'**
+  String get faehigkeitUmkehrung;
+
+  /// No description provided for @faehigkeitSchutzFeld.
+  ///
+  /// In de, this message translates to:
+  /// **'Schutz: wehrt {anzahl}× Evil auf diesem Feld ab.'**
+  String faehigkeitSchutzFeld(int anzahl);
+
+  /// No description provided for @faehigkeitSchutzSpieler.
+  ///
+  /// In de, this message translates to:
+  /// **'Schutz: wehrt {anzahl}× Evil auf allen deinen Feldern ab.'**
+  String faehigkeitSchutzSpieler(int anzahl);
+
+  /// No description provided for @faehigkeitKarten.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziehe sofort {anzahl} Karte(n).'**
+  String faehigkeitKarten(int anzahl);
+
+  /// No description provided for @faehigkeitHeiligkeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Sofort +{anzahl} Heiligkeit.'**
+  String faehigkeitHeiligkeit(int anzahl);
+
+  /// No description provided for @faehigkeitGebiet.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Land: du bekommst ein 4. Feld.'**
+  String get faehigkeitGebiet;
+
+  /// No description provided for @faehigkeitAura.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle: {wert} je Wertung, solange die Karte oben liegt.'**
+  String faehigkeitAura(int wert);
+
+  /// No description provided for @faehigkeitSonst.
+  ///
+  /// In de, this message translates to:
+  /// **'Besondere Fähigkeit.'**
+  String get faehigkeitSonst;
+
+  /// No description provided for @sofortHinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Sofort-Reaktion: spielbar, wenn du angegriffen wirst.'**
+  String get sofortHinweis;
+
+  /// No description provided for @lernMomentAbgewehrt.
+  ///
+  /// In de, this message translates to:
+  /// **'Angriff abgewehrt!'**
+  String get lernMomentAbgewehrt;
 }
 
 class _AppLocalizationsDelegate

@@ -295,6 +295,7 @@ class _KompakteKarte extends StatelessWidget {
       children: [
         if (rueckseite) const _Rueckseitenmuster() else const _Artwork(),
         _SlotBand(slots: slots, layout: layout, breite: breite),
+        _Kennzeichen(karte: karte, layout: layout, breite: breite, rueckseite: rueckseite),
         if (!rueckseite)
           Positioned(
             bottom: 0,
@@ -360,6 +361,10 @@ class _VolleKarte extends StatelessWidget {
                               ),
                               SizedBox(height: breite / 40),
                             ],
+                            if (karte.effekt != null || karte.sofort) ...[
+                              _FaehigkeitsZeile(karte: karte, breite: breite),
+                              SizedBox(height: breite / 40),
+                            ],
                             Text(
                               karte.vers.text,
                               style: TextStyle(
@@ -378,18 +383,9 @@ class _VolleKarte extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: breite / 40),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            karte.effekt == null
-                                ? ''
-                                : karte.effekt.runtimeType.toString(),
-                            style: klein,
-                          ),
-                        ),
-                        Text(karte.cardId, style: klein),
-                      ],
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(karte.cardId, style: klein),
                     ),
                   ],
                 ),
@@ -398,6 +394,7 @@ class _VolleKarte extends StatelessWidget {
           ],
         ),
         _SlotBand(slots: slots, layout: layout, breite: breite),
+        _Kennzeichen(karte: karte, layout: layout, breite: breite, rueckseite: false),
       ],
     );
   }
@@ -556,4 +553,89 @@ class WertungsMarkierung extends CustomPainter {
       alt.layout.zelle != layout.zelle ||
       alt.wertung.slots.map((s) => s.punkte).join() !=
           wertung.slots.map((s) => s.punkte).join();
+}
+
+/// Kleine Plaketten oben rechts auf dem Bild: Blitz = Fähigkeit,
+/// Schild = Sofort-Reaktion. Auf der Rückseite nur das Schild — man soll
+/// sehen, dass sich jemand wehren *könnte* (REGELWERK D4).
+class _Kennzeichen extends StatelessWidget {
+  final Karte karte;
+  final SlotLayout layout;
+  final double breite;
+  final bool rueckseite;
+
+  const _Kennzeichen({
+    required this.karte,
+    required this.layout,
+    required this.breite,
+    required this.rueckseite,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final zeichen = [
+      if (!rueckseite && karte.effekt != null)
+        (Icons.bolt, const Color(0xFFFFB300), 'kennzeichen-faehigkeit'),
+      if (karte.sofort)
+        (Icons.shield, const Color(0xFF1E88E5), 'kennzeichen-sofort'),
+    ];
+    if (zeichen.isEmpty) return const SizedBox.shrink();
+    final groesse = breite / 6.5;
+    return Positioned(
+      top: layout.oben + layout.zelle + breite / 30,
+      right: breite / 20,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (icon, farbe, schluessel) in zeichen)
+            Container(
+              key: ValueKey(schluessel),
+              margin: EdgeInsets.only(left: groesse / 6),
+              width: groesse,
+              height: groesse,
+              decoration: BoxDecoration(
+                color: farbe,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: groesse / 12),
+                boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 3)],
+              ),
+              child: Icon(icon, size: groesse * 0.7, color: Colors.white),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// In der Vollansicht: was die Karte kann, in Worten.
+class _FaehigkeitsZeile extends StatelessWidget {
+  final Karte karte;
+  final double breite;
+
+  const _FaehigkeitsZeile({required this.karte, required this.breite});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final stil = TextStyle(fontSize: breite / 24, height: 1.2, fontWeight: FontWeight.w600);
+    Widget zeile(IconData icon, Color farbe, String text) => Padding(
+      padding: EdgeInsets.only(top: breite / 80),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: breite / 18, color: farbe),
+          SizedBox(width: breite / 60),
+          Expanded(child: Text(text, style: stil)),
+        ],
+      ),
+    );
+    return Column(
+      key: const ValueKey('karte-faehigkeit'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (karte.effekt case final e?) zeile(Icons.bolt, const Color(0xFFFFA000), faehigkeitText(l, e)),
+        if (karte.sofort) zeile(Icons.shield, const Color(0xFF1E88E5), l.sofortHinweis),
+      ],
+    );
+  }
 }

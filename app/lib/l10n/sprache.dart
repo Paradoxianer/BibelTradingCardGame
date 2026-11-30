@@ -74,3 +74,22 @@ String deckFehlerText(AppLocalizations l, DeckFehler f) => switch (f) {
 
 /// Vorzeichen für Punkte: `+3`, `0`, `-2`.
 String mitVorzeichen(int w) => w > 0 ? '+$w' : '$w';
+
+/// Was die Fähigkeit einer Karte tut (EFFEKTE.md), in Spielersprache.
+String faehigkeitText(AppLocalizations l, Effekt e) => switch (e) {
+  Vergebung() => l.faehigkeitVergebung,
+  Segen(:final wert) => l.faehigkeitSegen(wert),
+  Aufholen(:final wert) => l.faehigkeitAufholen(wert),
+  Befreiung() => l.faehigkeitBefreiung,
+  Umkehrung() => l.faehigkeitUmkehrung,
+  Schutz(:final reichweite, :final ladungen) =>
+    reichweite == SchutzReichweite.feld
+        ? l.faehigkeitSchutzFeld(ladungen)
+        : l.faehigkeitSchutzSpieler(ladungen),
+  Zuwendung(:final art, :final menge) => art == ZuwendungArt.karten
+      ? l.faehigkeitKarten(menge)
+      : l.faehigkeitHeiligkeit(menge),
+  Gebietserweiterung() => l.faehigkeitGebiet,
+  GlobaleAura(:final wert) => l.faehigkeitAura(wert),
+  _ => l.faehigkeitSonst,
+};

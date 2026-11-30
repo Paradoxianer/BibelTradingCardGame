@@ -329,3 +329,107 @@ void zeigeSpickzettel(BuildContext context) {
     ),
   );
 }
+
+/// Welche Karte gerade gewirkt hat — oder `null`: eine gelegte Karte mit
+/// Fähigkeit, eine Sofort-Reaktion oder ein abgewehrter Angriff.
+({Karte karte, bool abgewehrt})? lernMomentAus(GameUiState state) {
+  final karten = {for (final k in state.kartenset.alleKarten) k.id: k};
+  for (final e in state.letzteEvents.reversed) {
+    switch (e) {
+      case SofortGespielt(:final karteId):
+        if (karten[karteId] case final k?) return (karte: k, abgewehrt: false);
+      case EvilAbgewehrt(:final verteidigerId):
+        // Abgewehrt durch die oberste Schutz-Karte eines Feldes.
+        final verteidiger = state.spiel.spielerMitId(verteidigerId);
+        for (final f in verteidiger.spielfelder) {
+          final oben = f.oberste?.karte;
+          if (oben != null && oben.effekt is Schutz) {
+            return (karte: oben, abgewehrt: true);
+          }
+        }
+      case KarteGelegt(:final karteId):
+        final k = karten[karteId];
+        if (k != null && k.effekt != null) return (karte: k, abgewehrt: false);
+      default:
+        break;
+    }
+  }
+  return null;
+}
+
+/// Der Lern-Moment: Name, Wirkung und Lernsatz der Karte, die gerade
+/// gewirkt hat. Gelernt wird im Moment der Wirkung (SPIELDESIGN V1).
+class LernMomentKarte extends StatelessWidget {
+  final Karte karte;
+  final bool abgewehrt;
+  final VoidCallback onSchliessen;
+
+  const LernMomentKarte({
+    super.key,
+    required this.karte,
+    required this.abgewehrt,
+    required this.onSchliessen,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return GestureDetector(
+      onTap: onSchliessen,
+      child: Material(
+        key: const ValueKey('lern-moment'),
+        elevation: 10,
+        borderRadius: BorderRadius.circular(16),
+        color: const Color(0xFF0D2B45),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    abgewehrt ? Icons.shield : Icons.bolt,
+                    color: abgewehrt ? Colors.lightBlueAccent : Colors.amber,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      abgewehrt ? '${l.lernMomentAbgewehrt} ${karte.name}' : karte.name,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    karte.vers.stelle,
+                    style: const TextStyle(color: Colors.white60, fontStyle: FontStyle.italic),
+                  ),
+                ],
+              ),
+              if (karte.effekt case final e?) ...[
+                const SizedBox(height: 4),
+                Text(faehigkeitText(l, e), style: const TextStyle(color: Colors.amberAccent)),
+              ],
+              if (karte.lernsatz case final satz?) ...[
+                const SizedBox(height: 8),
+                Text(
+                  satz,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    height: 1.3,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

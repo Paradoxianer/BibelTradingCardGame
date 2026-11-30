@@ -394,5 +394,68 @@
       "name": {}
     }
   },
-  "phaseAbschliessen": "Zug abschließen"
+  "phaseAbschliessen": "Zug abschließen",
+  "faehigkeitVergebung": "Vergebung: Evil auf diesem Feld verschwindet.",
+  "faehigkeitSegen": "Segen: +{wert} bei jeder deiner Wertungen, solange die Karte oben liegt.",
+  "@faehigkeitSegen": {
+    "placeholders": {
+      "wert": {
+        "type": "int"
+      }
+    }
+  },
+  "faehigkeitAufholen": "Aufholen: +{wert} je Wertung, solange du zurückliegst.",
+  "@faehigkeitAufholen": {
+    "placeholders": {
+      "wert": {
+        "type": "int"
+      }
+    }
+  },
+  "faehigkeitBefreiung": "Befreiung: +2 je Wertung, und „Alle sind Sünder\" zählt +1 statt −1.",
+  "faehigkeitUmkehrung": "Böses wird gut: schwarze Werte unter den Löchern zählen +1.",
+  "faehigkeitSchutzFeld": "Schutz: wehrt {anzahl}× Evil auf diesem Feld ab.",
+  "@faehigkeitSchutzFeld": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "faehigkeitSchutzSpieler": "Schutz: wehrt {anzahl}× Evil auf allen deinen Feldern ab.",
+  "@faehigkeitSchutzSpieler": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "faehigkeitKarten": "Ziehe sofort {anzahl} Karte(n).",
+  "@faehigkeitKarten": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "faehigkeitHeiligkeit": "Sofort +{anzahl} Heiligkeit.",
+  "@faehigkeitHeiligkeit": {
+    "placeholders": {
+      "anzahl": {
+        "type": "int"
+      }
+    }
+  },
+  "faehigkeitGebiet": "Neues Land: du bekommst ein 4. Feld.",
+  "faehigkeitAura": "Für alle: {wert} je Wertung, solange die Karte oben liegt.",
+  "@faehigkeitAura": {
+    "placeholders": {
+      "wert": {
+        "type": "int"
+      }
+    }
+  },
+  "faehigkeitSonst": "Besondere Fähigkeit.",
+  "sofortHinweis": "Sofort-Reaktion: spielbar, wenn du angegriffen wirst.",
+  "lernMomentAbgewehrt": "Angriff abgewehrt!"
 }

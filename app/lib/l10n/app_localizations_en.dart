@@ -617,4 +617,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phaseAbschliessen => 'Finish turn';
+
+  @override
+  String get faehigkeitVergebung =>
+      'Forgiveness: evil on this field disappears.';
+
+  @override
+  String faehigkeitSegen(int wert) {
+    return 'Blessing: +$wert at each of your scorings while this card is on top.';
+  }
+
+  @override
+  String faehigkeitAufholen(int wert) {
+    return 'Catch up: +$wert per scoring while you are behind.';
+  }
+
+  @override
+  String get faehigkeitBefreiung =>
+      'Freedom: +2 per scoring, and “Everyone Has Sinned” counts +1 instead of −1.';
+
+  @override
+  String get faehigkeitUmkehrung =>
+      'Evil turned to good: black values under the holes count +1.';
+
+  @override
+  String faehigkeitSchutzFeld(int anzahl) {
+    return 'Protection: fends off evil on this field $anzahl×.';
+  }
+
+  @override
+  String faehigkeitSchutzSpieler(int anzahl) {
+    return 'Protection: fends off evil on all your fields $anzahl×.';
+  }
+
+  @override
+  String faehigkeitKarten(int anzahl) {
+    return 'Draw $anzahl card(s) at once.';
+  }
+
+  @override
+  String faehigkeitHeiligkeit(int anzahl) {
+    return 'Gain $anzahl holiness at once.';
+  }
+
+  @override
+  String get faehigkeitGebiet => 'New land: you get a 4th field.';
+
+  @override
+  String faehigkeitAura(int wert) {
+    return 'For everyone: $wert per scoring while this card is on top.';
+  }
+
+  @override
+  String get faehigkeitSonst => 'Special ability.';
+
+  @override
+  String get sofortHinweis =>
+      'Instant reaction: playable when you are attacked.';
+
+  @override
+  String get lernMomentAbgewehrt => 'Attack fended off!';
 }

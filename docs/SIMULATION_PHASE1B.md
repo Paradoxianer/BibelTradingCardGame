@@ -342,3 +342,26 @@ Greedy/Greedy (1000 Partien, Seed 7): Startspieler 53,9 %, Partiedauer
 Median 38 Bot-Züge. Personen (Seed 1): V 35,8 / G 34,3 / S 29,9 %.
 **Offen:** Partiedauer weiter zu lang — Teil der Spieldesign-Überprüfung
 (docs/SPIELDESIGN.md).
+
+### Wort-Kraft (SPIELDESIGN V1/V2, 2026-11-30)
+
+88 Karten tragen eine Fähigkeit aus ihrem Vers (EFFEKTE.md), 7 sind
+Sofort-Reaktionen. Werte episch/einzigartig auf Summe 4/5 gesenkt — die
+Stärke kommt aus der Fähigkeit. Greedy-Bot rechnet Sofort-Effekte
+(Vergebung, Zuwendung) mit und wehrt mit Sofort-Schutz ab.
+
+| Stufe | ΔWinrate je Karte |
+|---|---:|
+| häufig | −1,9 % |
+| selten | −0,3 % |
+| episch | +3,6 % |
+| einzigartig | +5,8 % |
+
+Fähigkeiten im Mittel: Vergebung +6,0 %, Umkehrung +5,2 %, Aufholen
++4,8 %, Segen +3,8 %, Schutz +2,0 %, Zuwendung +1,0 %; Johannes 3,16
+(Befreiung) +3,0 %. Gebietserweiterung (−1,0 %) wird vom Greedy-Bot
+unterschätzt.
+
+Sieg 75 / Nachzieher +3, 1000 Partien, Seed 3: Dauer 21–29 Züge,
+Startspieler 48,6–51,3 %, Personen 31–36 %, `gebet` 27–30 %.
+Startdecks neu: Gebet 51,0 %, Glauben & Tun 47,5 %, Gemeinde 49,5 %.

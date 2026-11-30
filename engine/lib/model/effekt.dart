@@ -100,3 +100,45 @@ final class Umordnung extends Effekt {
   @override
   EffektDauer get dauer => EffektDauer.sofort;
 }
+
+/// 2.9 — Vergebung: alle Evil-Karten im Stapel des Feldes, auf das diese
+/// Karte gelegt wird, verschwinden (Mt 18,22; 1 Joh 1,9).
+final class Vergebung extends Effekt {
+  const Vergebung();
+
+  @override
+  EffektDauer get dauer => EffektDauer.sofort;
+}
+
+/// 2.10 — Segen: solange die Karte oben liegt, bekommt ihr Besitzer bei
+/// jeder eigenen Wertung [wert] Heiligkeit dazu.
+final class Segen extends Effekt {
+  final int wert;
+
+  const Segen(this.wert) : assert(wert > 0);
+
+  @override
+  EffektDauer get dauer => EffektDauer.solangeOben;
+}
+
+/// 2.11 — Aufholen: solange die Karte oben liegt und ihr Besitzer weniger
+/// Heiligkeit hat als ein Mitspieler, +[wert] je eigener Wertung
+/// (1 Sam 17,45: der Kleine siegt mit Gott).
+final class Aufholen extends Effekt {
+  final int wert;
+
+  const Aufholen(this.wert) : assert(wert > 0);
+
+  @override
+  EffektDauer get dauer => EffektDauer.solangeOben;
+}
+
+/// 2.12 — Befreiung: solange die Karte oben liegt, +2 je eigener Wertung,
+/// und sichtbare Symbole der Startkarte „Alle sind Sünder" zählen für ihren
+/// Besitzer +1 statt −1 (Joh 3,16).
+final class Befreiung extends Effekt {
+  const Befreiung();
+
+  @override
+  EffektDauer get dauer => EffektDauer.solangeOben;
+}

@@ -219,12 +219,15 @@ Leitplanke „Vielfalt, nicht Stärke"): seltenere Karten sind spürbar
 mächtiger, und die mächtigsten Karten tragen die zentralsten biblischen
 Wahrheiten (z. B. Johannes 3,16, Kreuz und Auferstehung, Vaterunser).
 
-| Stufe | Anteil (BASE) | Wertsumme / Löcher | gemessen ΔWinrate je Karte |
-|---|---:|---|---:|
-| `haeufig` | 81 | 2 / 2 | −1,1 % |
-| `selten` | 50 | 3 / 2 | −0,1 % |
-| `episch` | 26 | 6 / 2 | +1,9 % |
-| `einzigartig` | 10 | 8 / 2 (lochfrei: 8 / 0) | +6,0 % |
+Die Stärke kommt seit 2026-11-30 vor allem aus der **Fähigkeit**, und die
+Fähigkeit kommt aus dem Vers („Wort-Kraft“, SPIELDESIGN V1, EFFEKTE.md):
+
+| Stufe | Anzahl (BASE) | Wertsumme / Löcher | Fähigkeit | gemessen ΔWinrate je Karte |
+|---|---:|---|---|---:|
+| `haeufig` | 79 | 2 / 2 | keine | −1,9 % |
+| `selten` | 49 | 3 / 2 | klein: 1 Karte ziehen oder +2 Heiligkeit | −0,3 % |
+| `episch` | 29 | 4 / 2 | stark (Vergebung, Umkehrung, Segen, Aufholen, Schutz …), 7 davon Sofort-Reaktion | +3,6 % |
+| `einzigartig` | 10 | 5 / 2 | spielverändernd (z. B. Joh 3,16 `befreiung`), max. 1× im Deck | +5,8 % |
 
 Messung: `tools/simulator/bin/kartenstaerke.dart --stichproben 200`
 (KARTENSTAERKE.md). Fair bleibt es über das Deckbau-Limit (max. 3 gleiche,
