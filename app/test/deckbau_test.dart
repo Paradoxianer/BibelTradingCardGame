@@ -68,30 +68,15 @@ Finder _entfernenKnopf() => find.byKey(const ValueKey('deck-entfernen'));
 final _deckZiel = find.byKey(const ValueKey('deck-dragtarget'));
 final _poolZiel = find.byKey(const ValueKey('pool-dragtarget'));
 
-/// KartenWidgets unterhalb von [bereich], ohne die gespiegelten Kopien des
-/// Coverflows.
+/// KartenWidgets unterhalb von [bereich].
 Iterable<Element> _echteKarten(WidgetTester tester, Finder bereich) =>
-    find.descendant(of: bereich, matching: find.byType(KartenWidget)).evaluate().where((e) {
-      var gespiegelt = false;
-      e.visitAncestorElements((a) {
-        if (a.widget.key == const ValueKey('coverflow-spiegelung')) gespiegelt = true;
-        return !gespiegelt;
-      });
-      return !gespiegelt;
-    });
+    find.descendant(of: bereich, matching: find.byType(KartenWidget)).evaluate();
 
-/// Die echte (nicht gespiegelte) Karte [id] im Bereich [bereich].
-Finder _karteIn(Finder bereich, String id) => find.byElementPredicate((e) {
-  if (e.widget is! KartenWidget || (e.widget as KartenWidget).karte?.id != id) return false;
-  var drin = false;
-  var gespiegelt = false;
-  e.visitAncestorElements((a) {
-    if (a.widget.key == const ValueKey('coverflow-spiegelung')) gespiegelt = true;
-    if (bereich.evaluate().contains(a)) drin = true;
-    return true;
-  });
-  return drin && !gespiegelt;
-});
+/// Die Karte [id] im Bereich [bereich].
+Finder _karteIn(Finder bereich, String id) => find.descendant(
+  of: bereich,
+  matching: find.byWidgetPredicate((w) => w is KartenWidget && w.karte?.id == id),
+);
 
 /// Die IDs der Deck-Karten, wie sie von links nach rechts zu sehen sind.
 List<String?> _deckKartenReihenfolge(WidgetTester tester) {
