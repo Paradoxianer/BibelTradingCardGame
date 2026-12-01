@@ -8,8 +8,13 @@ import 'package:flutter/material.dart';
 const double kCoverFlowSeitenverhaeltnis = 1.5;
 
 /// Coverflow wie im klassischen iTunes: die mittlere Karte frontal, die
-/// Nachbarn perspektivisch zur Mitte gedreht und eng hintereinander
-/// gestapelt, darunter eine schwache Spiegelung.
+/// übrigen perspektivisch zur Mitte gedreht und eng hintereinander
+/// gestapelt. Ist genug Platz, stehen die beiden Nachbarn fast frontal neben
+/// der Mitte — man sieht drei Karten auf einmal.
+///
+/// Ohne Spiegelung (kostete je Karte eine zweite Darstellung plus Ebene)
+/// und mit zwischengespeicherten Karten: beim Blättern ändern sich nur die
+/// Transformationen, die Karten selbst werden nicht neu gebaut.
 ///
 /// Bedienung:
 /// - waagerecht wischen (mit Schwung) oder Mausrad: blättern
@@ -24,8 +29,7 @@ const double kCoverFlowSeitenverhaeltnis = 1.5;
 class CoverFlow extends StatefulWidget {
   final int anzahl;
 
-  /// Reine Darstellung der Karte (wird auch für die Spiegelung genutzt,
-  /// darf deshalb keine Gesten tragen).
+  /// Reine Darstellung der Karte (ohne Gesten).
   final Widget Function(BuildContext context, int index) karteBauen;
 
   /// Optional: hüllt die Karte in Gesten (Draggable o. Ä.).
@@ -34,7 +38,6 @@ class CoverFlow extends StatefulWidget {
   final ValueChanged<int>? onMitteGeaendert;
   final ValueChanged<int>? onMitteAngetippt;
   final int? luecke;
-  final bool spiegelung;
 
   const CoverFlow({
     super.key,
@@ -44,7 +47,6 @@ class CoverFlow extends StatefulWidget {
     this.onMitteGeaendert,
     this.onMitteAngetippt,
     this.luecke,
-    this.spiegelung = true,
   });
 
   @override
@@ -64,15 +66,30 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
   double _breite = 0;
   double _kartenBreite = 1;
 
-  double get _seitenStart => _kartenBreite * 0.68;
+  /// Höchstens so viele Karten je Seite werden gezeichnet.
+  static const int _maxJeSeite = 5;
 
-  /// Auf breiten Bildschirmen weiter auffächern (ca. 6 Karten je Seite
-  /// füllen die Breite), auf schmalen eng wie im Original.
-  double get _seitenAbstand =>
-      ((_breite / 2 - _seitenStart - _kartenBreite * 0.5) / 6).clamp(_kartenBreite * 0.2, _kartenBreite * 0.42);
+  /// Passen drei Karten nebeneinander (plus Stapel am Rand)?
+  bool get _dreiNebeneinander => _breite >= _kartenBreite * 3.6;
+
+  double get _seitenStart => _dreiNebeneinander ? _kartenBreite * 1.02 : _kartenBreite * 0.68;
+
+  /// Drehung der direkten Nachbarn: fast frontal, wenn drei nebeneinander
+  /// passen, sonst stark gedreht wie im Original.
+  double get _nachbarDrehung => _dreiNebeneinander ? 0.25 : 1.05;
+
+  /// Restliche Breite je Seite gleichmäßig auf den Stapel verteilen.
+  double get _seitenAbstand => ((_breite / 2 - _seitenStart - _kartenBreite * 0.5) / (_maxJeSeite - 1)).clamp(
+    _kartenBreite * 0.2,
+    _kartenBreite * 0.6,
+  );
   double get _pixelProSchritt => _kartenBreite * 0.45;
 
   int get mitte => _mitte;
+
+  /// Ziel der laufenden Blätter-Animation — damit schnelle Mausrad-Ticks
+  /// weiterzählen, statt immer wieder dieselbe Nachbarkarte anzusteuern.
+  int _ziel = 0;
 
   @override
   void initState() {
@@ -84,9 +101,17 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
     }
   }
 
+  /// Gebaute Karten je Index. Gilt, solange sich das Widget nicht ändert —
+  /// beim Blättern baut der AnimatedBuilder nur die Transformationen neu.
+  final Map<int, Widget> _karten = {};
+
+  Widget _gebauteKarte(BuildContext context, int i) =>
+      _karten[i] ??= RepaintBoundary(child: widget.karteBauen(context, i));
+
   @override
   void didUpdateWidget(CoverFlow oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _karten.clear();
     final alt = oldWidget;
     final maxIndex = math.max(0, widget.anzahl - 1).toDouble();
     if (_pos.value > maxIndex) {
@@ -132,7 +157,8 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
   /// Blättert animiert zu [index].
   void zeige(int index) {
     if (widget.anzahl == 0) return;
-    final ziel = index.clamp(0, widget.anzahl - 1).toDouble();
+    _ziel = index.clamp(0, widget.anzahl - 1);
+    final ziel = _ziel.toDouble();
     final weg = (ziel - _pos.value).abs();
     _pos.animateTo(
       ziel,
@@ -202,7 +228,10 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
     if (e is PointerScrollEvent) {
       final delta = e.scrollDelta.dx.abs() > e.scrollDelta.dy.abs() ? e.scrollDelta.dx : e.scrollDelta.dy;
       if (delta.abs() < 1) return;
-      zeige(_pos.value.round() + delta.sign.toInt());
+      // Ein Rad-Tick ≈ 100 px; große Sprünge (Trackpad, gebündelte
+      // Ereignisse) blättern entsprechend mehrere Karten.
+      final schritte = math.max(1, (delta.abs() / 100).round()) * delta.sign.toInt();
+      zeige((_pos.isAnimating ? _ziel : _pos.value.round()) + schritte);
     }
   }
 
@@ -210,8 +239,7 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, grenzen) {
       _breite = grenzen.maxWidth;
-      final spiegelAnteil = widget.spiegelung ? 0.22 : 0.0;
-      final hoeheFuerKarte = grenzen.maxHeight / (1 + spiegelAnteil) - 8;
+      final hoeheFuerKarte = grenzen.maxHeight - 8;
       _kartenBreite = math.max(1.0, math.min(hoeheFuerKarte / kCoverFlowSeitenverhaeltnis, grenzen.maxWidth * 0.42));
       return Listener(
         onPointerSignal: _scroll,
@@ -222,25 +250,24 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
           onHorizontalDragEnd: _wischEnde,
           child: AnimatedBuilder(
             animation: Listenable.merge([_pos, _lueckePos, _lueckeOffen]),
-            builder: (context, _) => _stapel(context, grenzen, spiegelAnteil),
+            builder: (context, _) => _stapel(context, grenzen),
           ),
         ),
       );
     },
   );
 
-  Widget _stapel(BuildContext context, BoxConstraints grenzen, double spiegelAnteil) {
+  Widget _stapel(BuildContext context, BoxConstraints grenzen) {
     final w = _kartenBreite;
     final h = w * kCoverFlowSeitenverhaeltnis;
-    final gesamtHoehe = h * (1 + spiegelAnteil);
-    final oben = math.max(4.0, (grenzen.maxHeight - gesamtHoehe) / 2);
+    final oben = math.max(4.0, (grenzen.maxHeight - h) / 2);
     final mitteX = grenzen.maxWidth / 2;
     final pos = _pos.value;
 
     final sichtbar = <(int, double)>[];
     for (var i = 0; i < widget.anzahl; i++) {
       final d = _anzeigeIndex(i) - pos;
-      if (_xFuer(d).abs() > mitteX + w) continue;
+      if (d.abs() > _maxJeSeite + 0.5 || _xFuer(d).abs() > mitteX + w) continue;
       sichtbar.add((i, d));
     }
     // Hinten zuerst malen: die Karte in der Mitte liegt obenauf.
@@ -255,26 +282,27 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
             left: mitteX - w / 2 + _xFuer(d),
             top: oben,
             width: w,
-            height: gesamtHoehe,
-            child: _karte(context, i, d, w, h, spiegelAnteil),
+            height: h,
+            child: _karte(context, i, d, w),
           ),
       ],
     );
   }
 
-  Widget _karte(BuildContext context, int i, double d, double w, double h, double spiegelAnteil) {
-    final seitlich = d.clamp(-1.0, 1.0);
+  Widget _karte(BuildContext context, int i, double d, double w) {
+    final a = d.abs();
+    // Bis zum Nachbarn auf dessen Drehung, dahinter auf die volle Drehung.
+    final drehung = a <= 1 ? a * _nachbarDrehung : _nachbarDrehung + (a - 1).clamp(0.0, 1.0) * (1.05 - _nachbarDrehung);
+    final schrumpfen = (a.clamp(0.0, 1.0) * (_dreiNebeneinander ? 0.06 : 0.12)) + (a - 1).clamp(0.0, 1.0) * 0.06;
     final matrix =
         Matrix4.identity()
           ..setEntry(3, 2, 0.45 / w)
-          ..rotateY(seitlich.abs() * 1.05)
-          ..scaleByDouble(1 - seitlich.abs() * 0.12, 1 - seitlich.abs() * 0.12, 1, 1);
-    // Drehpunkt = Mitte der Karte (nicht der Karte + Spiegelung).
-    final dreh = Alignment(0, (h / 2) / (h * (1 + spiegelAnteil) / 2) - 1);
-    final abdunkeln = (d.abs() * 0.35).clamp(0.0, 0.55);
-    final istMitte = d.abs() < 0.5;
+          ..rotateY(drehung)
+          ..scaleByDouble(1 - schrumpfen, 1 - schrumpfen, 1, 1);
+    final abdunkeln = ((_dreiNebeneinander ? (a - 1).clamp(0.0, 9.0) + a * 0.3 : a) * 0.35).clamp(0.0, 0.55);
+    final istMitte = a < 0.5;
 
-    final karte = widget.karteBauen(context, i);
+    final karte = _gebauteKarte(context, i);
     Widget vorne = Stack(
       fit: StackFit.expand,
       children: [
@@ -285,23 +313,10 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
     vorne = GestureDetector(onTap: istMitte ? () => widget.onMitteAngetippt?.call(i) : () => zeige(i), child: vorne);
     if (widget.interaktion != null) vorne = widget.interaktion!(context, i, vorne);
 
-    final links = seitlich < 0;
-    Widget inhalt = Column(
-      children: [
-        SizedBox(width: w, height: h, child: vorne),
-        if (spiegelAnteil > 0)
-          SizedBox(
-            key: const ValueKey('coverflow-spiegelung'),
-            width: w,
-            height: h * spiegelAnteil,
-            child: IgnorePointer(
-              child: ExcludeSemantics(child: _Spiegelung(hoehe: h, anteil: spiegelAnteil, child: karte)),
-            ),
-          ),
-      ],
-    );
+    final links = d < 0;
+    Widget inhalt = vorne;
     if (links) inhalt = Transform.flip(flipX: true, child: inhalt);
-    final gedreht = Transform(alignment: dreh, transform: matrix, child: RepaintBoundary(child: inhalt));
+    final gedreht = Transform(alignment: Alignment.center, transform: matrix, child: RepaintBoundary(child: inhalt));
     if (!links) return gedreht;
     // Linke Karten = gespiegelte rechte Karten. Der Web-Renderer verwirft
     // perspektivisch nach links gedrehte Ebenen (er verrechnet die
@@ -311,31 +326,4 @@ class CoverFlowState extends State<CoverFlow> with TickerProviderStateMixin {
     // Ebene für sich bleibt unkritisch — RepaintBoundary hält sie getrennt.
     return Transform.flip(flipX: true, child: RepaintBoundary(child: gedreht));
   }
-}
-
-class _Spiegelung extends StatelessWidget {
-  final double hoehe;
-  final double anteil;
-  final Widget child;
-  const _Spiegelung({required this.hoehe, required this.anteil, required this.child});
-
-  @override
-  Widget build(BuildContext context) => ClipRect(
-    child: OverflowBox(
-      alignment: Alignment.topCenter,
-      minHeight: hoehe,
-      maxHeight: hoehe,
-      child: ShaderMask(
-        blendMode: BlendMode.dstIn,
-        shaderCallback:
-            (r) => LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: [0, anteil],
-              colors: [Colors.white.withValues(alpha: 0.28), Colors.white.withValues(alpha: 0)],
-            ).createShader(r),
-        child: Transform.flip(flipY: true, child: child),
-      ),
-    ),
-  );
 }
