@@ -28,13 +28,11 @@ class DeckEintrag {
 /// tut (spiel_persistenz.dart).
 ///
 /// [alle] garantiert mindestens ein Deck: existiert noch keines, wird beim
-/// ersten Zugriff entweder das alte Einzel-Deck (Vorgänger-Schema) als
-/// "Deck 1" übernommen oder ein neues, leeres "Deck 1" angelegt — die UI
-/// muss den Fall "keine Decks vorhanden" dadurch nirgends behandeln.
+/// ersten Zugriff ein leeres "Deck 1" angelegt — die UI muss den Fall
+/// "keine Decks vorhanden" dadurch nirgends behandeln.
 class DeckRepository {
   static const String _schluesselDecks = 'EigeneDecks';
   static const String _schluesselAktiv = 'AktivesDeckId';
-  static const String _schluesselAlt = 'EigenesDeck'; // Vorgänger-Schema (#17)
 
   static int _idZaehler = 0;
   static String _neueId() => '${DateTime.now().microsecondsSinceEpoch}-${_idZaehler++}';
@@ -87,6 +85,14 @@ class DeckRepository {
     if (aktiveId() == id) await setzeAktiv(neu.first.id);
   }
 
+  /// Ersetzt alle Decks durch ein einziges Deck [name] mit [karten] (Start
+  /// einer neuen Sammlung) und setzt es aktiv.
+  static Future<void> ersetzeAlle(String name, List<Karte> karten) async {
+    final id = _neueId();
+    await _schreibeAlle([DeckEintrag(id: id, name: name, kartenIds: [for (final k in karten) k.id])]);
+    await setzeAktiv(id);
+  }
+
   static Future<void> speichereKarten(String id, List<Karte> karten) async {
     final neu = [
       for (final d in alle()) d.id == id ? d.kopieMit(kartenIds: [for (final k in karten) k.id]) : d,
@@ -111,15 +117,9 @@ class DeckRepository {
 
   static void _sicherstellen() {
     if (HydratedBloc.storage.read(_schluesselDecks) != null) return;
-    final altesDeck = HydratedBloc.storage.read(_schluesselAlt) as List<dynamic>?;
     final id = _neueId();
-    final eintrag = DeckEintrag(
-      id: id,
-      name: 'Deck 1',
-      kartenIds: altesDeck?.cast<String>() ?? const [],
-    );
+    final eintrag = DeckEintrag(id: id, name: 'Deck 1', kartenIds: const []);
     HydratedBloc.storage.write(_schluesselDecks, [eintrag._zuJson()]);
     HydratedBloc.storage.write(_schluesselAktiv, id);
-    if (altesDeck != null) HydratedBloc.storage.delete(_schluesselAlt);
   }
 }

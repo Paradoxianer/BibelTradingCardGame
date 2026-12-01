@@ -29,28 +29,16 @@ class SammlungRepository {
   ];
 
   /// Legt beim ersten Start eine zufällige Startsammlung an und baut daraus
-  /// ein Deck namens [deckName]. Karten aus schon vorhandenen eigenen Decks
-  /// werden einmalig in den Besitz übernommen, damit keine Decks verloren
-  /// gehen.
+  /// ein Deck namens [deckName]. Es ersetzt alle bisherigen eigenen Decks —
+  /// Decks gibt es nur aus eigenem Besitz.
   static Future<Sammlung> sicherstellen(List<Karte> alle, {required String deckName}) async {
     final vorhanden = laden();
     if (vorhanden != null) return vorhanden;
     final seed = Random().nextInt(1 << 31);
-    var sammlung = startSammlung(alle, SeedableRng.seeded(seed));
-    final nachId = {for (final k in alle) k.id: k};
-    for (final d in DeckRepository.alle()) {
-      final karten = [for (final id in d.kartenIds) if (nachId[id] != null) nachId[id]!];
-      for (final f in fehlendeKarten(karten, sammlung)) {
-        sammlung = {...sammlung, f.karte.id: f.imDeck};
-      }
-    }
+    final sammlung = startSammlung(alle, SeedableRng.seeded(seed));
     await _speichern(sammlung);
     await HydratedBloc.storage.write(_schluesselZufall, seed + 1);
-    final deck = deckAusSammlung(sammlung, alle);
-    if (deck != null) {
-      final id = await DeckRepository.anlegen(deckName);
-      await DeckRepository.speichereKarten(id, deck);
-    }
+    await DeckRepository.ersetzeAlle(deckName, deckAusSammlung(sammlung, alle) ?? const []);
     return sammlung;
   }
 

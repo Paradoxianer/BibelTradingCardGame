@@ -14,9 +14,9 @@ Beim ersten Start bekommt jeder einen **zufälligen, einfachen Kartensatz**:
 - 36 häufige Ressourcenkarten (Duplikate möglich, je Karte höchstens ihr
   Deck-Limit)
 
-Daraus baut die App sofort ein spielbares Deck („Meine Karten“). Wer schon
-eigene Decks hatte, behält sie — deren Karten werden einmalig in den Besitz
-übernommen.
+Daraus baut die App sofort ein spielbares Deck („Meine Karten“). Es
+ersetzt alle früheren eigenen Decks (keine Rückwärtskompatibilität nötig —
+bisher gab es nur Testpartien).
 
 ## 2. Besitz
 

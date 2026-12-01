@@ -28,7 +28,8 @@ void main() {
   test('erster Start: Startsammlung und ein spielbares Deck daraus', () async {
     final s = await SammlungRepository.sicherstellen(_set.alleKarten, deckName: 'Meine Karten');
     expect(s.values.fold(0, (a, b) => a + b), 43);
-    final deck = DeckRepository.alle().firstWhere((d) => d.name == 'Meine Karten');
+    final deck = DeckRepository.alle().single;
+    expect(deck.name, 'Meine Karten');
     final karten = DeckRepository.ladeKarten(deck, _set.alleKarten);
     expect(pruefeDeck(karten), isEmpty);
     expect(fehlendeKarten(karten, s), isEmpty);
