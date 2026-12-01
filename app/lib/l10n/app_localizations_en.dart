@@ -334,7 +334,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbZiel =>
-      'Goal: raise your holiness from 30 to 100.\nIt can never drop below 0.';
+      'Goal: raise your holiness from 30 to 75.\nIt can never drop below 0.';
 
   @override
   String get onbMotto => '“Overcome evil with good.” (Romans 12:21)';
@@ -515,7 +515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spickzettel => 'Rules at a glance';
 
   @override
-  String get spickZiel => 'Goal: 100 holiness. You start with 30.';
+  String get spickZiel => 'Goal: 75 holiness. You start with 30.';
 
   @override
   String get spickZug =>
@@ -617,4 +617,134 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phaseAbschliessen => 'Finish turn';
+
+  @override
+  String get faehigkeitVergebung =>
+      'Forgiveness: evil on this field disappears.';
+
+  @override
+  String faehigkeitSegen(int wert) {
+    return 'Blessing: +$wert at each of your scorings while this card is on top.';
+  }
+
+  @override
+  String faehigkeitAufholen(int wert) {
+    return 'Catch up: +$wert per scoring while you are behind.';
+  }
+
+  @override
+  String get faehigkeitBefreiung =>
+      'Freedom: +2 per scoring, and “Everyone Has Sinned” counts +1 instead of −1.';
+
+  @override
+  String get faehigkeitUmkehrung =>
+      'Evil turned to good: black values under the holes count +1.';
+
+  @override
+  String faehigkeitSchutzFeld(int anzahl) {
+    return 'Protection: fends off evil on this field $anzahl×.';
+  }
+
+  @override
+  String faehigkeitSchutzSpieler(int anzahl) {
+    return 'Protection: fends off evil on all your fields $anzahl×.';
+  }
+
+  @override
+  String faehigkeitKarten(int anzahl) {
+    return 'Draw $anzahl card(s) at once.';
+  }
+
+  @override
+  String faehigkeitHeiligkeit(int anzahl) {
+    return 'Gain $anzahl holiness at once.';
+  }
+
+  @override
+  String get faehigkeitGebiet => 'New land: you get a 4th field.';
+
+  @override
+  String faehigkeitAura(int wert) {
+    return 'For everyone: $wert per scoring while this card is on top.';
+  }
+
+  @override
+  String get faehigkeitSonst => 'Special ability.';
+
+  @override
+  String get sofortHinweis =>
+      'Instant reaction: playable when you are attacked.';
+
+  @override
+  String get lernMomentAbgewehrt => 'Attack fended off!';
+
+  @override
+  String get spaltenProfil =>
+      'Column profile: light = holes, strong = values. Points come where holes lie over values in the same column.';
+
+  @override
+  String sammlungZeile(int anzahl, int arten) {
+    return 'Your collection: $anzahl cards, $arten different';
+  }
+
+  @override
+  String packsOeffnen(int anzahl) {
+    return 'Open packs ($anzahl)';
+  }
+
+  @override
+  String get packNormal => 'Pack';
+
+  @override
+  String get packSelten => 'Rare pack';
+
+  @override
+  String get packEpisch => 'Epic pack';
+
+  @override
+  String get siegBelohnung => 'Reward';
+
+  @override
+  String packOeffnenTitel(Object pack) {
+    return 'Open $pack';
+  }
+
+  @override
+  String get packTippen => 'Tap to reveal the next card';
+
+  @override
+  String get packNaechstes => 'Next pack';
+
+  @override
+  String get packFertig => 'Done';
+
+  @override
+  String get karteNeu => 'New!';
+
+  @override
+  String get seltenheitHaeufig => 'common';
+
+  @override
+  String get seltenheitSelten => 'rare';
+
+  @override
+  String get seltenheitEpisch => 'epic';
+
+  @override
+  String get seltenheitEinzigartig => 'unique';
+
+  @override
+  String get deckMeineKarten => 'My cards';
+
+  @override
+  String get deckFreiesSpiel =>
+      'Free play — doesn’t count for your collection.';
+
+  @override
+  String get deckSammlungSpiel => 'Wins against the computer earn packs.';
+
+  @override
+  String siegNaechstesSelten(int anzahl) {
+    return '$anzahl more wins until the rare pack.';
+  }
 }

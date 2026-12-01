@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:btcg_engine/engine.dart';
 import 'package:flutter/material.dart';
 
@@ -5,6 +7,8 @@ import '../../data/deck_repository.dart';
 import '../../l10n/sprache.dart';
 import '../widgets/cover_flow.dart';
 import '../widgets/karten_widget.dart';
+import '../widgets/slot_symbole.dart';
+import '../widgets/spiel_hilfen.dart';
 
 /// Eigenes Deck zusammenstellen (Issue #17): Auswahl aus dem ganzen
 /// Kartenpool (Kartenbesitz gibt es noch nicht, siehe #10/#11), Live-Prüfung
@@ -18,7 +22,11 @@ import '../widgets/karten_widget.dart';
 class DeckbauScreen extends StatefulWidget {
   final Kartenset kartenset;
 
-  const DeckbauScreen({super.key, required this.kartenset});
+  /// Eigener Kartenbesitz (docs/SAMMLUNG.md). `null` = alle Karten frei
+  /// (freies Spiel ohne Sammlung).
+  final Sammlung? sammlung;
+
+  const DeckbauScreen({super.key, required this.kartenset, this.sammlung});
 
   @override
   State<DeckbauScreen> createState() => _DeckbauScreenState();
@@ -57,7 +65,10 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
   @override
   void initState() {
     super.initState();
-    _auswaehlbar = widget.kartenset.alleKarten.where((k) => k.kategorie != Kategorie.start).toList();
+    final besitz = widget.sammlung;
+    _auswaehlbar = widget.kartenset.alleKarten
+        .where((k) => k.kategorie != Kategorie.start && (besitz == null || (besitz[k.id] ?? 0) > 0))
+        .toList();
     _alleDecks = DeckRepository.alle();
     _aktiveDeckId = DeckRepository.aktiveId() ?? _alleDecks.first.id;
     _deck = List.of(DeckRepository.ladeKarten(_aktuellerEintrag, widget.kartenset.alleKarten));
@@ -198,7 +209,17 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
 
   int _anzahlImDeck(Karte karte) => _deck.where((k) => k.id == karte.id).length;
 
-  bool _kannHinzufuegen(Karte karte) => _anzahlImDeck(karte) < karte.anzahlImDeckMax;
+  /// Wie oft [karte] ins Deck darf: Deck-Limit, bei eigener Sammlung
+  /// höchstens so oft, wie man sie besitzt.
+  int _erlaubt(Karte karte) {
+    final besitz = widget.sammlung;
+    final limit = karte.anzahlImDeckMax;
+    if (besitz == null) return limit;
+    final n = besitz[karte.id] ?? 0;
+    return n < limit ? n : limit;
+  }
+
+  bool _kannHinzufuegen(Karte karte) => _anzahlImDeck(karte) < _erlaubt(karte);
 
   /// Hängt [karte] ans Deck an und blättert das Deck-Karussell dorthin.
   void _hinzufuegen(Karte karte) {
@@ -246,6 +267,24 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
   }
 
   void _zufaelligFuellen() {
+    if (widget.sammlung != null) {
+      final zufall = Random();
+      final exemplare = [
+        for (final k in _auswaehlbar)
+          for (var n = 0; n < _erlaubt(k); n++) k,
+      ]..shuffle(zufall);
+      final evil = <String, Karte>{};
+      final rest = <Karte>[];
+      for (final k in exemplare) {
+        if (k.kategorie == Kategorie.evil) {
+          if (evil.length < kEvilAnzahlImDeck) evil[k.id] = k;
+        } else if (rest.length < kDeckGroesse - kEvilAnzahlImDeck) {
+          rest.add(k);
+        }
+      }
+      setState(() => _deck = [...rest, ...evil.values]);
+      return;
+    }
     final aufbau = baueZufaelligesDeck(
       id: 'vorschlag',
       name: '',
@@ -371,7 +410,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
       ),
       body: Column(
         children: [
-          _StatusLeiste(gesamt: _deck.length, evil: evilAnzahl, fehler: fehler),
+          _StatusLeiste(gesamt: _deck.length, evil: evilAnzahl, fehler: fehler, deck: _deck),
           KeyedSubtree(
             key: const ValueKey('deck-filterrow'),
             child: _Kopfzeile(
@@ -510,7 +549,7 @@ class _DeckbauScreenState extends State<DeckbauScreen> {
         fit: StackFit.expand,
         children: [
           _karteVoll(karte),
-          Positioned(top: 4, right: 4, child: _Zaehler(anzahl: _anzahlImDeck(karte), max: karte.anzahlImDeckMax)),
+          Positioned(top: 4, right: 4, child: _Zaehler(anzahl: _anzahlImDeck(karte), max: _erlaubt(karte))),
         ],
       ),
     );
@@ -648,15 +687,25 @@ class _StatusLeiste extends StatelessWidget {
   final int gesamt;
   final int evil;
   final List<String> fehler;
+  final List<Karte> deck;
 
-  const _StatusLeiste({required this.gesamt, required this.evil, required this.fehler});
+  const _StatusLeiste({required this.gesamt, required this.evil, required this.fehler, required this.deck});
 
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     color: fehler.isEmpty ? Colors.green.withValues(alpha: 0.12) : Colors.orange.withValues(alpha: 0.12),
     padding: const EdgeInsets.all(12),
-    child: Column(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: _statusText(context)),
+        if (deck.isNotEmpty) _SpaltenProfil(deck: deck),
+      ],
+    ),
+  );
+
+  Widget _statusText(BuildContext context) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -668,8 +717,7 @@ class _StatusLeiste extends StatelessWidget {
         else
           for (final f in fehler) Text(f, style: const TextStyle(color: Colors.deepOrange)),
       ],
-    ),
-  );
+    );
 }
 
 class _KategorieFilter extends StatelessWidget {
@@ -797,4 +845,69 @@ class _SortierMenu extends StatelessWidget {
             CheckedPopupMenuItem(value: s, checked: aktuell != null && s == aktuell, child: Text(s.label(context.l10n))),
         ],
   );
+}
+
+/// Spalten-Profil des Decks (SPIELDESIGN V5): je Slot-Spalte, wie viele
+/// Löcher (hell) und wie viele bunte Werte (kräftig) im Deck stecken. Punkte
+/// entstehen, wo Löcher über Werten liegen — ein Deck, das beides in
+/// denselben Spalten hat, punktet besser.
+class _SpaltenProfil extends StatelessWidget {
+  final List<Karte> deck;
+
+  const _SpaltenProfil({required this.deck});
+
+  @override
+  Widget build(BuildContext context) {
+    final loecher = List.filled(6, 0);
+    final werte = List.filled(6, 0);
+    for (final k in deck) {
+      if (k.kategorie == Kategorie.evil) continue;
+      for (var i = 0; i < 6; i++) {
+        switch (k.slots[i]) {
+          case Loch():
+            loecher[i]++;
+          case Farbig(:final wert):
+            werte[i] += wert;
+          case Schwarz():
+            break;
+        }
+      }
+    }
+    final maximum = [...loecher, ...werte].fold(1, (a, b) => b > a ? b : a);
+    const hoehe = 40.0;
+    return Tooltip(
+      message: context.l10n.spaltenProfil,
+      child: Row(
+        key: const ValueKey('spalten-profil'),
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          for (var i = 0; i < 6; i++)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: Column(
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      for (final (wert, hell) in [(loecher[i], true), (werte[i], false)])
+                        Container(
+                          width: 6,
+                          height: hoehe * wert / maximum,
+                          margin: const EdgeInsets.symmetric(horizontal: 0.5),
+                          color: personenFarbe(kSlotOrder[i]).withValues(alpha: hell ? 0.35 : 1),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    WertungsAufschluesselung.slotKurz(context.l10n, kSlotOrder[i]),
+                    style: const TextStyle(fontSize: 9),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

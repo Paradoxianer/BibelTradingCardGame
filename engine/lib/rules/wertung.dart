@@ -142,6 +142,42 @@ Wertung berechneWertung(GameState state, String spielerId) {
       for (var i = 0; i < spieler.spielfelder.length; i++)
         werteFeld(spieler.spielfelder[i], i),
     ],
-    globalerZuschlag: _globalerZuschlag(state),
+    globalerZuschlag: _globalerZuschlag(state) + kartenBonus(state, spielerId),
   );
+}
+
+/// Persönliche Fähigkeiten obenauf liegender Karten (EFFEKTE.md 2.10–2.12)
+/// für die Wertung von [spielerId].
+int kartenBonus(GameState state, String spielerId) {
+  final spieler = state.spielerMitId(spielerId);
+  final hintenDran = state.spieler.any(
+    (s) => s.id != spielerId && s.heiligkeit > spieler.heiligkeit,
+  );
+  var bonus = 0;
+  var befreit = false;
+  for (final feld in spieler.spielfelder) {
+    switch (feld.oberste?.karte.effekt) {
+      case Segen(:final wert):
+        bonus += wert;
+      case Aufholen(:final wert) when hintenDran:
+        bonus += wert;
+      case Befreiung():
+        befreit = true;
+        bonus += 2;
+      default:
+        break;
+    }
+  }
+  if (befreit) {
+    for (var i = 0; i < spieler.spielfelder.length; i++) {
+      for (final s in werteFeld(spieler.spielfelder[i], i).slots) {
+        // Aus −1 wird +1: die Sünde ist nicht nur aufgehoben, sondern in
+        // Gnade verwandelt.
+        if (s.punkte < 0 && s.quellKarte?.kategorie == Kategorie.start) {
+          bonus -= 2 * s.punkte;
+        }
+      }
+    }
+  }
+  return bonus;
 }

@@ -214,9 +214,25 @@ Diskrete Stufen statt Fließkommazahl:
 
 `haeufig | selten | episch | einzigartig`
 
-Vergabe redaktionell, gestützt auf das Bestandsfeld `rare` und die
-Effektstärke. **Verbindliche Leitplanke: Seltenheit bedeutet Vielfalt, nicht
-Spielstärke** — kein Pay-to-win (Details ROADMAP Phase 3).
+**Seltenheit bedeutet Stärke** (Entscheidung 2026-11-30, ersetzt die frühere
+Leitplanke „Vielfalt, nicht Stärke"): seltenere Karten sind spürbar
+mächtiger, und die mächtigsten Karten tragen die zentralsten biblischen
+Wahrheiten (z. B. Johannes 3,16, Kreuz und Auferstehung, Vaterunser).
+
+Die Stärke kommt seit 2026-11-30 vor allem aus der **Fähigkeit**, und die
+Fähigkeit kommt aus dem Vers („Wort-Kraft“, SPIELDESIGN V1, EFFEKTE.md):
+
+| Stufe | Anzahl (BASE) | Wertsumme / Löcher | Fähigkeit | gemessen ΔWinrate je Karte |
+|---|---:|---|---|---:|
+| `haeufig` | 79 | 2 / 2 | keine | −1,9 % |
+| `selten` | 49 | 3 / 2 | klein: 1 Karte ziehen oder +2 Heiligkeit | −0,3 % |
+| `episch` | 29 | 4 / 2 | stark (Vergebung, Umkehrung, Segen, Aufholen, Schutz …), 7 davon Sofort-Reaktion | +3,6 % |
+| `einzigartig` | 10 | 5 / 2 | spielverändernd (z. B. Joh 3,16 `befreiung`), max. 1× im Deck | +5,8 % |
+
+Messung: `tools/simulator/bin/kartenstaerke.dart --stichproben 200`
+(KARTENSTAERKE.md). Fair bleibt es über das Deckbau-Limit (max. 3 gleiche,
+einzigartig max. 1 — siehe `anzahlImDeckMax`) und darüber, dass auch ein
+Deck aus häufigen Karten mit guter Spalten-Abstimmung gewinnen kann.
 
 ## 8. Artwork
 

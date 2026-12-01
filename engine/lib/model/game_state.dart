@@ -14,10 +14,34 @@ enum ZugPhase {
 /// Konfigurierbare Regelvarianten für die Simulation (Phase 1b). Alle
 /// D-Punkte sind laut ÜBERGABE.md entschieden — einzige offene Zahlenwert-
 /// Variante ist D5 (REGELWERK §7).
+/// Startbonus für jeden Spieler nach dem Startspieler (REGELWERK §4).
+const int kNachzieherBonus = 3;
+
+/// Rückstand, ab dem die Gnade-Regel eine Karte mehr gibt. Gemessen und
+/// **nicht übernommen** (REGELWERK §7a): kein messbarer Effekt; Aufholen
+/// läuft über `aufholen`-Karten. 0 = aus.
+const int kGnadeAbstand = 0;
+
 class RegelConfig {
   final bool startspielerZiehtNurVier;
 
-  const RegelConfig({this.startspielerZiehtNurVier = false});
+  /// Siegschwelle (REGELWERK §1). Einstellbar für Simulator-Reihen.
+  final int siegHeiligkeit;
+
+  /// Ausgleich für den Startspieler-Vorteil: jeder spätere Spieler beginnt
+  /// mit so viel Heiligkeit mehr (wie Komi im Go).
+  final int nachzieherBonus;
+
+  /// Gnade (SPIELDESIGN V4): wer mindestens so weit zurückliegt, zieht auf
+  /// eine Karte mehr nach. 0 = aus.
+  final int gnadeAbstand;
+
+  const RegelConfig({
+    this.startspielerZiehtNurVier = false,
+    this.siegHeiligkeit = kSiegHeiligkeit,
+    this.nachzieherBonus = kNachzieherBonus,
+    this.gnadeAbstand = kGnadeAbstand,
+  });
 }
 
 class GameState {

@@ -275,7 +275,7 @@ Greedy vs. Greedy, Evil an) und Stichproben mit anderen Bot-Paarungen.
 Slot-Werte am Bestand ausgerichtet (Ø 2,3 Löcher, Ø Wertsumme 3,0): je Karte
 2 Löcher (L4 „Vater, Sohn und Geist" 3), Wertsumme 3, die `2` bei der
 Schwerpunkt-Person aus KARTEN_KANDIDATEN. Seltenheit 8 häufig / 8 selten /
-6 episch / 3 einzigartig — Vielfalt, nicht Stärke.
+6 episch / 3 einzigartig (Stand damals; seit 2026-11-30 gilt Seltenheit = Stärke, siehe Abschnitt „Seltenheit“).
 
 | Messung | vorher (86 Karten) | nachher (111) |
 |---|---:|---:|
@@ -319,3 +319,49 @@ defensiven Paarungen bis auf 1–2 Prozentpunkte. Offen bleibt die
 **Partiedauer** bei Greedy/Greedy (33 statt 15–25 Züge) — das ist kein
 Karteneffekt (vorher 31), sondern eine Eigenschaft der Regel/Bots und wird
 in M5 mit echten Playtests bewertet.
+
+### Seltenheit = Stärke (2026-11-30)
+
+Entscheidung: seltenere Karten sind stärker (KARTEN_SPEZIFIKATION §7). Vorher
+war die Seltenheit ohne Zusammenhang mit der Stärke (Mittel ΔHeiligkeit je
+Stufe zwischen −0,08 und +0,16). Neu: Stufen nach biblischer Zentralität
+(einzigartig 10, episch 26) bzw. gemessener Stärke (selten 50, häufig 81),
+Slot-Werte je Stufe fest (Wertsumme 2/3/6/8, je 2 Löcher), Schwerpunkt-
+Person der neuen Karten beibehalten, bei `gebet` reihum verteilt; danach
+die beiden Spalten je Person so getauscht, dass Löcher × Werte je Person
+ausgeglichen sind.
+
+| Stufe | ΔHeiligkeit | ΔWinrate |
+|---|---:|---:|
+| häufig | −0,65 | −1,1 % |
+| selten | +0,17 | −0,1 % |
+| episch | +0,92 | +1,9 % |
+| einzigartig | +2,74 | +6,0 % |
+
+Greedy/Greedy (1000 Partien, Seed 7): Startspieler 53,9 %, Partiedauer
+Median 38 Bot-Züge. Personen (Seed 1): V 35,8 / G 34,3 / S 29,9 %.
+**Offen:** Partiedauer weiter zu lang — Teil der Spieldesign-Überprüfung
+(docs/SPIELDESIGN.md).
+
+### Wort-Kraft (SPIELDESIGN V1/V2, 2026-11-30)
+
+88 Karten tragen eine Fähigkeit aus ihrem Vers (EFFEKTE.md), 7 sind
+Sofort-Reaktionen. Werte episch/einzigartig auf Summe 4/5 gesenkt — die
+Stärke kommt aus der Fähigkeit. Greedy-Bot rechnet Sofort-Effekte
+(Vergebung, Zuwendung) mit und wehrt mit Sofort-Schutz ab.
+
+| Stufe | ΔWinrate je Karte |
+|---|---:|
+| häufig | −1,9 % |
+| selten | −0,3 % |
+| episch | +3,6 % |
+| einzigartig | +5,8 % |
+
+Fähigkeiten im Mittel: Vergebung +6,0 %, Umkehrung +5,2 %, Aufholen
++4,8 %, Segen +3,8 %, Schutz +2,0 %, Zuwendung +1,0 %; Johannes 3,16
+(Befreiung) +3,0 %. Gebietserweiterung (−1,0 %) wird vom Greedy-Bot
+unterschätzt.
+
+Sieg 75 / Nachzieher +3, 1000 Partien, Seed 3: Dauer 21–29 Züge,
+Startspieler 48,6–51,3 %, Personen 31–36 %, `gebet` 27–30 %.
+Startdecks neu: Gebet 51,0 %, Glauben & Tun 47,5 %, Gemeinde 49,5 %.

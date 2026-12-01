@@ -5,7 +5,7 @@ import 'spielfeld.dart';
 const int kStartHeiligkeit = 30;
 
 /// Siegbedingung (REGELWERK §1).
-const int kSiegHeiligkeit = 100;
+const int kSiegHeiligkeit = 75;
 
 /// Standardanzahl Spielfelder; kann durch `gebietserweiterung` auf 4 wachsen.
 const int kStandardSpielfelder = 3;

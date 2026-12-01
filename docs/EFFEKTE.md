@@ -150,6 +150,29 @@ komplett kippen.
     Aufdeck-Effekt ergänzt.
 
 
+### 2.9 `vergebung` — Schuld wird weggenommen
+
+- Dauer: `sofort`. Alle Evil-Karten im Stapel des Feldes, auf das die Karte
+  gelegt wird, verschwinden aus dem Spiel.
+- Verse: Mt 18,22; 1 Joh 1,9; Jes 53,5; Offb 21,4; Apg 9,40.
+
+### 2.10 `segen` — Gottes Zusage begleitet
+
+- Dauer: `solange_oben`. Bei jeder eigenen Wertung `+wert` Heiligkeit.
+- Anders als `globale_aura` wirkt `segen` nur für den Besitzer.
+
+### 2.11 `aufholen` — Der Kleine siegt mit Gott
+
+- Dauer: `solange_oben`. Bei jeder eigenen Wertung `+wert`, wenn der
+  Besitzer weniger Heiligkeit hat als mindestens ein Mitspieler.
+- Aufholmechanik (SPIELDESIGN V4) — hilft Zurückliegenden, nimmt Führenden
+  nichts weg.
+
+### 2.12 `befreiung` — Aus Sündern werden Kinder Gottes
+
+- Dauer: `solange_oben`. Bei jeder eigenen Wertung `+2`, und sichtbare
+  Symbole der Startkarte „Alle sind Sünder" zählen `+1` statt `−1`.
+- Nur auf Johannes 3,16 (einzigartig).
 
 ## 3. JSON-Schema (`effekt`-Feld, KARTEN_SPEZIFIKATION §5)
 
@@ -178,6 +201,10 @@ Import-Pipeline):
 | `suche` | `filter`: beliebig\|<kategorie> (nie evil) | `sofort` |
 | `erneuerung` | `menge`: int ≥ 1 | `sofort` |
 | `umordnung` | `ziel`: eigen\|gegner (gegner nur Evil, ab EvilDeck) | `sofort` |
+| `vergebung` | — | `sofort` |
+| `segen` | `wert`: int ≥ 1 | `solange_oben` |
+| `aufholen` | `wert`: int ≥ 1 | `solange_oben` |
+| `befreiung` | — | `solange_oben` |
 
 ## 4. Beispielkarten
 

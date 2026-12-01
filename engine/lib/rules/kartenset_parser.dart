@@ -111,6 +111,10 @@ Effekt? parseEffekt(dynamic json) {
     'umordnung' => Umordnung(
       parameter['ziel'] == 'gegner' ? UmordnungZiel.gegner : UmordnungZiel.eigen,
     ),
+    'vergebung' => const Vergebung(),
+    'segen' => Segen(parameter['wert'] as int),
+    'aufholen' => Aufholen(parameter['wert'] as int),
+    'befreiung' => const Befreiung(),
     _ => throw FormatException('Unbekannter Effekt-Typ: $typ'),
   };
 }

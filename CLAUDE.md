@@ -14,6 +14,8 @@ reiner Dart-Spiel-Engine; später Online-Multiplayer und physische Karten.
 - `docs/ARCHITEKTUR.md` — Repo-Layout, Engine-Design, Teststrategie.
 - `docs/ROADMAP.md` — aktuelle Phase und Definition of Done.
 - `docs/PLAN_SPIELBARE_VERSION.md` — Weg zur spielbaren Version 1.0 (M1–M6).
+- `docs/SPIELDESIGN.md` — Spieldesign-Überprüfung (Wort-Kraft, Sofort-Karten, Tempo, Sammlung).
+- `docs/SAMMLUNG.md` — Kartenbesitz, Booster-Packs, Belohnungen.
 
 ## Arbeitsprinzipien (wichtig)
 
@@ -53,7 +55,7 @@ legacy/   archivierter Qt-Prototyp — NIEMALS ändern, nur als Referenz lesen
 
 ## Domänen-Schnellreferenz
 
-- Sieg: 100 **Heiligkeit**, Start 30, Untergrenze 0.
+- Sieg: 75 **Heiligkeit**, Start 30 (Nachzieher +3), Untergrenze 0.
 - Deck: 35 Karten, davon 7 *unterschiedliche* Evil-Karten.
 - 3 Spielfelder = 3 Stapel pro Spieler, neue Karte immer obenauf.
 - Wertung pro Slot-Spalte von oben: Löcher (`X`) durchschauen bis zum ersten

@@ -8,6 +8,9 @@ import 'package:btcg_engine/engine.dart';
 class SimulatorConfig {
   final bool mitEvil;
   final bool startspielerZiehtNurVier; // D5-Zusatzoption
+  final int siegHeiligkeit;
+  final int nachzieherBonus;
+  final int gnadeAbstand;
 
   /// D6-Experiment: so viele Ressourcenkarten je Deck tragen testweise den
   /// Effekt `erneuerung` (EFFEKTE §2.7). Das Basis-Set enthält (noch) keine
@@ -20,6 +23,9 @@ class SimulatorConfig {
   const SimulatorConfig({
     this.mitEvil = true,
     this.startspielerZiehtNurVier = false,
+    this.siegHeiligkeit = kSiegHeiligkeit,
+    this.nachzieherBonus = kNachzieherBonus,
+    this.gnadeAbstand = kGnadeAbstand,
     this.erneuerungKopien = 0,
     this.erneuerungMenge = 2,
   });
@@ -155,7 +161,12 @@ Partieergebnis spielePartieMitMetriken({
   var state = neuesSpiel(
     spieler: aufbau,
     seed: seed + 2,
-    config: RegelConfig(startspielerZiehtNurVier: config.startspielerZiehtNurVier),
+    config: RegelConfig(
+      startspielerZiehtNurVier: config.startspielerZiehtNurVier,
+      siegHeiligkeit: config.siegHeiligkeit,
+      nachzieherBonus: config.nachzieherBonus,
+      gnadeAbstand: config.gnadeAbstand,
+    ),
   );
   final startspielerId = state.spieler[0].id;
 

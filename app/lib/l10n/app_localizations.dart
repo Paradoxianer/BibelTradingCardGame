@@ -659,7 +659,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbZiel.
   ///
   /// In de, this message translates to:
-  /// **'Ziel: Bringe deine Heiligkeit von 30 auf 100.\nSie kann nie unter 0 fallen.'**
+  /// **'Ziel: Bringe deine Heiligkeit von 30 auf 75.\nSie kann nie unter 0 fallen.'**
   String get onbZiel;
 
   /// No description provided for @onbMotto.
@@ -959,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @spickZiel.
   ///
   /// In de, this message translates to:
-  /// **'Ziel: 100 Heiligkeit. Du startest mit 30.'**
+  /// **'Ziel: 75 Heiligkeit. Du startest mit 30.'**
   String get spickZiel;
 
   /// No description provided for @spickZug.
@@ -1129,6 +1129,210 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Zug abschließen'**
   String get phaseAbschliessen;
+
+  /// No description provided for @faehigkeitVergebung.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergebung: Evil auf diesem Feld verschwindet.'**
+  String get faehigkeitVergebung;
+
+  /// No description provided for @faehigkeitSegen.
+  ///
+  /// In de, this message translates to:
+  /// **'Segen: +{wert} bei jeder deiner Wertungen, solange die Karte oben liegt.'**
+  String faehigkeitSegen(int wert);
+
+  /// No description provided for @faehigkeitAufholen.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufholen: +{wert} je Wertung, solange du zurückliegst.'**
+  String faehigkeitAufholen(int wert);
+
+  /// No description provided for @faehigkeitBefreiung.
+  ///
+  /// In de, this message translates to:
+  /// **'Befreiung: +2 je Wertung, und „Alle sind Sünder\" zählt +1 statt −1.'**
+  String get faehigkeitBefreiung;
+
+  /// No description provided for @faehigkeitUmkehrung.
+  ///
+  /// In de, this message translates to:
+  /// **'Böses wird gut: schwarze Werte unter den Löchern zählen +1.'**
+  String get faehigkeitUmkehrung;
+
+  /// No description provided for @faehigkeitSchutzFeld.
+  ///
+  /// In de, this message translates to:
+  /// **'Schutz: wehrt {anzahl}× Evil auf diesem Feld ab.'**
+  String faehigkeitSchutzFeld(int anzahl);
+
+  /// No description provided for @faehigkeitSchutzSpieler.
+  ///
+  /// In de, this message translates to:
+  /// **'Schutz: wehrt {anzahl}× Evil auf allen deinen Feldern ab.'**
+  String faehigkeitSchutzSpieler(int anzahl);
+
+  /// No description provided for @faehigkeitKarten.
+  ///
+  /// In de, this message translates to:
+  /// **'Ziehe sofort {anzahl} Karte(n).'**
+  String faehigkeitKarten(int anzahl);
+
+  /// No description provided for @faehigkeitHeiligkeit.
+  ///
+  /// In de, this message translates to:
+  /// **'Sofort +{anzahl} Heiligkeit.'**
+  String faehigkeitHeiligkeit(int anzahl);
+
+  /// No description provided for @faehigkeitGebiet.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Land: du bekommst ein 4. Feld.'**
+  String get faehigkeitGebiet;
+
+  /// No description provided for @faehigkeitAura.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle: {wert} je Wertung, solange die Karte oben liegt.'**
+  String faehigkeitAura(int wert);
+
+  /// No description provided for @faehigkeitSonst.
+  ///
+  /// In de, this message translates to:
+  /// **'Besondere Fähigkeit.'**
+  String get faehigkeitSonst;
+
+  /// No description provided for @sofortHinweis.
+  ///
+  /// In de, this message translates to:
+  /// **'Sofort-Reaktion: spielbar, wenn du angegriffen wirst.'**
+  String get sofortHinweis;
+
+  /// No description provided for @lernMomentAbgewehrt.
+  ///
+  /// In de, this message translates to:
+  /// **'Angriff abgewehrt!'**
+  String get lernMomentAbgewehrt;
+
+  /// No description provided for @spaltenProfil.
+  ///
+  /// In de, this message translates to:
+  /// **'Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen.'**
+  String get spaltenProfil;
+
+  /// No description provided for @sammlungZeile.
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Sammlung: {anzahl} Karten, {arten} verschiedene'**
+  String sammlungZeile(int anzahl, int arten);
+
+  /// No description provided for @packsOeffnen.
+  ///
+  /// In de, this message translates to:
+  /// **'Packs öffnen ({anzahl})'**
+  String packsOeffnen(int anzahl);
+
+  /// No description provided for @packNormal.
+  ///
+  /// In de, this message translates to:
+  /// **'Pack'**
+  String get packNormal;
+
+  /// No description provided for @packSelten.
+  ///
+  /// In de, this message translates to:
+  /// **'Seltenes Pack'**
+  String get packSelten;
+
+  /// No description provided for @packEpisch.
+  ///
+  /// In de, this message translates to:
+  /// **'Episches Pack'**
+  String get packEpisch;
+
+  /// No description provided for @siegBelohnung.
+  ///
+  /// In de, this message translates to:
+  /// **'Belohnung'**
+  String get siegBelohnung;
+
+  /// No description provided for @packOeffnenTitel.
+  ///
+  /// In de, this message translates to:
+  /// **'{pack} öffnen'**
+  String packOeffnenTitel(Object pack);
+
+  /// No description provided for @packTippen.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe, um die nächste Karte aufzudecken'**
+  String get packTippen;
+
+  /// No description provided for @packNaechstes.
+  ///
+  /// In de, this message translates to:
+  /// **'Nächstes Pack'**
+  String get packNaechstes;
+
+  /// No description provided for @packFertig.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig'**
+  String get packFertig;
+
+  /// No description provided for @karteNeu.
+  ///
+  /// In de, this message translates to:
+  /// **'Neu!'**
+  String get karteNeu;
+
+  /// No description provided for @seltenheitHaeufig.
+  ///
+  /// In de, this message translates to:
+  /// **'häufig'**
+  String get seltenheitHaeufig;
+
+  /// No description provided for @seltenheitSelten.
+  ///
+  /// In de, this message translates to:
+  /// **'selten'**
+  String get seltenheitSelten;
+
+  /// No description provided for @seltenheitEpisch.
+  ///
+  /// In de, this message translates to:
+  /// **'episch'**
+  String get seltenheitEpisch;
+
+  /// No description provided for @seltenheitEinzigartig.
+  ///
+  /// In de, this message translates to:
+  /// **'einzigartig'**
+  String get seltenheitEinzigartig;
+
+  /// No description provided for @deckMeineKarten.
+  ///
+  /// In de, this message translates to:
+  /// **'Meine Karten'**
+  String get deckMeineKarten;
+
+  /// No description provided for @deckFreiesSpiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Freies Spiel — zählt nicht für deine Sammlung.'**
+  String get deckFreiesSpiel;
+
+  /// No description provided for @deckSammlungSpiel.
+  ///
+  /// In de, this message translates to:
+  /// **'Siege gegen den Computer bringen Packs.'**
+  String get deckSammlungSpiel;
+
+  /// No description provided for @siegNaechstesSelten.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch {anzahl} Siege bis zum seltenen Pack.'**
+  String siegNaechstesSelten(int anzahl);
 }
 
 class _AppLocalizationsDelegate

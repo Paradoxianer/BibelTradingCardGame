@@ -13,7 +13,8 @@ Jeder Spieler strebt danach, „durch und durch geheiligt" zu werden (Hebräer 1
 Die **Heiligkeit** ist der Punktestand eines Spielers.
 
 - Start-Heiligkeit: **30**
-- Siegbedingung: Als Erster **100** Heiligkeit erreichen.
+- Siegbedingung: Als Erster **75** Heiligkeit erreichen (bis 2026-11-30: 100 —
+  gesenkt für 12–16 eigene Züge, siehe §7a).
 - Untergrenze: Heiligkeit kann nie unter **0** fallen.
 
 Leitmotiv der Mechanik: *„Überwinde das Böse mit Gutem"* (Röm 12,21) — Böses wird
@@ -59,7 +60,8 @@ Sofort-Kennzeichnung (§7 D4).
 1. Jeder Spieler mischt sein Deck und legt es verdeckt vor sich.
 2. EStart wird auf Spielfeld 1 gelegt (kostet unbedeckt −6/Runde).
 3. Jeder Spieler zieht **5 Handkarten**.
-4. Startspieler wird zufällig bestimmt.
+4. Startspieler wird zufällig bestimmt. Jeder andere Spieler beginnt mit
+   **+3 Heiligkeit** (33) als Ausgleich für den Startspieler-Vorteil.
 
 ## 5. Rundenablauf (pro Spieler, im Uhrzeigersinn)
 
@@ -82,7 +84,7 @@ Ein Zug besteht aus diesen Phasen, in fester Reihenfolge:
    Deck leer: es wird nicht mehr nachgezogen (D2).
 5. Der nächste Spieler ist an der Reihe.
 
-Erreicht ein Spieler am Ende seiner Wertungsphase ≥ 100 Heiligkeit, gewinnt er
+Erreicht ein Spieler am Ende seiner Wertungsphase ≥ 75 Heiligkeit, gewinnt er
 sofort.
 
 ## 6. Wertungsalgorithmus (verbindlich für die Engine)
@@ -122,7 +124,7 @@ Feinjustierung von Zahlenwerten in Phase 1b (Simulation).
 | D1 | Evil-Platzierung | **Angreifer wählt** eines der 3 Felder des Ziels, Karte kommt obenauf |
 | D2 | Deck leer | Kein Nachziehen mehr; kann niemand mehr handeln, gewinnt die höchste Heiligkeit. Das Deck ist die Partie-Uhr |
 | D3 | Stapel | Jedes Feld = ein Stapel, neue Karte immer obenauf, kein Umsortieren (Ausnahme: D10) |
-| D4 | Sofort-Karten | Teilmenge der Karten trägt `sofort`; nur als Reaktion auf eine gegen dich gespielte Evil-Karte, auf das betroffene Feld |
+| D4 | Sofort-Karten | Teilmenge der Karten trägt `sofort` (BASE: 7 Schutz-Verse, z. B. „Gott vergibt“, „Feinde lieben“); nur als Reaktion auf eine gegen dich gespielte Evil-Karte, auf das betroffene Feld. Eine Sofort-Karte mit `schutz` schickt die Evil-Karte zurück auf die Hand des Angreifers. **Sofort-Karten sind auf der Rückseite mit einem Schild erkennbar** (wie die Löcher, D9): man weiß, *dass* sich jemand wehren könnte, nicht *womit* |
 | D5 | Startspieler | Kein Evil in Runde 1. Zusatzoption „Startspieler zieht nur 4 Karten" **gemessen und nicht übernommen** (docs/SIMULATION_PHASE1B.md): ändert die Winrate nicht messbar (±0,5 Punkte bei n=1000, im Rauschen). Der Flag bleibt im Code (`RegelConfig.startspielerZiehtNurVier`), Standard ist und bleibt aus |
 | D6 | Evil-Handverstopfung | Keine eigene Sonderregel. **Gemessen** (docs/SIMULATION_PHASE1B.md, Nachtrag 2026-10-08): eine komplett mit Evil verstopfte Hand kommt praktisch nie vor (≤ 0,1 % der Bauphasen), auch ohne Ventil — wer Evil ausspielt, wird es los. Der Effekt `erneuerung` (EFFEKTE.md §2.7) ist damit **nicht nötig**, bleibt aber als optionales Komfort-Ventil erlaubt (lindert die teilweise Verstopfung zurückhaltender Spieler um 15–22 %, ohne die Partie zu verlängern) |
 | D7 | EStart | **Aus den Bestandsdaten übernommen:** alle 6 Slots `-1`, keine Löcher (`strongness -6`) |
@@ -169,7 +171,7 @@ Effekte, keine Sofort-Reaktionen) und ersetzen die Simulation aus Phase 1b nicht
 
 | Wert | 1.0 | Beleg |
 |---|---|---|
-| Start-Heiligkeit / Sieg / Untergrenze | 30 / 100 / 0 | §1 |
+| Start-Heiligkeit / Sieg / Untergrenze | 30 (Nachzieher 33) / 75 / 0 | §1, §4; Messung unten |
 | Deckgröße / davon Evil (verschieden) | 35 / 7 | §2 |
 | Spielfelder je Spieler | 3 (Gebietserweiterung: 4, max. 1×) | §2, EFFEKTE.md |
 | Handkarten | 5 | §4 |
@@ -184,6 +186,28 @@ Greedy/Greedy, 300 Partien): Startspieler-Winrate **51,7 %** (Ziel
 Median 33 Bot-Züge (Ziel 15–25) — Bots bauen anders als Menschen; die
 Dauer wird in den Playtests in Minuten gemessen und erst dann nachjustiert
 (Stellschrauben: Start-Heiligkeit, Siegschwelle).
+
+### Tempo und Startspieler (Messung 2026-11-30)
+
+1000 Partien je Paarung, Seed 3 (`--sieg`, `--bonus` im Simulator).
+„Züge“ = Züge beider Spieler.
+
+| Sieg | Bonus | Greedy/Greedy Dauer · Startspieler | Defensiv/Greedy | Anführer/Defensiv |
+|---|---|---|---|---|
+| 100 | 0 | 41 · 58,6 % (n=500) | 31 · 50,8 % | — |
+| 75 | 0 | 31 · 54,6 % | 23 · 53,3 % | 23 · 50,2 % |
+| **75** | **3** | **31 · 51,2 %** | **23 · 51,7 %** | **23 · 48,5 %** |
+| 75 | 6 | 30 · 47,1 % | 22 · 50,1 % | 22 · 47,3 % |
+
+Gewählt: Sieg 75, Nachzieher +3 → 12–16 eigene Züge, Startspieler im
+Zielband 48–52 %.
+
+**Gnade-Regel (SPIELDESIGN V4) gemessen und nicht übernommen:** „wer ≥ 15
+bzw. ≥ 20 zurückliegt, zieht auf 6 Karten“ ändert Dauer, Startspieler-Quote
+und Führungswechsel nicht messbar (1000 Partien je Paarung). Aufholen läuft
+stattdessen über Karten mit `aufholen` (z. B. David und Goliat, +4,8 %
+Winrate je Karte) — thematisch passend und eine Sonderregel weniger.
+Option bleibt im Code (`RegelConfig.gnadeAbstand`, Standard 0).
 
 ## 8. Begriffe (Glossar)
 

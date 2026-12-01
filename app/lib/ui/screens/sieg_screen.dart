@@ -7,9 +7,16 @@ import '../widgets/karten_widget.dart';
 /// Ende der Partie: wer gewonnen hat, ein kurzer Rückblick und die
 /// Lernsätze der Karten, die die Menschen gespielt haben (PLAN M4.4) — das
 /// eigentliche Ziel des Spiels.
-class SiegScreen extends StatelessWidget {
+class SiegScreen extends StatefulWidget {
   final GameState spiel;
   final VoidCallback onNeuesSpiel;
+
+  /// Verbucht das Partie-Ende für die Sammlung und liefert die gewonnenen
+  /// Packs (docs/SAMMLUNG.md); `null` = Partie zählt nicht.
+  final Future<List<PackArt>> Function(bool menschGewinnt)? belohnung;
+
+  /// Öffnet den Pack-Bildschirm.
+  final VoidCallback? onPacksOeffnen;
 
   /// Ob ein Spieler vom Computer gespielt wurde; dessen Karten zählen nicht
   /// zum „Das hast du heute gelernt".
@@ -20,9 +27,33 @@ class SiegScreen extends StatelessWidget {
     required this.spiel,
     required this.onNeuesSpiel,
     this.istBot = _keinBot,
+    this.belohnung,
+    this.onPacksOeffnen,
   });
 
   static bool _keinBot(String _) => false;
+
+  @override
+  State<SiegScreen> createState() => _SiegScreenState();
+}
+
+class _SiegScreenState extends State<SiegScreen> {
+  List<PackArt> _packs = const [];
+
+  GameState get spiel => widget.spiel;
+  bool Function(String) get istBot => widget.istBot;
+
+  @override
+  void initState() {
+    super.initState();
+    final belohnung = widget.belohnung;
+    if (belohnung != null) {
+      final menschGewinnt = !istBot(spiel.gewinnerId!);
+      belohnung(menschGewinnt).then((p) {
+        if (mounted) setState(() => _packs = p);
+      });
+    }
+  }
 
   /// Gespielte Karten der Menschen mit Lernsatz, jede einmal, in der
   /// Reihenfolge, in der sie auf den Feldern liegen (unten zuerst).
@@ -84,9 +115,41 @@ class SiegScreen extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(height: 20),
+                if (_packs.isNotEmpty) ...[
+                  Card(
+                    key: const ValueKey('sieg-belohnung'),
+                    color: const Color(0xFFFFF8E1),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        children: [
+                          Text(l.siegBelohnung, style: Theme.of(context).textTheme.titleMedium),
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 8,
+                            children: [
+                              for (final p in _packs)
+                                Chip(
+                                  avatar: const Icon(Icons.card_giftcard, size: 18),
+                                  label: Text(packName(l, p)),
+                                ),
+                            ],
+                          ),
+                          if (widget.onPacksOeffnen != null)
+                            FilledButton.icon(
+                              onPressed: widget.onPacksOeffnen,
+                              icon: const Icon(Icons.auto_awesome),
+                              label: Text(l.packsOeffnen(_packs.length)),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 Center(
                   child: FilledButton(
-                    onPressed: onNeuesSpiel,
+                    onPressed: widget.onNeuesSpiel,
                     child: Text(l.neuesSpiel),
                   ),
                 ),

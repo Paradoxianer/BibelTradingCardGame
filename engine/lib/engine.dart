@@ -17,6 +17,7 @@ export 'rules/kartenset_parser.dart';
 export 'rules/regel_verstoss.dart';
 export 'rules/sichtbarkeit.dart';
 export 'rules/spiel_aufbau.dart';
+export 'rules/sammlung.dart';
 export 'rules/startdecks.dart';
 export 'rules/wertung.dart';
 
@@ -100,6 +101,7 @@ class GameEngine {
       karte: karte,
       rng: neuerState.rng,
       wahl: cmd.effektWahl,
+      feldIndex: cmd.feldIndex,
     );
     neuerState = neuerState
         .mitSpieler(ergebnis.spieler)
@@ -313,14 +315,19 @@ class GameEngine {
     );
     var neuerState = state.mitSpieler(aktiver);
 
-    if (neuHeiligkeit >= kSiegHeiligkeit) {
+    if (neuHeiligkeit >= state.config.siegHeiligkeit) {
       neuerState = neuerState.copyWith(gewinnerId: aktiver.id);
       events.add(SpielerGewonnen(aktiver.id));
       return (neuerState, events);
     }
 
+    final abstand = state.config.gnadeAbstand;
+    final rueckstand =
+        neuerState.spieler.map((s) => s.heiligkeit).reduce(max) -
+        aktiver.heiligkeit;
+    final handZiel = abstand > 0 && rueckstand >= abstand ? 6 : 5;
     final anzahlZuZiehen = min(
-      max(0, 5 - aktiver.hand.length),
+      max(0, handZiel - aktiver.hand.length),
       aktiver.deck.length,
     );
     if (anzahlZuZiehen > 0) {

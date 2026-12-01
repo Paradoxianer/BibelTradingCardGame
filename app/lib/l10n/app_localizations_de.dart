@@ -338,7 +338,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onbZiel =>
-      'Ziel: Bringe deine Heiligkeit von 30 auf 100.\nSie kann nie unter 0 fallen.';
+      'Ziel: Bringe deine Heiligkeit von 30 auf 75.\nSie kann nie unter 0 fallen.';
 
   @override
   String get onbMotto => '„Überwinde das Böse mit Gutem.\" (Röm 12,21)';
@@ -519,7 +519,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get spickzettel => 'Regeln auf einen Blick';
 
   @override
-  String get spickZiel => 'Ziel: 100 Heiligkeit. Du startest mit 30.';
+  String get spickZiel => 'Ziel: 75 Heiligkeit. Du startest mit 30.';
 
   @override
   String get spickZug =>
@@ -621,4 +621,134 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get phaseAbschliessen => 'Zug abschließen';
+
+  @override
+  String get faehigkeitVergebung =>
+      'Vergebung: Evil auf diesem Feld verschwindet.';
+
+  @override
+  String faehigkeitSegen(int wert) {
+    return 'Segen: +$wert bei jeder deiner Wertungen, solange die Karte oben liegt.';
+  }
+
+  @override
+  String faehigkeitAufholen(int wert) {
+    return 'Aufholen: +$wert je Wertung, solange du zurückliegst.';
+  }
+
+  @override
+  String get faehigkeitBefreiung =>
+      'Befreiung: +2 je Wertung, und „Alle sind Sünder\" zählt +1 statt −1.';
+
+  @override
+  String get faehigkeitUmkehrung =>
+      'Böses wird gut: schwarze Werte unter den Löchern zählen +1.';
+
+  @override
+  String faehigkeitSchutzFeld(int anzahl) {
+    return 'Schutz: wehrt $anzahl× Evil auf diesem Feld ab.';
+  }
+
+  @override
+  String faehigkeitSchutzSpieler(int anzahl) {
+    return 'Schutz: wehrt $anzahl× Evil auf allen deinen Feldern ab.';
+  }
+
+  @override
+  String faehigkeitKarten(int anzahl) {
+    return 'Ziehe sofort $anzahl Karte(n).';
+  }
+
+  @override
+  String faehigkeitHeiligkeit(int anzahl) {
+    return 'Sofort +$anzahl Heiligkeit.';
+  }
+
+  @override
+  String get faehigkeitGebiet => 'Neues Land: du bekommst ein 4. Feld.';
+
+  @override
+  String faehigkeitAura(int wert) {
+    return 'Für alle: $wert je Wertung, solange die Karte oben liegt.';
+  }
+
+  @override
+  String get faehigkeitSonst => 'Besondere Fähigkeit.';
+
+  @override
+  String get sofortHinweis =>
+      'Sofort-Reaktion: spielbar, wenn du angegriffen wirst.';
+
+  @override
+  String get lernMomentAbgewehrt => 'Angriff abgewehrt!';
+
+  @override
+  String get spaltenProfil =>
+      'Spalten-Profil: hell = Löcher, kräftig = Werte. Punkte gibt es, wo Löcher über Werten derselben Spalte liegen.';
+
+  @override
+  String sammlungZeile(int anzahl, int arten) {
+    return 'Deine Sammlung: $anzahl Karten, $arten verschiedene';
+  }
+
+  @override
+  String packsOeffnen(int anzahl) {
+    return 'Packs öffnen ($anzahl)';
+  }
+
+  @override
+  String get packNormal => 'Pack';
+
+  @override
+  String get packSelten => 'Seltenes Pack';
+
+  @override
+  String get packEpisch => 'Episches Pack';
+
+  @override
+  String get siegBelohnung => 'Belohnung';
+
+  @override
+  String packOeffnenTitel(Object pack) {
+    return '$pack öffnen';
+  }
+
+  @override
+  String get packTippen => 'Tippe, um die nächste Karte aufzudecken';
+
+  @override
+  String get packNaechstes => 'Nächstes Pack';
+
+  @override
+  String get packFertig => 'Fertig';
+
+  @override
+  String get karteNeu => 'Neu!';
+
+  @override
+  String get seltenheitHaeufig => 'häufig';
+
+  @override
+  String get seltenheitSelten => 'selten';
+
+  @override
+  String get seltenheitEpisch => 'episch';
+
+  @override
+  String get seltenheitEinzigartig => 'einzigartig';
+
+  @override
+  String get deckMeineKarten => 'Meine Karten';
+
+  @override
+  String get deckFreiesSpiel =>
+      'Freies Spiel — zählt nicht für deine Sammlung.';
+
+  @override
+  String get deckSammlungSpiel => 'Siege gegen den Computer bringen Packs.';
+
+  @override
+  String siegNaechstesSelten(int anzahl) {
+    return 'Noch $anzahl Siege bis zum seltenen Pack.';
+  }
 }

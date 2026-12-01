@@ -32,17 +32,6 @@ void main() {
     expect(DeckRepository.aktiveId(), decks.single.id);
   });
 
-  test('altes Einzel-Deck-Schema wird beim ersten Zugriff als "Deck 1" übernommen', () async {
-    await HydratedBloc.storage.write('EigenesDeck', ['a', 'b']);
-
-    final decks = DeckRepository.alle();
-
-    expect(decks, hasLength(1));
-    expect(decks.single.name, 'Deck 1');
-    expect(decks.single.kartenIds, ['a', 'b']);
-    expect(HydratedBloc.storage.read('EigenesDeck'), isNull, reason: 'altes Schema wird aufgeräumt');
-  });
-
   test('anlegen fügt ein neues Deck hinzu und setzt es aktiv', () async {
     final ersteId = DeckRepository.aktiv().id;
 

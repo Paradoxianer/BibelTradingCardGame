@@ -26,6 +26,7 @@ EffektErgebnis resolveSofortEffekt({
   required Karte karte,
   required SeedableRng rng,
   EffektWahl? wahl,
+  int? feldIndex,
 }) {
   final effekt = karte.effekt;
   if (effekt == null || effekt.dauer != EffektDauer.sofort) {
@@ -168,10 +169,37 @@ EffektErgebnis resolveSofortEffekt({
         ],
       );
 
+    case Vergebung():
+      if (feldIndex == null || feldIndex >= spieler.spielfelder.length) {
+        return EffektErgebnis(spieler: spieler, rng: rng, events: const []);
+      }
+      final feld = spieler.spielfelder[feldIndex];
+      final rest = [
+        for (final lage in feld.stapel)
+          if (lage.karte.kategorie != Kategorie.evil) lage,
+      ];
+      final entfernt = feld.stapel.length - rest.length;
+      final neueFelder = List<Spielfeld>.of(spieler.spielfelder);
+      neueFelder[feldIndex] = Spielfeld(rest);
+      return EffektErgebnis(
+        spieler: spieler.copyWith(spielfelder: neueFelder),
+        rng: rng,
+        events: [
+          EffektAusgeloest(
+            spielerId: spieler.id,
+            karteId: karte.id,
+            beschreibung: 'vergebung: $entfernt Evil-Karte(n) entfernt',
+          ),
+        ],
+      );
+
     case Umkehrung():
     case Schutz():
     case GlobaleAura():
     case Gebietserweiterung():
+    case Segen():
+    case Aufholen():
+    case Befreiung():
       throw StateError('${effekt.runtimeType} hat dauer != sofort');
   }
 }
